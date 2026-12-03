@@ -427,6 +427,12 @@ public class DashScopeClient {
         if (httpStatus == 403 || "AccessDenied".equals(code)) {
             return AiServiceException.modelDenied(model, code);
         }
+        // 内容审核拦截：重试不会变好，必须如实告诉用户「被拦了」而不是「稍后再试」。
+        // 真实事故：用户在问一个完全正常的健康问题，模型输出被厂商侧审核拦下，
+        // 界面只显示「AI 助手暂时无法回答，请稍后重试」，用户反复重发同样的话。
+        if (AiServiceException.isContentInspectionCode(code)) {
+            return AiServiceException.contentRejected(code, msg);
+        }
         return AiServiceException.upstream(httpStatus, code, msg == null ? "未知错误" : msg);
     }
 }

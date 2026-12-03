@@ -27,6 +27,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -74,13 +75,23 @@ import static org.assertj.core.api.Assertions.assertThat;
 })
 class RetrievalEvalTest {
 
-    /** 及格线。改了检索逻辑之后数字掉了，这里先红。 */
-    private static final double MIN_RECALL_AT_3 = 0.55;
-    private static final double MIN_MRR = 0.45;
-    private static final double MIN_DEPARTMENT_AGREEMENT = 0.45;
+    /**
+     * 及格线。改了检索逻辑之后数字掉了，这里先红。
+     *
+     * <p>2026-12-03 按实测抬高：原来 0.55/0.45/0.45 是知识库只有 10 个病时的
+     * 宽松下限，任何东西都能过，等于没设。扩到 86 个病之后实测
+     * Recall@3 96.7% / MRR 0.857 / 科室 82.4%，扣掉正常波动留出余量后定成
+     * 下面这组。压低它就是给自己开后门 —— 分数掉了应该去查检索，不是改阈值。
+     */
+    private static final double MIN_RECALL_AT_3 = 0.93;
+    private static final double MIN_MRR = 0.80;
+    private static final double MIN_DEPARTMENT_AGREEMENT = 0.78;
 
     private static final Path SEED = Paths.get("src/main/resources/db/seed.sql");
     private static final Path SEED_KNOWLEDGE = Paths.get("src/main/resources/db/seed-knowledge.sql");
+    /** 扩充数据（由 tools/kb/generate.py 生成），必须排在两个手写 seed 之后。 */
+    private static final Path SEED_KNOWLEDGE_EXTRA =
+            Paths.get("src/main/resources/db/seed-knowledge-extra.sql");
     private static final Path CASES = Paths.get("src/test/resources/eval/retrieval-cases.json");
 
     @Autowired
@@ -97,11 +108,11 @@ class RetrievalEvalTest {
 
     private List<EvalCase> cases;
 
-    /** 用例：一条主诉 + 期望。{@code expectDiseases} 为空表示「知识库确实没有这类病」。 */
+    /** 用例：一条主诉 + 期望。{@code expectDiseases} 为空表示「非医疗诉求，不该召回」。 */
     record EvalCase(String id,
                     String complaint,
                     List<String> expectDiseases,
-                    String expectDepartment,
+                    List<String> expectDepartments,
                     Boolean expectRedFlag,
                     String note) {
     }
@@ -119,6 +130,7 @@ class RetrievalEvalTest {
 
         runScript(SEED);
         runScript(SEED_KNOWLEDGE);
+        runScript(SEED_KNOWLEDGE_EXTRA);
         normalizer.invalidate();
 
         cases = new ObjectMapper().readValue(Files.readString(CASES, StandardCharsets.UTF_8),
@@ -161,7 +173,7 @@ class RetrievalEvalTest {
                 jdbcTemplate.queryForList("SELECT name FROM illness_category", String.class));
 
         assertThat(illnessNames).contains("病毒性感冒", "便秘", "骨折");
-        assertThat(cases).hasSizeGreaterThanOrEqualTo(30);
+        assertThat(cases).hasSizeGreaterThanOrEqualTo(90);
         assertThat(cases.stream().map(EvalCase::id).distinct().count())
                 .as("用例 id 不能重复，否则报表里对不上是哪一条")
                 .isEqualTo(cases.size());
@@ -173,9 +185,13 @@ class RetrievalEvalTest {
                 .toList();
         assertThat(badNames).as("用例里写了知识库不存在的疾病").isEmpty();
 
+        // 科室改成列表：一个主诉可以对应好几个病，而它们的首选科室不一定相同
+        // （比如「脚踝扭了」既可能是骨折也可能只是扭伤，一个去骨科一个也去骨科，
+        // 但「嘴里溃疡」在口腔溃疡是口腔科、在手足口病是儿科）。
+        // 只要有任何一个可接受科室命中就算一致，才算公平。
         var badDepartments = cases.stream()
-                .map(EvalCase::expectDepartment)
-                .filter(name -> name != null)
+                .flatMap(c -> c.expectDepartments() == null
+                        ? Stream.<String>empty() : c.expectDepartments().stream())
                 .filter(name -> !categories.contains(name))
                 .distinct()
                 .toList();
@@ -196,8 +212,8 @@ class RetrievalEvalTest {
         int falsePositives = 0;
 
         var report = new ArrayList<String>();
-        report.add(String.format("%-5s %-6s %-4s %-6s %s",
-                "id", "Hit@3", "RR", "科室", "Top3（期望：" + "…" + "）"));
+        report.add(String.format("%-5s %-6s %-4s %-6s %-6s %s",
+                "id", "Hit@3", "RR", "科室", "红旗", "Top3（期望：" + "…" + "）"));
 
         for (EvalCase evalCase : cases) {
             var result = graphRetrievalService.retrieve(evalCase.complaint());
@@ -208,6 +224,7 @@ class RetrievalEvalTest {
             String hit = "-";
             String rr = "-";
             String dept = "-";
+            String flag = "-";
 
             if (evalCase.expectDiseases().isEmpty()) {
                 negativeCases++;
@@ -226,12 +243,13 @@ class RetrievalEvalTest {
                 hit = rank > 0 ? "Y" : "N";
                 rr = rank > 0 ? String.format("%.2f", 1.0 / rank) : "0.00";
 
-                if (evalCase.expectDepartment() != null) {
+                if (evalCase.expectDepartments() != null
+                        && !evalCase.expectDepartments().isEmpty()) {
                     departmentChecks++;
                     String actual = result.entries().isEmpty()
                             ? null
                             : result.entries().get(0).primaryDepartment();
-                    if (actual != null && actual.equals(evalCase.expectDepartment())) {
+                    if (actual != null && evalCase.expectDepartments().contains(actual)) {
                         departmentHits++;
                         dept = "Y";
                     } else {
@@ -245,12 +263,15 @@ class RetrievalEvalTest {
                             .anyMatch(entry -> Boolean.TRUE.equals(entry.disease().getHasRedFlag()));
                     if (actual == evalCase.expectRedFlag()) {
                         redFlagHits++;
+                        flag = actual ? "Y" : "Y(无)";
+                    } else {
+                        flag = (actual ? "误报" : "漏报") + "(期望" + (evalCase.expectRedFlag() ? "有" : "无") + ")";
                     }
                 }
             }
 
-            report.add(String.format("%-5s %-6s %-4s %-6s %s",
-                    evalCase.id(), hit, rr, dept, String.join(" / ", names)));
+            report.add(String.format("%-5s %-6s %-4s %-6s %-6s %s",
+                    evalCase.id(), hit, rr, dept, flag, String.join(" / ", names)));
 
             // 把这一轮算出来的追问也记下来。没有这一列，报表只能说明
             // 「召回对不对」，看不到「追问是不是问在了点上」。

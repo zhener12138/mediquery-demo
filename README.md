@@ -50,6 +50,8 @@
       ▼
 SSE 多轮对话（逐字流式）
       │  ├─ RAG 召回：症状图谱两跳（症状 → 疾病 → 科室），未命中退回全文索引
+      │  ├─ 兜底门槛：病名命中、或命中密度 ≥ 0.10 才进候选 —— 长文里的「压力」「明显」
+      │  │   这类通用词不会再把无关疾病拖进参考来源
       │  ├─ 打分：症状权重 × IDF，患者明确否认的症状一分不得
       │  ├─ 追问：按鉴别力挑 1-2 个最能分开候选的点，让模型用自己的话问
       │  └─ 历史上下文 + 会话上下文缓存（Redis，24 小时）
@@ -136,9 +138,10 @@ mysql -h127.0.0.1 -P3306 -uroot -p -e "CREATE DATABASE IF NOT EXISTS mediquery \
 # 不给也能跑，只是 AI 没有知识库可召回、首页看不出东西
 mysql -h127.0.0.1 -P3306 -uroot -p mediquery < backend/src/main/resources/db/seed.sql
 
-# 2.2 可选：灌症状图谱（53 症状 / 144 同义词 / 61 疾病-症状边 / 14 科室边）
+# 2.2 可选：灌症状图谱（159 症状 / 601 同义词 / 532 疾病-症状边 / 154 科室边）
 # 这一步才是「拉不出来，蹲半天」能召回到便秘的原因；不灌就只能走老的全文索引
 mysql -h127.0.0.1 -P3306 -uroot -p mediquery < backend/src/main/resources/db/seed-knowledge.sql
+mysql -h127.0.0.1 -P3306 -uroot -p mediquery < backend/src/main/resources/db/seed-knowledge-extra.sql
 
 # 3. 启动后端
 cd backend
@@ -199,7 +202,8 @@ mediquery-demo/
 │       └── db/
 │           ├── migration/            # Flyway 迁移（V1 基线 / V2 信息卡 / V3 清遗留 / V4 症状图谱）
 │           ├── seed.sql              # 种子数据（10 疾病 / 7 药品 / 2 账户）
-│           └── seed-knowledge.sql    # 症状图谱数据（53 症状 / 144 同义词 / 61 症状边 / 14 科室边）
+│           ├── seed-knowledge.sql    # 症状图谱基础数据（53 症状 / 144 同义词 / 61 症状边 / 14 科室边）
+│           └── seed-knowledge-extra.sql  # 扩充数据（86 病，由 tools/kb/generate.py 生成）
 │
 ├── frontend/                         # Vue 3 前端
 │   ├── src/

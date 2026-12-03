@@ -52,3 +52,8 @@ Thumbs.db
 *.swp
 *.swo
 *~
+
+# 知识库生成器的中间产物（每次 py generate.py 会重写）
+tools/out/
+__pycache__/
+*.pyc

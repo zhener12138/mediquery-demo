@@ -45,8 +45,40 @@ public class AiServiceException extends RuntimeException {
                 "AI 助手暂不可用（模型 " + model + " 未开通），请联系管理员");
     }
 
+    /**
+     * 内容审核拦截：厂商侧判定输入/输出含有违规内容，直接拒绝生成。
+     *
+     * <p>这不是故障，重试也不会变好 —— 同一句话再发一遍仍然是这个结果。
+     * 早期实现把它并进 {@link #upstream}，用户看到的是「请稍后重试」，
+     * 于是反复重发同一句话、每次都失败，却不知道到底哪里出了问题。
+     *
+     * <p>这里如实告诉用户「被内容审核拦下了」并给出改写建议，
+     * 同时把厂商错误码留在 code 里供前端与运维分辨。
+     */
+    public static AiServiceException contentRejected(String code, String detail) {
+        return new AiServiceException(400, code == null ? "DataInspectionFailed" : code,
+                "这段话没有通过内容安全审核，AI 无法作答。可以换个说法、"
+                        + "或用更中性的词描述你的情况后再试一次。");
+    }
+
     /** 其他上游故障 */
     public static AiServiceException upstream(int status, String code, String message) {
         return new AiServiceException(status, code, "AI 助手暂时无法回答，请稍后重试");
+    }
+
+    /**
+     * 判断厂商错误码是否属于「内容审核拦截」。
+     *
+     * <p>DashScope 这一类有多个同义 code（输入侧 / 输出侧 / 不同版本，
+     * 还可能出现 {@code DataInspectionFailed} 与 {@code data_inspection_failed}
+     * 这种下划线写法），统一在这里识别，免得翻译层散落一堆字符串比较。
+     */
+    public static boolean isContentInspectionCode(String code) {
+        if (code == null) return false;
+        // 去掉下划线与横线再比对：厂商同一个错误在不同版本里写法不一致
+        var normalized = code.toLowerCase().replace("_", "").replace("-", "");
+        return normalized.contains("datainspection")
+                || normalized.contains("inappropriate")
+                || normalized.contains("contentinspection");
     }
 }

@@ -106,6 +106,59 @@ class KnowledgeRetrievalServiceTest {
     }
 
     @Test
+    @DisplayName("长文本里零星的通用词不该凑成来源标注")
+    void genericWordsInLongTextDoNotProduceSources() {
+        // 真实事故（2026-12-03）：用户问了一段与疾病完全无关的咨询，
+        // 界面却标注「参考了：口腔溃疡、胃溃疡、扁桃体炎」。
+        // 根因：兜底路径只要求 score > 0，而这三个病各自靠正文里的
+        // 「压力」「出现」「明显」各得 1 分。
+        // 这里用同样的字段布局复现：三个病各含一个通用词，谁都不该进 sources。
+        when(strategy.recallIllnesses(anyList(), anyInt())).thenReturn(List.of(
+                illness(1, "口腔溃疡", "压力大容易起", "出现明显疼痛"),
+                illness(2, "胃溃疡", "压力大、饮食不规律", "上腹部规律性疼痛"),
+                illness(3, "扁桃体炎", "细菌或病毒感染", "咽痛明显")));
+        when(strategy.recallMedicines(anyList(), anyInt())).thenReturn(List.of());
+
+        // 一段约 90 字、与疾病无关的文本：能切出大量词，
+        // 命中却只有「压力」「出现」「明显」这几个通用词
+        var text = "只让女友用手轻抚，你专注感受热触压力，一旦出现明显发紧或上冲感，"
+                + "就轻声说停，等十秒再继续，目标不是忍，是学会识别那个临界前一秒的身体信号，"
+                + "那这个和我自己训练有什么不同吗";
+
+        var retrieved = service.retrieveWithSources(text);
+
+        assertThat(retrieved.sources()).as("无关文本不该把通用词命中的病标成参考来源").isEmpty();
+        assertThat(retrieved.context()).isEmpty();
+    }
+
+    @Test
+    @DisplayName("名称命中永远不会被密度门槛拦掉：患者说了病名就得认")
+    void nameHitBypassesDensityGate() {
+        // 长文本里只出现一次病名，密度极低，但「说了这个病名」是强信号
+        when(strategy.recallIllnesses(anyList(), anyInt())).thenReturn(List.of(
+                illness(1, "便秘", "肠道蠕动慢", "排便次数减少")));
+        when(strategy.recallMedicines(anyList(), anyInt())).thenReturn(List.of());
+
+        var text = "医生你好我想问一下便秘这个问题该怎么调理，"
+                + "平时我作息还算规律也喝水，但就是不太顺畅，"
+                + "想听听你的建议看看需不需要去医院检查一下";
+
+        assertThat(service.retrieveWithSources(text).sources()).containsExactly("便秘");
+    }
+
+    @Test
+    @DisplayName("短主诉的密集命中不被密度门槛误杀")
+    void denseShortComplaintStillRecalls() {
+        when(strategy.recallIllnesses(anyList(), anyInt())).thenReturn(List.of(
+                illness(1, "牙周炎", "牙菌斑", "牙龈红肿出血、牙齿松动")));
+        when(strategy.recallMedicines(anyList(), anyInt())).thenReturn(List.of());
+
+        // 短句里连续命中「牙龈」「出血」「牙齿」三个词，密度天然高
+        assertThat(service.retrieveWithSources("牙龈老是出血，牙齿有点松").sources())
+                .containsExactly("牙周炎");
+    }
+
+    @Test
     @DisplayName("零命中时 sources 为空列表，不返回 null")
     void emptyHitYieldsEmptySources() {
         when(strategy.recallIllnesses(anyList(), anyInt())).thenReturn(List.of());

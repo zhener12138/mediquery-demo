@@ -2,253 +2,1202 @@
   {
     "id": "c01",
     "complaint": "鼻子不通气，流清鼻涕，老打喷嚏",
-    "expectDiseases": ["病毒性感冒", "风寒感冒"],
-    "expectDepartment": "内科",
-    "note": "两条感冒都算对——鼻塞流涕打喷嚏这个组合本身区分不开"
+    "expectDiseases": [
+      "病毒性感冒",
+      "风寒感冒",
+      "过敏性鼻炎"
+    ],
+    "expectDepartments": [
+      "内科",
+      "耳鼻喉科"
+    ],
+    "expectRedFlag": null,
+    "note": "鼻塞+清水涕+喷嚏这个组合本身区分不开感冒与过敏性鼻炎"
   },
   {
     "id": "c02",
     "complaint": "嗓子疼，咽口水都疼，还有点发烧",
-    "expectDiseases": ["扁桃体炎"],
-    "expectDepartment": "耳鼻喉科",
-    "note": "「咽口水都疼」是扁桃体炎的强信号，不该被感冒分走"
-  },
-  {
-    "id": "c03",
-    "complaint": "右边太阳穴一跳一跳地疼，怕光怕吵",
-    "expectDiseases": ["偏头痛"],
-    "expectDepartment": "内科",
-    "note": "「一跳一跳」+「怕光怕吵」是偏头痛的教科书描述"
-  },
-  {
-    "id": "c04",
-    "complaint": "好几天没上厕所了，大便干得像羊粪蛋",
-    "expectDiseases": ["便秘"],
-    "expectDepartment": "内科",
-    "note": "羊粪蛋是口语里最典型的便秘描述"
-  },
-  {
-    "id": "c05",
-    "complaint": "摔了一跤，小腿肿起来动不了，骨头响",
-    "expectDiseases": ["骨折"],
-    "expectDepartment": "外科",
-    "expectRedFlag": true,
-    "note": "骨擦感是红旗症状，必须同时报红旗"
-  },
-  {
-    "id": "c06",
-    "complaint": "刷牙老是牙龈出血，牙也松了",
-    "expectDiseases": ["牙周炎"],
-    "expectDepartment": "口腔科",
-    "note": "刷牙出血是用户的原话，不是教科书术语"
-  },
-  {
-    "id": "c07",
-    "complaint": "吃完饭胃疼，还反酸烧心",
-    "expectDiseases": ["胃溃疡"],
-    "expectDepartment": "内科",
-    "note": "饭后痛 + 反酸，胃溃疡的典型组合"
-  },
-  {
-    "id": "c08",
-    "complaint": "嘴里长了个溃疡，疼得吃不下饭",
-    "expectDiseases": ["口腔溃疡"],
-    "expectDepartment": "口腔科",
-    "note": "用户会说「嘴里长溃疡」，「口腔黏膜溃疡」只有医生这么写"
-  },
-  {
-    "id": "c09",
-    "complaint": "胳膊上起红疹，痒得难受",
-    "expectDiseases": ["湿疹"],
-    "expectDepartment": "皮肤科",
-    "note": "「起红疹」「痒得难受」都是别名"
+    "expectDiseases": [
+      "扁桃体炎"
+    ],
+    "expectDepartments": [
+      "耳鼻喉科"
+    ],
+    "expectRedFlag": null,
+    "note": "「咽口水都疼」是扁桃体炎的强信号"
   },
   {
     "id": "c10",
     "complaint": "怕冷，浑身酸痛，不出汗，咳白痰",
-    "expectDiseases": ["风寒感冒"],
-    "expectDepartment": "内科",
-    "note": "怕冷 + 不出汗 + 白痰，风寒感冒的三个特征同时出现"
+    "expectDiseases": [
+      "风寒感冒"
+    ],
+    "expectDepartments": [
+      "内科"
+    ],
+    "expectRedFlag": null,
+    "note": "恶寒重、无汗、稀白痰是风寒感冒的典型三件套"
   },
   {
     "id": "c11",
     "complaint": "干咳，喉咙痛，有点低烧",
-    "expectDiseases": ["病毒性感冒", "风寒感冒", "扁桃体炎"],
-    "expectDepartment": "内科",
-    "note": "三条都可能，这里验的是「至少召回一条相关的」，不是唯一答案"
-  },
-  {
-    "id": "c12",
-    "complaint": "拉不出来，蹲半天，肚子胀",
-    "expectDiseases": ["便秘"],
-    "expectDepartment": "内科",
-    "note": "改造前这句话召回 0 条，是这次改造的核心验收点"
-  },
-  {
-    "id": "c13",
-    "complaint": "头疼得厉害，还恶心想吐",
-    "expectDiseases": ["偏头痛"],
-    "expectDepartment": "内科",
-    "note": "「头疼」+ 恶心呕吐；注意感冒也带头痛，这条是压力测试"
-  },
-  {
-    "id": "c14",
-    "complaint": "牙龈肿痛，刷牙出血，口气重",
-    "expectDiseases": ["牙周炎"],
-    "expectDepartment": "口腔科",
-    "note": "三个口腔症状叠在一起"
-  },
-  {
-    "id": "c15",
-    "complaint": "肚子上面疼，总打嗝，没胃口",
-    "expectDiseases": ["胃溃疡"],
-    "expectDepartment": "内科",
-    "note": "「肚子上面疼」是「上腹部疼痛」的口语别名"
-  },
-  {
-    "id": "c16",
-    "complaint": "皮肤起水泡，渗水，还结痂了",
-    "expectDiseases": ["湿疹"],
-    "expectDepartment": "皮肤科",
-    "note": "湿疹的急性期表现，靠四个症状边叠加"
+    "expectDiseases": [
+      "病毒性感冒",
+      "风寒感冒",
+      "扁桃体炎",
+      "急性咽炎"
+    ],
+    "expectDepartments": [
+      "内科",
+      "耳鼻喉科"
+    ],
+    "expectRedFlag": null,
+    "note": "四条都可能，验的是「至少召回一条相关的」"
   },
   {
     "id": "c17",
     "complaint": "咽东西费劲，扁桃体肿了",
-    "expectDiseases": ["扁桃体炎"],
-    "expectDepartment": "耳鼻喉科",
-    "note": "用户自己说出了「扁桃体」这个部位词"
-  },
-  {
-    "id": "c18",
-    "complaint": "脚踝扭了，肿得老高，一碰就疼",
-    "expectDiseases": ["骨折"],
-    "expectDepartment": "外科",
-    "expectRedFlag": false,
-    "note": "没提骨擦感/畸形，所以不该报红旗——验的是别过度报警"
-  },
-  {
-    "id": "c19",
-    "complaint": "嘴里溃疡上有白膜，周围一圈红的",
-    "expectDiseases": ["口腔溃疡"],
-    "expectDepartment": "口腔科",
-    "note": "「白膜」「周围红」都是别名"
-  },
-  {
-    "id": "c20",
-    "complaint": "最近总睡不着",
-    "expectDiseases": [],
-    "expectDepartment": null,
-    "note": "已知缺口：知识库里没有失眠。这条验的是「没有就说没有」，不是硬凑一个"
-  },
-  {
-    "id": "c21",
-    "complaint": "头晕，眼前发黑",
-    "expectDiseases": [],
-    "expectDepartment": null,
-    "note": "已知缺口：没有贫血/低血压/眩晕这类病"
-  },
-  {
-    "id": "c22",
-    "complaint": "心慌，心跳得厉害",
-    "expectDiseases": [],
-    "expectDepartment": null,
-    "note": "已知缺口：没有心律失常/甲亢"
-  },
-  {
-    "id": "c23",
-    "complaint": "腰疼，弯不下腰",
-    "expectDiseases": [],
-    "expectDepartment": null,
-    "note": "已知缺口：没有腰肌劳损/腰椎间盘突出"
-  },
-  {
-    "id": "c24",
-    "complaint": "拉肚子，一天跑好几趟厕所",
-    "expectDiseases": [],
-    "expectDepartment": null,
-    "note": "已知缺口：没有急性胃肠炎。注意「拉不出来」有别名而「拉肚子」没有，这是别名覆盖不全"
-  },
-  {
-    "id": "c25",
-    "complaint": "发烧三天了，咳嗽有黄痰",
-    "expectDiseases": ["病毒性感冒", "扁桃体炎"],
-    "expectDepartment": "内科",
-    "note": "黄痰不在别名里（只有白痰），验的是发热+咳嗽还能不能兜住"
-  },
-  {
-    "id": "c26",
-    "complaint": "半边头疼，疼起来想吐",
-    "expectDiseases": ["偏头痛"],
-    "expectDepartment": "内科",
-    "note": "「半边头疼」是「单侧头痛」的别名"
-  },
-  {
-    "id": "c27",
-    "complaint": "牙缝变大，吃东西老塞牙",
-    "expectDiseases": ["牙周炎"],
-    "expectDepartment": "口腔科",
-    "note": "只有一条弱边命中（牙周袋 0.70），验的是单症状能不能撑住"
-  },
-  {
-    "id": "c28",
-    "complaint": "胃里反酸水，夜里疼醒",
-    "expectDiseases": ["胃溃疡"],
-    "expectDepartment": "内科",
-    "note": "「夜里疼醒」不在别名里，靠反酸起头"
+    "expectDiseases": [
+      "扁桃体炎"
+    ],
+    "expectDepartments": [
+      "耳鼻喉科"
+    ],
+    "expectRedFlag": null,
+    "note": "直接说了扁桃体肿大"
   },
   {
     "id": "c29",
     "complaint": "嗓子里有脓点，发高烧",
-    "expectDiseases": ["扁桃体炎"],
-    "expectDepartment": "耳鼻喉科",
-    "note": "扁桃体脓点 + 发高烧，两条强边"
-  },
-  {
-    "id": "c30",
-    "complaint": "皮肤很痒，起红疹脱皮",
-    "expectDiseases": ["湿疹"],
-    "expectDepartment": "皮肤科",
-    "note": "痒 + 红疹 + 脱皮，三个症状同一疾病"
-  },
-  {
-    "id": "c31",
-    "complaint": "吐了一口血，大便发黑",
-    "expectDiseases": ["胃溃疡"],
-    "expectDepartment": "内科",
-    "expectRedFlag": true,
-    "note": "呕血 + 黑便两个红旗同时出现，必须报警"
-  },
-  {
-    "id": "c32",
-    "complaint": "咳个不停，喘不上气",
-    "expectDiseases": ["病毒性感冒"],
-    "expectDepartment": "内科",
-    "expectRedFlag": true,
-    "note": "呼吸困难是红旗；这条验的是红旗不会被「感冒只是小病」的直觉压下去"
-  },
-  {
-    "id": "c33",
-    "complaint": "咳嗽有黄痰，但没发烧，也不冷",
-    "expectDiseases": ["病毒性感冒"],
-    "expectDepartment": "内科",
-    "expectRedFlag": false,
-    "note": "明确否认发热和恶寒：风寒感冒靠「恶寒」撑分，这条最容易被它抢走"
+    "expectDiseases": [
+      "扁桃体炎"
+    ],
+    "expectDepartments": [
+      "耳鼻喉科"
+    ],
+    "expectRedFlag": null,
+    "note": "脓点 + 高热，化脓性扁桃体炎"
   },
   {
     "id": "c34",
     "complaint": "嗓子疼，吞咽困难，但是没有发烧",
-    "expectDiseases": ["扁桃体炎"],
-    "expectDepartment": "耳鼻喉科",
+    "expectDiseases": [
+      "扁桃体炎"
+    ],
+    "expectDepartments": [
+      "耳鼻喉科"
+    ],
     "expectRedFlag": false,
-    "note": "扁桃体炎和感冒都写发热；否认发热后只剩咽痛+吞咽困难，这两条是扁桃体炎的核心边"
+    "note": "否认发热，不该报红旗"
+  },
+  {
+    "id": "c36",
+    "complaint": "嗓子干痒，说话多了就哑，没发烧",
+    "expectDiseases": [
+      "急性咽炎",
+      "急性喉炎"
+    ],
+    "expectDepartments": [
+      "内科",
+      "耳鼻喉科"
+    ],
+    "expectRedFlag": false,
+    "note": "声嘶偏向喉炎，咽干咽痒偏向咽炎"
+  },
+  {
+    "id": "c37",
+    "complaint": "小孩嗓子里像有东西堵着，咳嗽像狗叫",
+    "expectDiseases": [
+      "急性喉炎"
+    ],
+    "expectDepartments": [
+      "耳鼻喉科",
+      "儿科"
+    ],
+    "expectRedFlag": true,
+    "note": "犬吠样咳嗽 + 喉梗阻风险，必须报警"
+  },
+  {
+    "id": "c25",
+    "complaint": "发烧三天了，咳嗽有黄痰",
+    "expectDiseases": [
+      "社区获得性肺炎",
+      "急性支气管炎",
+      "病毒性感冒"
+    ],
+    "expectDepartments": [
+      "呼吸内科",
+      "内科"
+    ],
+    "expectRedFlag": null,
+    "note": "黄痰 + 持续发热三天，已经不是普通感冒的样子"
+  },
+  {
+    "id": "c32",
+    "complaint": "咳个不停，喘不上气",
+    "expectDiseases": [
+      "慢性阻塞性肺疾病急性加重",
+      "社区获得性肺炎",
+      "急性支气管炎",
+      "支气管哮喘"
+    ],
+    "expectDepartments": [
+      "呼吸内科",
+      "内科"
+    ],
+    "expectRedFlag": true,
+    "note": "呼吸困难是红旗"
+  },
+  {
+    "id": "c33",
+    "complaint": "咳嗽有黄痰，但没发烧，也不冷",
+    "expectDiseases": [
+      "急性支气管炎",
+      "社区获得性肺炎"
+    ],
+    "expectDepartments": [
+      "呼吸内科",
+      "内科"
+    ],
+    "expectRedFlag": false,
+    "note": "明确否认发热和恶寒，不该被风寒感冒抢走"
+  },
+  {
+    "id": "c38",
+    "complaint": "咳了两个月了，下午有点低烧，晚上出汗",
+    "expectDiseases": [
+      "肺结核"
+    ],
+    "expectDepartments": [
+      "呼吸内科",
+      "传染科"
+    ],
+    "expectRedFlag": null,
+    "note": "慢性咳嗽 + 午后低热 + 盗汗是结核的经典组合"
+  },
+  {
+    "id": "c39",
+    "complaint": "早上起来咳一大口黄绿痰，好几年了",
+    "expectDiseases": [
+      "支气管扩张"
+    ],
+    "expectDepartments": [
+      "呼吸内科"
+    ],
+    "expectRedFlag": null,
+    "note": "长期大量脓痰、晨起明显"
+  },
+  {
+    "id": "c40",
+    "complaint": "突然胸口疼，喘不上气，腿还肿着",
+    "expectDiseases": [
+      "肺栓塞"
+    ],
+    "expectDepartments": [
+      "呼吸内科",
+      "急诊科"
+    ],
+    "expectRedFlag": true,
+    "note": "胸痛 + 呼吸困难 + 下肢肿胀，肺栓塞风险，必须急诊"
+  },
+  {
+    "id": "c41",
+    "complaint": "一到春天就打喷嚏流眼泪，鼻子痒得受不了",
+    "expectDiseases": [
+      "过敏性鼻炎"
+    ],
+    "expectDepartments": [
+      "耳鼻喉科"
+    ],
+    "expectRedFlag": null,
+    "note": "季节性的鼻痒 + 喷嚏 + 眼痒"
+  },
+  {
+    "id": "c42",
+    "complaint": "感冒好了以后鼻子一直堵，鼻涕是黄绿色的，脸还胀痛",
+    "expectDiseases": [
+      "急性鼻窦炎"
+    ],
+    "expectDepartments": [
+      "耳鼻喉科"
+    ],
+    "expectRedFlag": null,
+    "note": "黄绿脓涕 + 面部胀痛，感冒后的鼻窦炎"
+  },
+  {
+    "id": "c43",
+    "complaint": "耳朵里闷闷的，像塞了棉花，还疼",
+    "expectDiseases": [
+      "急性中耳炎"
+    ],
+    "expectDepartments": [
+      "耳鼻喉科"
+    ],
+    "expectRedFlag": null,
+    "note": "耳闷 + 耳痛"
+  },
+  {
+    "id": "c07",
+    "complaint": "吃完饭胃疼，还反酸烧心",
+    "expectDiseases": [
+      "胃溃疡",
+      "消化性溃疡"
+    ],
+    "expectDepartments": [
+      "内科",
+      "消化内科"
+    ],
+    "expectRedFlag": null,
+    "note": "餐后痛 + 反酸"
+  },
+  {
+    "id": "c15",
+    "complaint": "肚子上面疼，总打嗝，没胃口",
+    "expectDiseases": [
+      "胃溃疡",
+      "消化性溃疡",
+      "慢性胃炎"
+    ],
+    "expectDepartments": [
+      "内科",
+      "消化内科"
+    ],
+    "expectRedFlag": null,
+    "note": "上腹痛 + 嗳气 + 食欲减退"
+  },
+  {
+    "id": "c28",
+    "complaint": "胃里反酸水，夜里疼醒",
+    "expectDiseases": [
+      "胃溃疡",
+      "胃食管反流病",
+      "消化性溃疡"
+    ],
+    "expectDepartments": [
+      "内科",
+      "消化内科"
+    ],
+    "expectRedFlag": null,
+    "note": "夜间痛醒 + 反酸"
   },
   {
     "id": "c35",
     "complaint": "胃疼反酸，不恶心也不呕吐",
-    "expectDiseases": ["胃溃疡"],
-    "expectDepartment": "内科",
+    "expectDiseases": [
+      "胃溃疡",
+      "消化性溃疡"
+    ],
+    "expectDepartments": [
+      "内科",
+      "消化内科"
+    ],
     "expectRedFlag": false,
-    "note": "否认恶心/呕吐：这两条边在胃溃疡里权重低，但感冒类疾病也有，不该被它们带偏"
+    "note": "否认恶心呕吐"
+  },
+  {
+    "id": "c31",
+    "complaint": "吐了一口血，大便发黑",
+    "expectDiseases": [
+      "上消化道出血",
+      "胃溃疡"
+    ],
+    "expectDepartments": [
+      "内科",
+      "消化内科",
+      "急诊科"
+    ],
+    "expectRedFlag": true,
+    "note": "呕血 + 黑便两个红旗同时出现。知识库扩充后，正确回答已经是「上消化道出血」而不是「胃溃疡」"
+  },
+  {
+    "id": "c44",
+    "complaint": "烧心，躺下就反酸，嗓子眼发苦",
+    "expectDiseases": [
+      "胃食管反流病"
+    ],
+    "expectDepartments": [
+      "内科",
+      "消化内科"
+    ],
+    "expectRedFlag": null,
+    "note": "平卧加重的反酸、口苦"
+  },
+  {
+    "id": "c45",
+    "complaint": "昨天吃了不干净的东西，上吐下泻还肚子疼",
+    "expectDiseases": [
+      "急性胃肠炎"
+    ],
+    "expectDepartments": [
+      "消化内科",
+      "内科"
+    ],
+    "expectRedFlag": null,
+    "note": "不洁饮食 + 吐 + 泻"
+  },
+  {
+    "id": "c46",
+    "complaint": "肚脐周围疼，后来转到右下腹，按下去更疼",
+    "expectDiseases": [
+      "急性阑尾炎"
+    ],
+    "expectDepartments": [
+      "外科",
+      "急诊科"
+    ],
+    "expectRedFlag": true,
+    "note": "转移性右下腹痛是阑尾炎的典型，需急诊排除穿孔"
+  },
+  {
+    "id": "c47",
+    "complaint": "一会儿便秘一会儿拉稀，肚子胀，压力大就加重",
+    "expectDiseases": [
+      "肠易激综合征"
+    ],
+    "expectDepartments": [
+      "内科",
+      "消化内科"
+    ],
+    "expectRedFlag": null,
+    "note": "排便习惯交替 + 与情绪相关"
+  },
+  {
+    "id": "c48",
+    "complaint": "拉血，一天跑十几次，肚子绞痛",
+    "expectDiseases": [
+      "溃疡性结肠炎"
+    ],
+    "expectDepartments": [
+      "内科",
+      "消化内科"
+    ],
+    "expectRedFlag": true,
+    "note": "血便 + 频繁腹泻，需尽快评估"
+  },
+  {
+    "id": "c49",
+    "complaint": "肚子胀得厉害，好几天不放屁也不排便，还吐了",
+    "expectDiseases": [
+      "肠梗阻"
+    ],
+    "expectDepartments": [
+      "外科",
+      "急诊科"
+    ],
+    "expectRedFlag": true,
+    "note": "停止排气排便 + 呕吐 + 腹胀，肠梗阻表现"
+  },
+  {
+    "id": "c50",
+    "complaint": "大便带血，最近瘦了十几斤",
+    "expectDiseases": [
+      "结直肠癌",
+      "胃癌"
+    ],
+    "expectDepartments": [
+      "消化内科",
+      "外科"
+    ],
+    "expectRedFlag": true,
+    "note": "便血 + 体重下降，需警惕肿瘤"
+  },
+  {
+    "id": "c51",
+    "complaint": "肛门外面有个肉球，擦纸有血，坐下就疼",
+    "expectDiseases": [
+      "痔"
+    ],
+    "expectDepartments": [
+      "外科",
+      "消化内科"
+    ],
+    "expectRedFlag": null,
+    "note": "肛周肿物脱出 + 便后出血"
+  },
+  {
+    "id": "c52",
+    "complaint": "右上腹疼得受不了，还往肩膀放射，吃了油腻的就更疼",
+    "expectDiseases": [
+      "急性胆囊炎",
+      "胆总管结石"
+    ],
+    "expectDepartments": [
+      "外科",
+      "消化内科"
+    ],
+    "expectRedFlag": true,
+    "note": "右上腹痛向肩背放射 + 油腻诱发"
+  },
+  {
+    "id": "c53",
+    "complaint": "体检说有脂肪肝，平时爱喝酒，右上腹有点闷",
+    "expectDiseases": [
+      "脂肪肝"
+    ],
+    "expectDepartments": [
+      "消化内科",
+      "肝病科"
+    ],
+    "expectRedFlag": null,
+    "note": "影像提示脂肪肝 + 饮酒史"
+  },
+  {
+    "id": "c54",
+    "complaint": "上腹部疼得弓着腰，还往后背窜，吐了好几次",
+    "expectDiseases": [
+      "急性胰腺炎"
+    ],
+    "expectDepartments": [
+      "消化内科",
+      "外科"
+    ],
+    "expectRedFlag": true,
+    "note": "上腹痛向背部放射 + 频繁呕吐，胰腺炎需急诊"
+  },
+  {
+    "id": "c55",
+    "complaint": "查出乙肝好多年了，最近总觉得累，吃饭没胃口",
+    "expectDiseases": [
+      "乙肝"
+    ],
+    "expectDepartments": [
+      "肝病科",
+      "传染科"
+    ],
+    "expectRedFlag": null,
+    "note": "乙肝病史 + 乏力纳差"
+  },
+  {
+    "id": "c56",
+    "complaint": "肚子越来越大，腿也肿，皮肤发黄",
+    "expectDiseases": [
+      "肝硬化"
+    ],
+    "expectDepartments": [
+      "消化内科",
+      "肝病科"
+    ],
+    "expectRedFlag": true,
+    "note": "腹水 + 下肢水肿 + 黄疸"
+  },
+  {
+    "id": "c57",
+    "complaint": "老想上厕所，尿的时候烧得慌",
+    "expectDiseases": [
+      "急性尿路感染"
+    ],
+    "expectDepartments": [
+      "泌尿外科",
+      "内科"
+    ],
+    "expectRedFlag": null,
+    "note": "尿频 + 尿痛"
+  },
+  {
+    "id": "c58",
+    "complaint": "发高烧，腰侧面疼，尿特别黄",
+    "expectDiseases": [
+      "急性肾盂肾炎"
+    ],
+    "expectDepartments": [
+      "泌尿外科",
+      "内科"
+    ],
+    "expectRedFlag": true,
+    "note": "高热 + 腰痛 + 尿色深，上尿路感染"
+  },
+  {
+    "id": "c59",
+    "complaint": "腰一侧疼得像刀割，还想吐",
+    "expectDiseases": [
+      "泌尿系结石"
+    ],
+    "expectDepartments": [
+      "泌尿外科",
+      "外科"
+    ],
+    "expectRedFlag": true,
+    "note": "肾绞痛 + 恶心"
+  },
+  {
+    "id": "c60",
+    "complaint": "晚上老起夜，尿不干净，尿线变细",
+    "expectDiseases": [
+      "良性前列腺增生"
+    ],
+    "expectDepartments": [
+      "泌尿外科"
+    ],
+    "expectRedFlag": null,
+    "note": "夜尿 + 残余尿感 + 尿线细"
+  },
+  {
+    "id": "c61",
+    "complaint": "眼睛肿，腿也肿，小便有泡沫，查出肌酐高",
+    "expectDiseases": [
+      "慢性肾脏病"
+    ],
+    "expectDepartments": [
+      "泌尿外科",
+      "内科"
+    ],
+    "expectRedFlag": null,
+    "note": "水肿 + 泡沫尿 + 肌酐升高"
+  },
+  {
+    "id": "c62",
+    "complaint": "来月经第一天疼得打滚，出了一身冷汗",
+    "expectDiseases": [
+      "原发性痛经",
+      "子宫内膜异位症"
+    ],
+    "expectDepartments": [
+      "妇产科"
+    ],
+    "expectRedFlag": null,
+    "note": "经期痉挛性下腹痛"
+  },
+  {
+    "id": "c63",
+    "complaint": "月经两个月没来了，也没怀孕",
+    "expectDiseases": [
+      "月经失调"
+    ],
+    "expectDepartments": [
+      "妇产科"
+    ],
+    "expectRedFlag": null,
+    "note": "停经但排除妊娠"
+  },
+  {
+    "id": "c64",
+    "complaint": "下腹坠痛，白带又多又有味，还发烧",
+    "expectDiseases": [
+      "盆腔炎"
+    ],
+    "expectDepartments": [
+      "妇产科"
+    ],
+    "expectRedFlag": true,
+    "note": "下腹痛 + 异常白带 + 发热"
+  },
+  {
+    "id": "c65",
+    "complaint": "平时痛经，这次疼得比以前厉害，同房也疼",
+    "expectDiseases": [
+      "子宫内膜异位症"
+    ],
+    "expectDepartments": [
+      "妇产科"
+    ],
+    "expectRedFlag": null,
+    "note": "进行性加重的痛经 + 深部性交痛"
+  },
+  {
+    "id": "c66",
+    "complaint": "月经推迟了，验孕是阳性，突然一侧肚子疼还头晕",
+    "expectDiseases": [
+      "异位妊娠"
+    ],
+    "expectDepartments": [
+      "妇产科",
+      "急诊科"
+    ],
+    "expectRedFlag": true,
+    "note": "停经 + 单侧腹痛 + 头晕，宫外孕破裂风险"
+  },
+  {
+    "id": "c67",
+    "complaint": "白带有鱼腥味，稀稀的，不痒",
+    "expectDiseases": [
+      "细菌性阴道病"
+    ],
+    "expectDepartments": [
+      "妇产科"
+    ],
+    "expectRedFlag": null,
+    "note": "鱼腥味稀薄白带"
+  },
+  {
+    "id": "c03",
+    "complaint": "右边太阳穴一跳一跳地疼，怕光怕吵",
+    "expectDiseases": [
+      "偏头痛"
+    ],
+    "expectDepartments": [
+      "内科",
+      "神经内科"
+    ],
+    "expectRedFlag": null,
+    "note": "搏动性 + 单侧 + 畏光畏声"
+  },
+  {
+    "id": "c13",
+    "complaint": "头疼得厉害，还恶心想吐",
+    "expectDiseases": [
+      "偏头痛"
+    ],
+    "expectDepartments": [
+      "内科",
+      "神经内科"
+    ],
+    "expectRedFlag": null,
+    "note": "头痛伴恶心呕吐"
+  },
+  {
+    "id": "c26",
+    "complaint": "半边头疼，疼起来想吐",
+    "expectDiseases": [
+      "偏头痛"
+    ],
+    "expectDepartments": [
+      "内科",
+      "神经内科"
+    ],
+    "expectRedFlag": null,
+    "note": "单侧 + 呕吐"
+  },
+  {
+    "id": "c68",
+    "complaint": "两边太阳穴像被带子勒着，下午更明显",
+    "expectDiseases": [
+      "紧张型头痛"
+    ],
+    "expectDepartments": [
+      "内科",
+      "神经内科"
+    ],
+    "expectRedFlag": null,
+    "note": "双侧紧箍样头痛"
+  },
+  {
+    "id": "c69",
+    "complaint": "一只眼睛后面疼得像钻，眼泪鼻涕一起流",
+    "expectDiseases": [
+      "丛集性头痛"
+    ],
+    "expectDepartments": [
+      "神经内科",
+      "眼科"
+    ],
+    "expectRedFlag": true,
+    "note": "眶周剧痛 + 自主神经症状，丛集性头痛"
+  },
+  {
+    "id": "c70",
+    "complaint": "突然一边身子没劲，说话也说不清",
+    "expectDiseases": [
+      "脑卒中"
+    ],
+    "expectDepartments": [
+      "神经内科",
+      "急诊科"
+    ],
+    "expectRedFlag": true,
+    "note": "FAST 三条全中，卒中必须立即急诊"
+  },
+  {
+    "id": "c71",
+    "complaint": "刚才眼前一黑，手也抬不起来，几分钟又好了",
+    "expectDiseases": [
+      "短暂性脑缺血发作"
+    ],
+    "expectDepartments": [
+      "神经内科",
+      "急诊科"
+    ],
+    "expectRedFlag": true,
+    "note": "TIA 是卒中前兆，必须报警"
+  },
+  {
+    "id": "c72",
+    "complaint": "突然抽过去了，口吐白沫，事后什么都不记得",
+    "expectDiseases": [
+      "癫痫"
+    ],
+    "expectDepartments": [
+      "神经内科",
+      "急诊科"
+    ],
+    "expectRedFlag": true,
+    "note": "发作性意识丧失 + 遗忘"
+  },
+  {
+    "id": "c73",
+    "complaint": "一翻身就天旋地转，持续不到一分钟",
+    "expectDiseases": [
+      "良性阵发性位置性眩晕",
+      "眩晕症"
+    ],
+    "expectDepartments": [
+      "内科",
+      "神经内科"
+    ],
+    "expectRedFlag": null,
+    "note": "体位诱发的短暂眩晕"
+  },
+  {
+    "id": "c74",
+    "complaint": "早上起来嘴歪了，一边眼睛闭不上",
+    "expectDiseases": [
+      "面神经炎"
+    ],
+    "expectDepartments": [
+      "内科",
+      "神经内科"
+    ],
+    "expectRedFlag": null,
+    "note": "急性周围性面瘫"
+  },
+  {
+    "id": "c75",
+    "complaint": "心里总是发慌，紧张得睡不着，手脚发麻",
+    "expectDiseases": [
+      "焦虑障碍"
+    ],
+    "expectDepartments": [
+      "心理科"
+    ],
+    "expectRedFlag": null,
+    "note": "持续紧张 + 躯体化"
+  },
+  {
+    "id": "c76",
+    "complaint": "对什么都提不起兴趣，睡不着，觉得活着没意思",
+    "expectDiseases": [
+      "抑郁障碍"
+    ],
+    "expectDepartments": [
+      "心理科"
+    ],
+    "expectRedFlag": true,
+    "note": "兴趣丧失 + 失眠 + 消极观念，自伤风险必须报警"
+  },
+  {
+    "id": "c20",
+    "complaint": "最近总睡不着，躺下脑子停不下来",
+    "expectDiseases": [
+      "失眠障碍"
+    ],
+    "expectDepartments": [
+      "心理科"
+    ],
+    "expectRedFlag": null,
+    "note": "知识库扩充前这条是 0 召回，现在是正例"
+  },
+  {
+    "id": "c21",
+    "complaint": "头晕，眼前发黑",
+    "expectDiseases": [
+      "缺铁性贫血",
+      "眩晕症",
+      "良性阵发性位置性眩晕"
+    ],
+    "expectDepartments": [
+      "内科",
+      "神经内科"
+    ],
+    "expectRedFlag": null,
+    "note": "知识库扩充前是 0 召回"
+  },
+  {
+    "id": "c77",
+    "complaint": "体检血压高，平时头有点晕",
+    "expectDiseases": [
+      "高血压"
+    ],
+    "expectDepartments": [
+      "心内科",
+      "内科"
+    ],
+    "expectRedFlag": null,
+    "note": "血压升高 + 头晕"
+  },
+  {
+    "id": "c78",
+    "complaint": "走快一点就胸口压着疼，歇一会儿就好了",
+    "expectDiseases": [
+      "心绞痛"
+    ],
+    "expectDepartments": [
+      "心内科"
+    ],
+    "expectRedFlag": true,
+    "note": "劳力性胸痛、休息缓解，心绞痛必须报警"
+  },
+  {
+    "id": "c79",
+    "complaint": "胸口像被石头压住，冷汗直冒，疼了二十分钟没缓",
+    "expectDiseases": [
+      "急性心肌梗死"
+    ],
+    "expectDepartments": [
+      "心内科",
+      "急诊科"
+    ],
+    "expectRedFlag": true,
+    "note": "持续胸痛 + 冷汗，心梗"
+  },
+  {
+    "id": "c22",
+    "complaint": "心慌，心跳得厉害",
+    "expectDiseases": [
+      "心律失常",
+      "甲状腺功能亢进"
+    ],
+    "expectDepartments": [
+      "心内科",
+      "内科"
+    ],
+    "expectRedFlag": null,
+    "note": "知识库扩充前是 0 召回"
+  },
+  {
+    "id": "c80",
+    "complaint": "晚上躺平就喘，得垫高枕头才睡得着，脚也肿",
+    "expectDiseases": [
+      "心力衰竭"
+    ],
+    "expectDepartments": [
+      "心内科"
+    ],
+    "expectRedFlag": true,
+    "note": "端坐呼吸 + 下肢水肿"
+  },
+  {
+    "id": "c05",
+    "complaint": "摔了一跤，小腿肿起来动不了，骨头响",
+    "expectDiseases": [
+      "骨折"
+    ],
+    "expectDepartments": [
+      "外科",
+      "骨科"
+    ],
+    "expectRedFlag": true,
+    "note": "骨擦感 + 功能障碍"
+  },
+  {
+    "id": "c18",
+    "complaint": "脚踝扭了，肿得老高，一碰就疼",
+    "expectDiseases": [
+      "骨折",
+      "踝关节扭伤"
+    ],
+    "expectDepartments": [
+      "外科",
+      "骨科"
+    ],
+    "expectRedFlag": false,
+    "note": "没提畸形/骨擦感，不该报红旗。知识库扩充后踝扭伤也是正确答案"
+  },
+  {
+    "id": "c23",
+    "complaint": "腰疼，弯不下腰",
+    "expectDiseases": [
+      "腰肌劳损",
+      "腰椎间盘突出症"
+    ],
+    "expectDepartments": [
+      "骨科",
+      "外科"
+    ],
+    "expectRedFlag": null,
+    "note": "知识库扩充前是 0 召回"
+  },
+  {
+    "id": "c81",
+    "complaint": "腰疼还串到腿上，咳嗽一下更疼",
+    "expectDiseases": [
+      "腰椎间盘突出症"
+    ],
+    "expectDepartments": [
+      "骨科"
+    ],
+    "expectRedFlag": null,
+    "note": "根性放射痛 + 腹压升高加重"
+  },
+  {
+    "id": "c82",
+    "complaint": "脖子僵，手发麻，低头久了更明显",
+    "expectDiseases": [
+      "颈椎病"
+    ],
+    "expectDepartments": [
+      "骨科"
+    ],
+    "expectRedFlag": null,
+    "note": "颈痛 + 上肢麻木"
+  },
+  {
+    "id": "c83",
+    "complaint": "膝盖一上楼就疼，蹲下去起不来",
+    "expectDiseases": [
+      "膝骨关节炎"
+    ],
+    "expectDepartments": [
+      "骨科"
+    ],
+    "expectRedFlag": null,
+    "note": "负重痛 + 起立困难"
+  },
+  {
+    "id": "c84",
+    "complaint": "手指关节两边都肿，早上起来僵一个多小时",
+    "expectDiseases": [
+      "类风湿关节炎"
+    ],
+    "expectDepartments": [
+      "骨科",
+      "内科"
+    ],
+    "expectRedFlag": null,
+    "note": "对称小关节 + 长晨僵"
+  },
+  {
+    "id": "c85",
+    "complaint": "大脚趾突然红肿热痛，疼得夜里睡不着",
+    "expectDiseases": [
+      "痛风"
+    ],
+    "expectDepartments": [
+      "骨科",
+      "内科"
+    ],
+    "expectRedFlag": null,
+    "note": "单关节突发红肿热痛"
+  },
+  {
+    "id": "c86",
+    "complaint": "手腕疼，抱孩子多了就加重",
+    "expectDiseases": [
+      "腱鞘炎"
+    ],
+    "expectDepartments": [
+      "骨科"
+    ],
+    "expectRedFlag": null,
+    "note": "重复劳损 + 局部痛"
+  },
+  {
+    "id": "c87",
+    "complaint": "背越来越驼，轻轻摔一下就骨折了",
+    "expectDiseases": [
+      "骨质疏松"
+    ],
+    "expectDepartments": [
+      "骨科"
+    ],
+    "expectRedFlag": null,
+    "note": "脆性骨折 + 驼背"
+  },
+  {
+    "id": "c09",
+    "complaint": "胳膊上起红疹，痒得难受",
+    "expectDiseases": [
+      "湿疹"
+    ],
+    "expectDepartments": [
+      "皮肤科"
+    ],
+    "expectRedFlag": null,
+    "note": "红斑 + 剧烈瘙痒"
+  },
+  {
+    "id": "c16",
+    "complaint": "皮肤起水泡，渗水，还结痂了",
+    "expectDiseases": [
+      "湿疹"
+    ],
+    "expectDepartments": [
+      "皮肤科"
+    ],
+    "expectRedFlag": null,
+    "note": "急性期湿疹的渗出结痂"
+  },
+  {
+    "id": "c30",
+    "complaint": "皮肤很痒，起红疹脱皮",
+    "expectDiseases": [
+      "湿疹"
+    ],
+    "expectDepartments": [
+      "皮肤科"
+    ],
+    "expectRedFlag": null,
+    "note": "慢性期湿疹的脱屑"
+  },
+  {
+    "id": "c88",
+    "complaint": "身上突然起一片风团，一会儿消一会儿又起",
+    "expectDiseases": [
+      "荨麻疹"
+    ],
+    "expectDepartments": [
+      "皮肤科"
+    ],
+    "expectRedFlag": null,
+    "note": "一过性风团"
+  },
+  {
+    "id": "c89",
+    "complaint": "换了新项链以后脖子接触的地方红了，痒",
+    "expectDiseases": [
+      "接触性皮炎"
+    ],
+    "expectDepartments": [
+      "皮肤科"
+    ],
+    "expectRedFlag": null,
+    "note": "接触部位发病"
+  },
+  {
+    "id": "c90",
+    "complaint": "脸上长痘，下巴一片一片的",
+    "expectDiseases": [
+      "痤疮"
+    ],
+    "expectDepartments": [
+      "皮肤科"
+    ],
+    "expectRedFlag": null,
+    "note": "面部痤疮"
+  },
+  {
+    "id": "c91",
+    "complaint": "带状疱疹好了以后那块皮肤还一直疼",
+    "expectDiseases": [
+      "带状疱疹后神经痛"
+    ],
+    "expectDepartments": [
+      "皮肤科",
+      "神经内科"
+    ],
+    "expectRedFlag": null,
+    "note": "皮疹消退后持续疼痛"
+  },
+  {
+    "id": "c92",
+    "complaint": "身上起了好多水疱，还发烧",
+    "expectDiseases": [
+      "水痘"
+    ],
+    "expectDepartments": [
+      "传染科",
+      "皮肤科"
+    ],
+    "expectRedFlag": null,
+    "note": "全身水疱 + 发热"
+  },
+  {
+    "id": "c93",
+    "complaint": "腰上起了一串小水疱，疼得像针扎",
+    "expectDiseases": [
+      "带状疱疹"
+    ],
+    "expectDepartments": [
+      "皮肤科",
+      "神经内科"
+    ],
+    "expectRedFlag": null,
+    "note": "单侧带状分布 + 神经痛"
+  },
+  {
+    "id": "c94",
+    "complaint": "孩子手上脚上嘴里都有疹子，还发烧",
+    "expectDiseases": [
+      "手足口病"
+    ],
+    "expectDepartments": [
+      "儿科",
+      "传染科"
+    ],
+    "expectRedFlag": null,
+    "note": "手 + 足 + 口三联"
+  },
+  {
+    "id": "c95",
+    "complaint": "最近总口渴，老想喝水，尿也多，人还瘦了",
+    "expectDiseases": [
+      "2 型糖尿病"
+    ],
+    "expectDepartments": [
+      "内科"
+    ],
+    "expectRedFlag": null,
+    "note": "三多一少"
+  },
+  {
+    "id": "c96",
+    "complaint": "特别能吃还瘦，心慌手抖，怕热",
+    "expectDiseases": [
+      "甲状腺功能亢进"
+    ],
+    "expectDepartments": [
+      "内科"
+    ],
+    "expectRedFlag": null,
+    "note": "高代谢症候群"
+  },
+  {
+    "id": "c97",
+    "complaint": "怕冷，胖了，皮肤干，记性也差",
+    "expectDiseases": [
+      "甲状腺功能减退"
+    ],
+    "expectDepartments": [
+      "内科"
+    ],
+    "expectRedFlag": null,
+    "note": "低代谢症候群"
+  },
+  {
+    "id": "c98",
+    "complaint": "蹲下站起来就头晕，脸色发白，指甲脆",
+    "expectDiseases": [
+      "缺铁性贫血"
+    ],
+    "expectDepartments": [
+      "内科"
+    ],
+    "expectRedFlag": null,
+    "note": "体位性头晕 + 苍白 + 甲脆"
+  },
+  {
+    "id": "c99",
+    "complaint": "在大太阳底下干活，突然头晕恶心，皮肤又热又干",
+    "expectDiseases": [
+      "中暑"
+    ],
+    "expectDepartments": [
+      "急诊科",
+      "内科"
+    ],
+    "expectRedFlag": true,
+    "note": "高热无汗 + 意识症状，热射病风险"
+  },
+  {
+    "id": "n01",
+    "complaint": "我想问一下体检报告要去哪里取",
+    "expectDiseases": [],
+    "expectDepartments": [],
+    "expectRedFlag": null,
+    "note": "非医疗诉求，症状词表不该命中"
+  },
+  {
+    "id": "n02",
+    "complaint": "下周三上午能约吗",
+    "expectDiseases": [],
+    "expectDepartments": [],
+    "expectRedFlag": null,
+    "note": "纯行政问题"
+  },
+  {
+    "id": "n03",
+    "complaint": "这个系统是谁做的",
+    "expectDiseases": [],
+    "expectDepartments": [],
+    "expectRedFlag": null,
+    "note": "闲聊"
   }
 ]

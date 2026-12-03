@@ -83,7 +83,10 @@ public class SymptomNormalizer {
     private static final String GAP_ALLOWED =
             "了着过得的地个只些点儿一两三四几半里外上下中内前后边"
                     + "是有很太都也还就又再才刚一直点儿种样么之其该把被让给对从向于"
-                    + "长出起";
+                    + "长出起"
+                    // 时间量词：「月经两个月没来了」「咳了三天」这类主诉里
+                    // 夹在中间的就是这几个字，不放行整条主诉都召不回来
+                    + "月日天周年";
 
     private final SymptomMapper symptomMapper;
 

@@ -18,6 +18,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -50,6 +51,22 @@ public class KnowledgeRetrievalService {
     private static final int TOP_K = 3;
     /** 单次批量召回的上限，留足重排空间 */
     private static final int RECALL_LIMIT = 50;
+
+    /**
+     * 兜底检索的最低命中密度：命中得分 ÷ 切出的词数。
+     *
+     * <p>没有这个门槛时，只要分数 > 0 就能进 Top3 —— 而 2 字词命中正文一次就值 1 分，
+     * 于是几个毫不相干的病能被凑成「参考来源」。真实事故：一句和疾病完全无关的咨询
+     * 被标注成「参考了：口腔溃疡、胃溃疡、扁桃体炎」，用户以为系统在乱猜。
+     *
+     * <p>为什么用密度而不是固定分数：同样 3 分，38 个词的短主诉是「命中密集」，
+     * 275 个词的长文则是「满篇噪声里凑出来的 3 分」—— 固定阈值区分不了这两者，
+     * 而密度自动按输入长度归一。
+     *
+     * <p>0.10 是实测值（设计文档第 23 章）：正常主诉的命中密度普遍在 0.10 以上，
+     * 纯噪声文本压到 0.01~0.04。
+     */
+    private static final double MIN_HIT_DENSITY = 0.10;
 
     private final RetrievalStrategy retrievalStrategy;
     private final IllnessMedicineRelMapper relMapper;
@@ -326,17 +343,36 @@ public class KnowledgeRetrievalService {
     private List<Illness> rankIllnesses(List<String> keywords) {
         var candidates = retrievalStrategy.recallIllnesses(keywords, RECALL_LIMIT);
         var ranked = candidates.stream()
-                .map(i -> new Scored<>(i, scoreIllness(i, keywords)))
-                .filter(s -> s.score > 0)
-                .sorted(Comparator.comparingInt((Scored<Illness> s) -> s.score).reversed())
+                .map(i -> Map.entry(i, scoreIllness(i, keywords)))
+                .filter(e -> keep(e.getValue(), keywords.size()))
+                .sorted(Comparator.comparingInt(
+                        (Map.Entry<Illness, ScoreDetail> e) -> e.getValue().total()).reversed())
                 .limit(TOP_K)
-                .map(s -> s.item)
+                .map(Map.Entry::getKey)
                 .collect(Collectors.toList());
 
         // 只给最终入选的 Top3 补关联药品，不是给整个 50 条召回窗口补：
         // 排名之外的条目根本不会进上下文，逐条查关联表纯属浪费 SQL。
         for (var illness : ranked) attachMedicines(illness);
         return ranked;
+    }
+
+    /**
+     * 兜底路径的入选判据。
+     *
+     * <p>两条放行理由，满足任一即可：
+     * <ol>
+     *   <li><b>名称命中</b> —— 患者直接说了病名（「溃疡」「便秘」），这本身就是强信号，
+     *       不该因为正文没再命中而被门槛拦掉；</li>
+     *   <li><b>正文命中够密集</b> —— 命中得分占切出词数的比例达到 {@link #MIN_HIT_DENSITY}。</li>
+     * </ol>
+     *
+     * <p>反过来，长文本里靠零星通用词凑出来的低密度命中会被挡在门外。
+     */
+    private static boolean keep(ScoreDetail detail, int keywordCount) {
+        if (detail.total() <= 0) return false;
+        if (detail.nameHit()) return true;
+        return detail.total() / (double) Math.max(keywordCount, 1) >= MIN_HIT_DENSITY;
     }
 
     /**
@@ -367,11 +403,12 @@ public class KnowledgeRetrievalService {
     private List<Medicine> rankMedicines(List<String> keywords) {
         var candidates = retrievalStrategy.recallMedicines(keywords, RECALL_LIMIT);
         return candidates.stream()
-                .map(m -> new Scored<>(m, scoreMedicine(m, keywords)))
-                .filter(s -> s.score > 0)
-                .sorted(Comparator.comparingInt((Scored<Medicine> s) -> s.score).reversed())
+                .map(m -> Map.entry(m, scoreMedicine(m, keywords)))
+                .filter(e -> keep(e.getValue(), keywords.size()))
+                .sorted(Comparator.comparingInt(
+                        (Map.Entry<Medicine, ScoreDetail> e) -> e.getValue().total()).reversed())
                 .limit(TOP_K)
-                .map(s -> s.item)
+                .map(Map.Entry::getKey)
                 .collect(Collectors.toList());
     }
 
@@ -379,36 +416,48 @@ public class KnowledgeRetrievalService {
      * 相关度打分：命中词越多分越高；命中词越长分越高（4 字词比 2 字词更具区分度）。
      * 名称命中权重最高，其次是功效/症状描述。
      */
-    private int scoreIllness(Illness illness, List<String> keywords) {
+    private ScoreDetail scoreIllness(Illness illness, List<String> keywords) {
         var name = nullToEmpty(illness.getName());
         var body = nullToEmpty(illness.getCause()) + nullToEmpty(illness.getSymptom())
                 + nullToEmpty(illness.getSpecialSymptom());
         return scoreAgainst(name, body, keywords);
     }
 
-    private int scoreMedicine(Medicine medicine, List<String> keywords) {
+    private ScoreDetail scoreMedicine(Medicine medicine, List<String> keywords) {
         var name = nullToEmpty(medicine.getName());
         var body = nullToEmpty(medicine.getKeyword()) + nullToEmpty(medicine.getEffect());
         return scoreAgainst(name, body, keywords);
     }
 
-    private int scoreAgainst(String name, String body, List<String> keywords) {
+    /**
+     * 打分并记录「名称有没有直接命中」。
+     *
+     * <p>名称命中要单独记下来：它是「患者说了病名」的强信号，
+     * 光看总分区分不了「说了病名」和「正文里凑了几个通用词」——
+     * 两种情况的分数可能一样高。
+     */
+    private ScoreDetail scoreAgainst(String name, String body, List<String> keywords) {
         int score = 0;
+        boolean nameHit = false;
         for (var kw : keywords) {
             // 词长加权：2 字 +1，3 字 +2，4 字及以上 +3
             int weight = Math.min(kw.length() - 1, 3);
-            if (name.contains(kw)) score += weight * 3;   // 名称命中权重最高
-            else if (body.contains(kw)) score += weight;  // 正文命中
+            if (name.contains(kw)) {
+                score += weight * 3;   // 名称命中权重最高
+                nameHit = true;
+            } else if (body.contains(kw)) {
+                score += weight;       // 正文命中
+            }
         }
-        // 浏览量作为稳定的次要排序因子（避免同分时结果随机）
-        return score;
+        return new ScoreDetail(score, nameHit);
     }
 
     private static String nullToEmpty(String s) {
         return s == null ? "" : s;
     }
 
-    private record Scored<T>(T item, int score) {}
+    /** 打分结果：总分 + 名称是否命中（后者是兜底路径的放行依据之一） */
+    private record ScoreDetail(int total, boolean nameHit) { }
 
     /**
      * 拆词：中文无空格，使用滑动窗口提取 2-4 字短词作为搜索关键词。
