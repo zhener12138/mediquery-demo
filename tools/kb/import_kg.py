@@ -247,28 +247,37 @@ def main():
     new_depts = sorted(t for t in target_depts if t not in have_department)
     for i, name in enumerate(new_depts):
         DEPARTMENT_ID[name] = 100 + i
+        DEPARTMENT_NAME[100 + i] = name
     log("科室：数据集=%d 目标=%d 需新增=%d %s"
         % (len(ds_depts), len(target_depts), len(new_depts), new_depts))
 
     # ---- 症状 ----
+    # 用 dict 而不是 sorted()：sorted 按字典序，语料里多一个词就可能插到任何位置，
+    # 后面所有症状的 id 整体平移，5 万多条边全对不上。
+    # dict 保留首次出现顺序，新词只会追加在末尾，老 id 一个不动。
     sym_counter = collections.Counter()
+    sym_order = {}
     for r in by_name.values():
         for s in (r.get("symptom") or []):
             s = s.strip()
             if symptom_usable(s):
                 sym_counter[s] += 1
-    new_syms = sorted(s for s in sym_counter if s not in have_symptom)
+                sym_order.setdefault(s, None)
+    new_syms = [s for s in sym_order if s not in have_symptom]
     log("症状：可用=%d 已有=%d 需新增=%d" % (len(sym_counter), len(have_symptom), len(new_syms)))
 
     # ---- 疾病 ----
-    new_illness = [n for n in by_name if n not in have_illness]
+    # id 按语料原始顺序预先占位，再过滤要生成的行 —— 这样加清洗规则不会让老 id 漂移。
+    # 被过滤掉的病只是不出现，它占的号空着。
+    ill_id = {name: i for i, name in enumerate(by_name, start=200000)}
+    new_illness = [n for n in by_name
+                   if n not in have_illness and is_real_disease_name(n)]
     log("疾病：需新增=%d（同名合并 %d）" % (len(new_illness), len(by_name) - len(new_illness)))
 
     # ---- id 分配 ----
     # 新增科室的 id 在 main 开头就填进 DEPARTMENT_ID（100 起，sorted 顺序），
     # 因为 pick_category 在生成疾病行时就要用；这里只剩症状/疾病两段。
     sym_id = {name: i for i, name in enumerate(new_syms, start=100000)}
-    ill_id = {name: i for i, name in enumerate(new_illness, start=200000)}
 
     lines = []
     lines.append("-- ============================================================")
@@ -337,6 +346,7 @@ def main():
     lines.append("-- 科室边与症状边单独一批：数据量大，分成多条 INSERT 便于失败时定位。")
     lines.append("")
     dep_rows = []
+    reinforced = []
     sym_rows = []
     for name in new_illness:
         r = by_name[name]
@@ -347,7 +357,7 @@ def main():
             if not t or t in seen_d:
                 continue
             seen_d.add(t)
-            dep_rows.append((iid, t, idx + 1))
+            dep_rows.append((iid, t, idx + 1, None))
         seen_s = set()
         for s in (r.get("symptom") or []):
             s = s.strip()
@@ -361,13 +371,30 @@ def main():
                 continue
             sym_rows.append((iid, sid))
 
+    # 数据集有 15 条病的 cure_department 只有「其他科室/其他综合」，映射后为空。
+    # 不兜底它们就永远拿不到科室建议；category_id 已经按类目兜成了内科这些，
+    # 这里用同一个值补一条边，reason 写明是兜底，避免和真实科室混淆。
+    has_dept = {row[0] for row in dep_rows}
+    for name in new_illness:
+        iid = ill_id[name]
+        if iid in has_dept:
+            continue
+        cid = pick_category(by_name[name], None)
+        dep_rows.append((iid, DEPARTMENT_NAME[cid], 1,
+                         "数据集未标注科室，按疾病类目兜底"))
+        reinforced.append(name)
+
     if dep_rows:
-        lines.append("-- ---------- 疾病-科室边（%d 条） ----------" % len(dep_rows))
+        lines.append("-- ---------- 疾病-科室边（%d 条，其中 %d 条按疾病类目兜底） ----------"
+                     % (len(dep_rows), len(reinforced)))
         CHUNK = 500
         for start in range(0, len(dep_rows), CHUNK):
             part = dep_rows[start:start + CHUNK]
             lines.append("INSERT INTO `disease_department` (`illness_id`, `department`, `priority`, `reason`) VALUES")
-            lines.append(",\n".join("(%d, %s, %d, NULL)" % (a, sql_str(b), c) for a, b, c in part) + ";")
+            lines.append(",\n".join(
+                "(%d, %s, %d, %s)" % (a, sql_str(b), c, sql_str(d)) if d else
+                "(%d, %s, %d, NULL)" % (a, sql_str(b), c)
+                for a, b, c, d in part) + ";")
             lines.append("")
 
     if sym_rows:
@@ -439,6 +466,30 @@ CATEGORY_FALLBACK = {
 }
 
 
+# 病名里出现这些词的是网页标题混进了语料，不是疾病名。
+# 数据集 8808 条里只有 1 条（无标题文档）命中，而它 cause/symptom/desc 全空、0 条边，
+# 属于纯噪声；保留它只会让「文档」这类词召回到一个空病。
+# 只保留能被人说出口的单字病名，其余单字（哕/啘）属于生僻古字，召回不到也不该占位。
+SINGLE_CHAR_DISEASES = {"疖", "痈", "疣", "痱", "痔", "痣", "癣"}
+
+# 「附件」不能裸着挡：附件炎 / 急性附件炎 是正规妇科病（附件 = 输卵管卵巢）。
+# 只有「附件下载」「附件列表」这种网页语境才算噪声，所以单独列组合。
+TITLE_NOISE = re.compile(
+    r"无标题|未命名|文档|表格|图片|下载|首页|wiki|Wiki|http|www\."
+    r"|附件(?:下载|列表|管理|上传)")
+
+
+def is_real_disease_name(name):
+    if not name:
+        return False
+    name = name.strip()
+    if len(name) < 2:
+        # 单字病名（疖/痈/疣/痱/痔）是合法的中医病名，不能按长度一刀切，
+        # 但「哕」这种生僻字既召回不了也没意义，只保留常见的那几个。
+        return name in SINGLE_CHAR_DISEASES
+    return not TITLE_NOISE.search(name)
+
+
 def pick_category(record, target_depts):
     """illness.category_id 是 NOT NULL，必须有值。
 
@@ -481,6 +532,10 @@ RAW_DEPARTMENTS = [
 # 运行时填：科室名 → category_id。新增科室按 sorted 顺序从 100 起，
 # 与 emit_departments 里的 enumerate 用同一个 new_depts 列表，保证两边一致。
 DEPARTMENT_ID = {name: i + 1 for i, name in enumerate(RAW_DEPARTMENTS)}
+
+# 反查：category_id -> 科室名。兜底的科室边要用它把 id 换回名字。
+# 它在运行时会被 emit_departments 更新（新增科室从 100 起）。
+DEPARTMENT_NAME = {v: k for k, v in DEPARTMENT_ID.items()}
 
 
 def dept_sort_key(name):
