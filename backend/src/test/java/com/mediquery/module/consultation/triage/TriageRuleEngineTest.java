@@ -186,6 +186,45 @@ class TriageRuleEngineTest {
                 "给太多科室等于没给，用户还是不知道该挂哪个");
     }
 
+    @Test
+    @DisplayName("「抱小孩」是在描述动作，不能推荐儿科")
+    void careActionObjectIsNotPediatric() {
+        var r = engine.triage("没有肿，也没受过伤，就是反复抱小孩之后开始的");
+
+        assertFalse(r.departments().contains("儿科"),
+                "患者说的是抱孩子抱出来的劳损，他自己是成年人；推荐儿科等于让成人去挂儿科号");
+    }
+
+    @ParameterizedTest(name = "\"{0}\" 里的孩子是动作对象，不算儿科")
+    @DisplayName("带/哄/陪/送 小孩都不算儿科")
+    @ValueSource(strings = {
+            "每天带小孩累得腰疼",
+            "哄小孩睡觉搞得手腕疼",
+            "陪小孩玩了一天膝盖疼",
+            "送小孩上学路上扭了脚"
+    })
+    void careActionsAreNotPediatric(String message) {
+        assertFalse(engine.triage(message).departments().contains("儿科"),
+                "这些句子里的『小孩』都是动作的宾语，不是就诊的患者");
+    }
+
+    @Test
+    @DisplayName("孩子确实是患者时，儿科照常推荐")
+    void realPediatricPatientStillMatches() {
+        assertTrue(engine.triage("孩子发烧了").departments().contains("儿科"));
+        assertTrue(engine.triage("三个月宝宝打了疫苗之后发烧").departments().contains("儿科"));
+        assertTrue(engine.triage("小孩咳嗽一周了").departments().contains("儿科"));
+    }
+
+    @Test
+    @DisplayName("同一个词一次当宾语、一次当主语时，以主语那次为准")
+    void subjectUsageWinsOverObjectUsage() {
+        var r = engine.triage("我抱小孩累的，但是小孩自己也发烧了");
+
+        assertTrue(r.departments().contains("儿科"),
+                "后半句孩子真的生病了，不能因为前半句是『抱小孩』就把整句的儿科否掉");
+    }
+
     // ────────────────────── 给模型的指令 ──────────────────────
 
     @Test

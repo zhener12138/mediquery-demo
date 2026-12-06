@@ -234,6 +234,23 @@ public class GraphRetrievalService {
         }
     }
 
+    /**
+     * 上位科室（五官科、妇产科这类汇总口径）在真实医院里没有对应挂号窗。
+     *
+     * <p>公开语料用「五官科」把眼科、耳鼻喉科、口腔科合在一起；用「妇产科」把
+     * 妇科和产科合在一起。我们的库里因为照搬了数据集，同一个疾病身上同时挂着
+     * 上位和下级两套科室 —— 实测 909 条「五官科」边里有 908 条同时带着下级科室，
+     * 464 条「妇产科」边同理。直接渲染出去，患者会看到「建议科室：五官科」，
+     * 而医院根本没有这个号。
+     *
+     * <p>所以出榜前把「已有下级科室」的上位科室剔掉；只有下级科室缺失时才保留，
+     * 那时它至少还是个可挂的方向。
+     */
+    private static final Map<String, List<String>> UMBRELLA_DEPARTMENTS = Map.of(
+            "五官科", List.of("眼科", "耳鼻喉科", "口腔科"),
+            "妇产科", List.of("妇科", "产科"),
+            "普外科", List.of("肝胆外科", "心胸外科", "神经外科", "泌尿外科", "肛肠科"));
+
     private Map<Integer, List<DiseaseDepartment>> groupDepartments(List<Integer> illnessIds) {
         Map<Integer, List<DiseaseDepartment>> map = new LinkedHashMap<>();
         try {
@@ -247,7 +264,33 @@ public class GraphRetrievalService {
             // 科室缺失只是让建议少一条，不值得让整轮检索失败
             log.warn("补科室失败 illnessIds={}，跳过", illnessIds, e);
         }
+        map.replaceAll((id, list) -> dropUmbrella(list));
         return map;
+    }
+
+    /**
+     * 剔掉「已有下级科室」的上位科室，保留原来的相对顺序。
+     *
+     * <p>过滤后如果一条不剩（下级科室全缺），原样返回 —— 上位科室虽然挂号口径不精确，
+     * 但比「没有建议科室」有用。
+     */
+    private static List<DiseaseDepartment> dropUmbrella(List<DiseaseDepartment> rows) {
+        if (rows == null || rows.size() < 2) {
+            return rows;
+        }
+        var present = new java.util.HashSet<String>();
+        for (var row : rows) {
+            present.add(row.getDepartment());
+        }
+        var kept = new ArrayList<DiseaseDepartment>(rows.size());
+        for (var row : rows) {
+            var children = UMBRELLA_DEPARTMENTS.get(row.getDepartment());
+            if (children != null && children.stream().anyMatch(present::contains)) {
+                continue;
+            }
+            kept.add(row);
+        }
+        return kept.isEmpty() ? rows : kept;
     }
 
     private Map<Integer, List<DiseaseMedicine>> groupMedicines(List<Integer> illnessIds) {

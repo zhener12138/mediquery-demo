@@ -101,6 +101,19 @@ public class TriageRuleEngine {
     );
 
     /**
+     * 儿科要单独处理：「小孩」当宾语时，患者不是小孩。
+     *
+     * <p>真实事故：用户说「没有肿，也没受过伤，就是反复<b>抱小孩</b>之后开始的」，
+     * 这是在描述一個动作（抱孩子抱出来的劳损），患者本人是成年人，
+     * 却被推荐了儿科。同样的错还会出现在「带小孩」「哄小孩」「陪小孩」上。
+     *
+     * <p>所以儿科关键词多一道判断：它前面紧挨着一个照料动作词时，那处命中不算数。
+     * 只排除「紧挨在左边」，不看右边 —— 「抱小孩」要排除，但「小孩抱不动」里
+     * 小孩确实是主语，不该被排除。
+     */
+    private static final String CARE_ACTION_BEFORE_CHILD = "抱带哄陪送看领接教逗";
+
+    /**
      * 单条消息的预筛入口。
      *
      * <p>实现上刻意不做分词：直接用 {@code contains} 扫全部词。
@@ -164,6 +177,9 @@ public class TriageRuleEngine {
         for (var entry : DEPARTMENT_HINTS.entrySet()) {
             int hit = 0;
             for (String kw : entry.getValue()) {
+                if ("儿科".equals(entry.getKey()) && isCareObject(text, kw)) {
+                    continue;
+                }
                 if (NegationMatcher.containsUnnegated(text, kw)) {
                     hit++;
                 }
@@ -179,6 +195,31 @@ public class TriageRuleEngine {
             out.add(d.name);
         }
         return out;
+    }
+
+    /**
+     * 这个儿科关键词是不是被当成「动作的对象」在用。
+     *
+     * <p>判据只有一条：关键词紧左边一个字是照料动作（抱/带/哄/陪/送/看/领/接/教/逗）。
+     * 「反复抱小孩之后开始的」→ 小孩左边是「抱」，命中不算数；
+     * 「小孩发烧了」→ 小孩左边没有动作字，照常计入。
+     *
+     * <p>一旦有一处是正常用法就返回 false（同一个词在句子里出现多次时，不能因为
+     * 其中一次是宾语就把另一次也否掉）。
+     */
+    private static boolean isCareObject(String text, String keyword) {
+        int from = 0;
+        while (true) {
+            int idx = text.indexOf(keyword, from);
+            if (idx < 0) {
+                return true;
+            }
+            char before = idx > 0 ? text.charAt(idx - 1) : '\0';
+            if (CARE_ACTION_BEFORE_CHILD.indexOf(before) < 0) {
+                return false;
+            }
+            from = idx + keyword.length();
+        }
     }
 
     private record DeptScore(String name, int hits) {

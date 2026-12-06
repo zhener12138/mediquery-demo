@@ -154,6 +154,54 @@ class GraphRetrievalServiceTest {
     }
 
     @Test
+    @DisplayName("过滤上位科室后剩下的顺序不变")
+    void departmentOrderSurvivesFiltering() {
+        Integer strain = symptom("排便费力");
+        Integer constipation = illness("便秘", "排便次数减少");
+        edge(constipation, strain, "0.90", true, false);
+        department(constipation, "五官科", 1, "数据集汇总口径");
+        department(constipation, "口腔科", 2, "具体科室一");
+        department(constipation, "消化内科", 3, "具体科室二");
+        normalizer.invalidate();
+
+        var entry = graphRetrievalService.retrieve("排便费力").entries().get(0);
+
+        assertThat(entry.departments()).extracting(DiseaseDepartment::getDepartment)
+                .containsExactly("口腔科", "消化内科");
+    }
+
+    @Test
+    @DisplayName("上位科室有下级科室时被剔掉，避免推荐医院不存在的高号")
+    void umbrellaDepartmentIsDroppedWhenChildPresent() {
+        Integer strain = symptom("排便费力");
+        Integer constipation = illness("便秘", "排便次数减少");
+        edge(constipation, strain, "0.90", true, false);
+        department(constipation, "五官科", 1, "数据集汇总口径");
+        department(constipation, "眼科", 2, "具体科室");
+        normalizer.invalidate();
+
+        var entry = graphRetrievalService.retrieve("排便费力").entries().get(0);
+
+        assertThat(entry.primaryDepartment()).isEqualTo("眼科");
+        assertThat(entry.departments()).extracting(DiseaseDepartment::getDepartment)
+                .doesNotContain("五官科");
+    }
+
+    @Test
+    @DisplayName("只有上位科室时保留它，总比没有科室建议强")
+    void umbrellaStaysWhenNoChild() {
+        Integer strain = symptom("排便费力");
+        Integer constipation = illness("便秘", "排便次数减少");
+        edge(constipation, strain, "0.90", true, false);
+        department(constipation, "五官科", 1, "数据集只有汇总口径");
+        normalizer.invalidate();
+
+        var entry = graphRetrievalService.retrieve("排便费力").entries().get(0);
+
+        assertThat(entry.primaryDepartment()).isEqualTo("五官科");
+    }
+
+    @Test
     @DisplayName("两跳召回：口语主诉经症状归一后命中疾病，并带出科室")
     void twoHopRetrievalCarriesDepartments() {
         Integer strain = symptom("排便费力");
