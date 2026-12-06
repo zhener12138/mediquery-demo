@@ -22,10 +22,17 @@
             </el-button>
             <span class="hero-note">无需挂号 · 不替代面诊</span>
           </div>
-          <!-- 真实计数：接口拿不到就整条不显示，不编数字 -->
+          <!--
+            真实计数：接口拿不到就整条不显示，不编数字。
+            注意「你已完成 N 次」用的是 myConsultationCount（本人的），
+            不是 consultationCount（全库累计）—— 全库数字放在 CTA 下面，
+            新注册用户会把它读成「我已经聊了 N 次」，2026-12-06 就是这么翻车的。
+          -->
           <div v-if="stats" class="hero-stats">
-            <span>已完成 <b>{{ stats.consultationCount }}</b> 次问诊</span>
-            <span class="sep"></span>
+            <template v-if="myCount !== null">
+              <span>你已完成 <b>{{ myCount }}</b> 次问诊</span>
+              <span class="sep"></span>
+            </template>
             <span>知识库收录 <b>{{ stats.illnessCount }}</b> 种疾病 · <b>{{ stats.medicineCount }}</b> 种药品</span>
           </div>
         </div>
@@ -173,7 +180,10 @@ const router = useRouter()
 const auth = useAuthStore()
 
 interface HomeStats {
+  /** 全库累计完成数。只有统计意义，**不当作个人数字展示**。 */
   consultationCount: number
+  /** 本人的完成数。匿名请求里没有这个字段，所以是可选的。 */
+  myConsultationCount?: number
   illnessCount: number
   medicineCount: number
 }
@@ -185,13 +195,26 @@ interface HomeStats {
  */
 const stats = ref<HomeStats | null>(null)
 
+/**
+ * 当前用户自己的完成数。
+ *
+ * <p>单独拎出来而不是直接用 {@code stats.myConsultationCount}，是为了区分
+ * 「没登录 / 接口没返回」和「登录了但确实 0 次」：前者是 {@code null}，整条不显示；
+ * 后者是 {@code 0}，要如实显示「你已完成 0 次问诊」。把两者混成一个 falsy 值，
+ * 新用户就永远看不到自己的真实进度。
+ */
+const myCount = ref<number | null>(null)
+
 onMounted(async () => {
   try {
     // api 返回的是完整响应体 {code,message,data}，计数在 data 里
     const res: any = await api.get('/stats')
     stats.value = res?.data ?? null
+    const mine = res?.data?.myConsultationCount
+    myCount.value = typeof mine === 'number' ? mine : null
   } catch {
     stats.value = null
+    myCount.value = null
   }
 })
 
