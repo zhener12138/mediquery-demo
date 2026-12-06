@@ -28,4 +28,14 @@ public class SymptomHit {
     private Boolean hasRedFlag;
     /** 命中几个核心症状 */
     private Integer cardinalHits;
+    /** 疾病的数据来源：curated / imported，排序时用于分层 */
+    private String dataSource;
+    /**
+     * 命中几个不同症状（未计分的不算）。
+     *
+     * <p>与 {@code cardinalHits} 不是一回事：那个只数「核心症状」，
+     * 这个是数「到底有几个不同依据」。导入层用它做门槛 ——
+     * 只命中一个通用症状的候选不是线索，是噪声。
+     */
+    private Integer hintCount = 0;
 }

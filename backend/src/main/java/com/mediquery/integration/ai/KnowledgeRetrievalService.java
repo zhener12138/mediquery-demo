@@ -68,6 +68,18 @@ public class KnowledgeRetrievalService {
      */
     private static final double MIN_HIT_DENSITY = 0.10;
 
+    /**
+     * 名称命中豁免时，命中的词最少要几个字才算「说清楚了」。
+     *
+     * <p>见 {@link #keep} 的说明：两个字可能是完整病名（「乙肝」），
+     * 也可能只是某个病名里的部位（「阴茎」之于「阴茎癌」）。
+     * 完整病名由整名判定兜住，剩下的小于三个字的片段不再豁免。
+     */
+    private static final int CONCRETE_NAME_LENGTH = 3;
+
+    /** 导入层数据源标记，与 `illness.data_source` 的取值一致（见 V5 迁移） */
+    private static final String DATASET_SOURCE = "imported";
+
     private final RetrievalStrategy retrievalStrategy;
     private final IllnessMedicineRelMapper relMapper;
     private final GraphRetrievalService graphRetrievalService;
@@ -111,6 +123,13 @@ public class KnowledgeRetrievalService {
         // 这条路能回答「睡不着」这类老链路注定零命中的说法（详见 GraphRetrievalService 的类注释）。
         var graph = retrieveFromGraph(userMessage);
         if (!graph.isEmpty()) return formatGraph(graph);
+
+        // 图谱只认出了「否定」的症状，一条都没承认 —— 这时绝不能退回关键词检索。
+        // 关键词路径不看否定：「没有肿，也没受过伤」切出来的滑窗词里有「肿」「受过伤」，
+        // 会去正文里找一模一样或相似的字，把患者刚刚排除的症状重新变成候选。
+        // 实测（2026-12-06）那句追问在 1 万条病的库上召回到「新生儿缺氧缺血性脑病」。
+        // 既然患者这一轮什么都没承认，正确的回答是「本轮无可参考的知识」，而不是硬凑。
+        if (!graph.denied().isEmpty()) return new Retrieved("", List.of());
 
         // 图谱没命中，说明用户说的症状还没进词表。这时退回关键词检索 ——
         // 宁可给一条粗一点的上下文，也不要因为知识库没录全就什么都不给。
@@ -344,7 +363,7 @@ public class KnowledgeRetrievalService {
         var candidates = retrievalStrategy.recallIllnesses(keywords, RECALL_LIMIT);
         var ranked = candidates.stream()
                 .map(i -> Map.entry(i, scoreIllness(i, keywords)))
-                .filter(e -> keep(e.getValue(), keywords.size()))
+                .filter(e -> keep(e.getKey(), e.getValue(), keywords.size()))
                 .sorted(Comparator.comparingInt(
                         (Map.Entry<Illness, ScoreDetail> e) -> e.getValue().total()).reversed())
                 .limit(TOP_K)
@@ -362,17 +381,51 @@ public class KnowledgeRetrievalService {
      *
      * <p>两条放行理由，满足任一即可：
      * <ol>
-     *   <li><b>名称命中</b> —— 患者直接说了病名（「溃疡」「便秘」），这本身就是强信号，
-     *       不该因为正文没再命中而被门槛拦掉；</li>
+     *   <li><b>名称命中够具体</b> —— 患者亲口说出完整病名（「乙肝」「便秘」），或者命中的词
+     *       至少三个字（「偏头痛」「口腔溃疡」）。这本身就是强信号，不该因为正文没再命中
+     *       而被门槛拦掉；</li>
      *   <li><b>正文命中够密集</b> —— 命中得分占切出词数的比例达到 {@link #MIN_HIT_DENSITY}。</li>
      * </ol>
      *
      * <p>反过来，长文本里靠零星通用词凑出来的低密度命中会被挡在门外。
+     *
+     * <p><b>为什么名称命中也要分「够不够具体」：</b>医学病名里大量是「部位 + 病」的构词法，
+     * 「阴茎癌」「胃癌」「腰痛」的前两个字本身就是常用词。只看「名称命中了没有」，
+     * 一段与疾病无关的说明文字里出现一次「阴茎」就会把「阴茎癌」捞进参考来源——
+     * 这正是用户投诉的那个现象。但也不能一律要求三个字：「乙肝」两个字就是完整病名，
+     * 患者说「查出乙肝好多年了」必须能召回。所以判据是「整名说出」或「词长 ≥ 3」，
+     * 两者满足其一即可，其余仍交给密度门槛。
      */
     private static boolean keep(ScoreDetail detail, int keywordCount) {
         if (detail.total() <= 0) return false;
-        if (detail.nameHit()) return true;
+        if (detail.exactNameHit() || detail.longestNameHit() >= CONCRETE_NAME_LENGTH) return true;
         return detail.total() / (double) Math.max(keywordCount, 1) >= MIN_HIT_DENSITY;
+    }
+
+    /**
+     * 疾病路径的入选判据：在 {@link #keep} 之上再加一条「导入层只认病名」。
+     *
+     * <p>人工精修的 91 条疾病，正文是我们自己写的短句（几十字），命中一个症状词
+     * 就是真的在说这个病。而导入的 8000 多条来自公开语料，{@code cause} 字段
+     * 是一两千字的百科文章 —— 里面「就是」「反复」「开始」这种两字碎片必然存在，
+     * 用滑窗切出来的词去撞它，撞上的东西没有任何医学含义。
+     *
+     * <p>实测（2026-12-06）：第二轮追问「没有肿，也没受过伤，就是反复抱小孩之后开始的」
+     * 召回了「新生儿缺氧缺血性脑病 / 早期乳腺癌 / 非典」，命中的词是
+     * 「后开始的」「就是」「反复」「开始」。这不是阈值问题 —— 长文里密度算不高，
+     * 但候选池里总有那么几条刚好排进前三。
+     *
+     * <p>导入层只保留<strong>病名命中</strong>这一条路：患者要么直接说出了病名
+     * （「乙肝」「痛风」），要么这个词够长够具体（三个字以上）。正文匹配只对人工层开放。
+     * 放弃的是「用口语症状去命中导入病」这件事 —— 那条路本来就该走图谱
+     * （{@link GraphRetrievalService} 的症状边），不该由一篇百科文章的文本来兜。
+     */
+    private static boolean keep(Illness illness, ScoreDetail detail, int keywordCount) {
+        if (DATASET_SOURCE.equalsIgnoreCase(illness.getDataSource())
+                && !detail.exactNameHit() && detail.longestNameHit() < CONCRETE_NAME_LENGTH) {
+            return false;
+        }
+        return keep(detail, keywordCount);
     }
 
     /**
@@ -438,26 +491,30 @@ public class KnowledgeRetrievalService {
      */
     private ScoreDetail scoreAgainst(String name, String body, List<String> keywords) {
         int score = 0;
-        boolean nameHit = false;
+        boolean exact = false;
+        int longest = 0;
         for (var kw : keywords) {
             // 词长加权：2 字 +1，3 字 +2，4 字及以上 +3
             int weight = Math.min(kw.length() - 1, 3);
             if (name.contains(kw)) {
                 score += weight * 3;   // 名称命中权重最高
-                nameHit = true;
+                if (kw.equals(name)) {
+                    exact = true;
+                }
+                longest = Math.max(longest, kw.length());
             } else if (body.contains(kw)) {
                 score += weight;       // 正文命中
             }
         }
-        return new ScoreDetail(score, nameHit);
+        return new ScoreDetail(score, exact, longest);
     }
 
     private static String nullToEmpty(String s) {
         return s == null ? "" : s;
     }
 
-    /** 打分结果：总分 + 名称是否命中（后者是兜底路径的放行依据之一） */
-    private record ScoreDetail(int total, boolean nameHit) { }
+    /** 打分结果：总分 + 名称命中情况（后者是兜底路径的放行依据之一） */
+    private record ScoreDetail(int total, boolean exactNameHit, int longestNameHit) { }
 
     /**
      * 拆词：中文无空格，使用滑动窗口提取 2-4 字短词作为搜索关键词。

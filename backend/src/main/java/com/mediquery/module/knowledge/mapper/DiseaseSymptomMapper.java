@@ -36,6 +36,7 @@ public interface DiseaseSymptomMapper extends BaseMapper<DiseaseSymptom> {
                    i.cause           AS cause,
                    i.symptom         AS symptom,
                    i.special_symptom AS special_symptom,
+                   i.data_source     AS data_source,
                    ds.symptom_id     AS symptom_id,
                    ds.weight         AS weight,
                    ds.is_cardinal    AS is_cardinal,

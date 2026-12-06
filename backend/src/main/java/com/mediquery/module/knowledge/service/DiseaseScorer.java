@@ -6,6 +6,7 @@ import com.mediquery.module.knowledge.dto.SymptomHit;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -127,6 +128,7 @@ public final class DiseaseScorer {
                 hit.setCause(edge.getCause());
                 hit.setSymptom(edge.getSymptom());
                 hit.setSpecialSymptom(edge.getSpecialSymptom());
+                hit.setDataSource(edge.getDataSource());
                 hit.setScore(BigDecimal.ZERO);
                 hit.setHasRedFlag(Boolean.FALSE);
                 hit.setCardinalHits(0);
@@ -139,12 +141,16 @@ public final class DiseaseScorer {
             if (edge.getSymptomId() != null && denied.contains(edge.getSymptomId())) {
                 weight = 0.0;
             }
-            double[] acc = totals.computeIfAbsent(edge.getIllnessId(), id -> new double[2]);
+            // acc[0]=加权分, acc[1]=核心症状命中数, acc[2]=命中几个不同症状
+            double[] acc = totals.computeIfAbsent(edge.getIllnessId(), id -> new double[3]);
             acc[0] += weight * factor;
             // 被否认的症状既不加分也不计入「命中了几个核心症状」，
             // 否则同分的两个病里，靠被否认症状撑出核心命中的那个反而排前面
-            if (Boolean.TRUE.equals(edge.getIsCardinal()) && weight > 0.0) {
-                acc[1] += 1;
+            if (weight > 0.0) {
+                acc[2] += 1;
+                if (Boolean.TRUE.equals(edge.getIsCardinal())) {
+                    acc[1] += 1;
+                }
             }
             if (Boolean.TRUE.equals(edge.getIsRedFlag())) {
                 disease.setHasRedFlag(Boolean.TRUE);
@@ -157,22 +163,68 @@ public final class DiseaseScorer {
             // 保留三位小数：分数只用来排序，多留几位既没意义又让日志难看
             body.setScore(BigDecimal.valueOf(acc[0]).setScale(3, java.math.RoundingMode.HALF_UP));
             body.setCardinalHits((int) acc[1]);
+            body.setHintCount((int) acc[2]);
             ranked.add(body);
         }
 
-        ranked.sort((a, b) -> {
-            int byScore = b.getScore().compareTo(a.getScore());
-            if (byScore != 0) {
-                return byScore;
-            }
-            int byCardinal = Integer.compare(b.getCardinalHits(), a.getCardinalHits());
-            if (byCardinal != 0) {
-                return byCardinal;
-            }
-            // 最后按 ID 兜底，保证同样的输入永远得到同样的顺序
-            return Integer.compare(a.getIllnessId(), b.getIllnessId());
-        });
+        ranked.sort(ORDER);
 
-        return limit > 0 && ranked.size() > limit ? ranked.subList(0, limit) : ranked;
+        return layer(ranked, limit);
+    }
+
+    /** 分 → 核心命中 → 命中数 → ID，保证同样输入永远同样顺序。 */
+    private static final Comparator<SymptomHit> ORDER = (a, b) -> {
+        int byScore = b.getScore().compareTo(a.getScore());
+        if (byScore != 0) {
+            return byScore;
+        }
+        int byCardinal = Integer.compare(b.getCardinalHits(), a.getCardinalHits());
+        if (byCardinal != 0) {
+            return byCardinal;
+        }
+        int byHints = Integer.compare(b.getHintCount(), a.getHintCount());
+        if (byHints != 0) {
+            return byHints;
+        }
+        // 最后按 ID 兜底，保证同样的输入永远得到同样的顺序
+        return Integer.compare(a.getIllnessId(), b.getIllnessId());
+    };
+
+    /** 导入层至少命中几个症状才允许进榜 —— 见 {@link #layer} 的注释。 */
+    static final int IMPORTED_MIN_HITS = 2;
+
+    /**
+     * 分层拼接（评测里叫 W2）：人工精修层全部出场，导入层跟在后面兜底。
+     *
+     * <p>为什么不混池按分排：两类边的权重口径不同。人工边逐条评过分（均值 0.63），
+     * 导入边只有「有这个症状」（统一 1.00）。混排的结果是导入疾病靠一个
+     * 通用症状就能顶掉人工精修的病 —— 实测「我最近总睡不着」排成
+     * 「肝炎后综合征 / 甲醇中毒 / 羰基镍中毒」，「头晕目眩」排成
+     * 「间歇性眼球突出症 / 腹型癫痫综合征」。
+     *
+     * <p>为什么导入层还要求命中 {@value #IMPORTED_MIN_HITS} 个症状：
+     * 导入语料里一个症状最多挂在 996 个病上（「失眠」），命中了也不说明什么。
+     * 命中两个以上才算有了组合信息。这条在评测里把 Recall@3 从 42.9% 拉到 70.3%，
+     * 是整轮改动里单体收益最大的一条。
+     *
+     * <p>实测四种分层方式（8826 病、94 条评测集）——W2 与 W1/W4 完全同分
+     * （导入层在人工层有候选时几乎进不了前 3），而 W3「人工层只占 2 席」
+     * 反而掉到 79.1%。所以取最简单的 W2：拼接。
+     */
+    private static List<SymptomHit> layer(List<SymptomHit> ranked, int limit) {
+        var curated = new ArrayList<SymptomHit>();
+        var imported = new ArrayList<SymptomHit>();
+        for (var hit : ranked) {
+            boolean isCurated = !"imported".equalsIgnoreCase(hit.getDataSource());
+            if (isCurated) {
+                curated.add(hit);
+            } else if (hit.getHintCount() >= IMPORTED_MIN_HITS) {
+                imported.add(hit);
+            }
+        }
+        var merged = new ArrayList<SymptomHit>(curated.size() + imported.size());
+        merged.addAll(curated);
+        merged.addAll(imported);
+        return limit > 0 && merged.size() > limit ? merged.subList(0, limit) : merged;
     }
 }

@@ -25,6 +25,11 @@ public interface SymptomMapper extends BaseMapper<Symptom> {
      *
      * <p>停用的症状（{@code status = 0}）不出现在词表里 —— 停用的意思是
      * 「这个名字已经不用了」，但它名下的疾病关联还在，所以只屏蔽说法，不删关联。
+     *
+     * <p>{@code curated} 标记这个症状是否被人工精修的疾病引用过。
+     * 归一化按它分层，否则导入词表会用更长的生成别名抢走人工词表的说法
+     * （实测：导入「口腔黏膜溃疡」的别名「嘴里长溃疡」抢走了
+     * 「嘴里长了个溃疡」这句话，人工的「口腔溃疡」再也命中不了）。
      */
     @Select("""
             SELECT s.id           AS symptom_id,
@@ -32,7 +37,15 @@ public interface SymptomMapper extends BaseMapper<Symptom> {
                    s.body_part    AS body_part,
                    s.category     AS category,
                    s.name         AS match_text,
-                   1.00           AS weight
+                   1.00           AS weight,
+                   CASE WHEN EXISTS (SELECT 1
+                                       FROM disease_symptom ds
+                                       JOIN illness i ON i.id = ds.illness_id
+                                      WHERE ds.symptom_id = s.id
+                                        AND i.deleted = 0
+                                        AND i.status = 1
+                                        AND i.data_source = 'curated')
+                        THEN 1 ELSE 0 END AS curated
               FROM symptom s
              WHERE s.status = 1
             UNION ALL
@@ -41,7 +54,15 @@ public interface SymptomMapper extends BaseMapper<Symptom> {
                    s.body_part    AS body_part,
                    s.category     AS category,
                    a.alias        AS match_text,
-                   a.weight       AS weight
+                   a.weight       AS weight,
+                   CASE WHEN EXISTS (SELECT 1
+                                       FROM disease_symptom ds
+                                       JOIN illness i ON i.id = ds.illness_id
+                                      WHERE ds.symptom_id = s.id
+                                        AND i.deleted = 0
+                                        AND i.status = 1
+                                        AND i.data_source = 'curated')
+                        THEN 1 ELSE 0 END AS curated
               FROM symptom_alias a
               JOIN symptom s ON s.id = a.symptom_id
              WHERE s.status = 1

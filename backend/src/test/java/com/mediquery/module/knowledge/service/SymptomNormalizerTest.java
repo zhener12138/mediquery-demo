@@ -1,9 +1,13 @@
 package com.mediquery.module.knowledge.service;
 
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import com.mediquery.module.illness.entity.Illness;
+import com.mediquery.module.illness.mapper.IllnessMapper;
 import com.mediquery.module.knowledge.dto.NormalizedSymptom;
+import com.mediquery.module.knowledge.entity.DiseaseSymptom;
 import com.mediquery.module.knowledge.entity.Symptom;
 import com.mediquery.module.knowledge.entity.SymptomAlias;
+import com.mediquery.module.knowledge.mapper.DiseaseSymptomMapper;
 import com.mediquery.module.knowledge.mapper.SymptomAliasMapper;
 import com.mediquery.module.knowledge.mapper.SymptomMapper;
 import org.junit.jupiter.api.BeforeEach;
@@ -57,12 +61,46 @@ class SymptomNormalizerTest {
     @Autowired
     private SymptomAliasMapper aliasMapper;
 
+    @Autowired
+    private IllnessMapper illnessMapper;
+
+    @Autowired
+    private DiseaseSymptomMapper diseaseSymptomMapper;
+
     @BeforeEach
     void cleanUp() {
         // BlockAttackInnerInterceptor 会拦无 where 的全表删除，所以都要带条件
+        diseaseSymptomMapper.delete(Wrappers.<DiseaseSymptom>lambdaQuery().gt(DiseaseSymptom::getId, 0));
+        illnessMapper.delete(Wrappers.<Illness>lambdaQuery().gt(Illness::getId, 0));
         aliasMapper.delete(Wrappers.<SymptomAlias>lambdaQuery().gt(SymptomAlias::getId, 0));
         symptomMapper.delete(Wrappers.<Symptom>lambdaQuery().gt(Symptom::getId, 0));
         normalizer.invalidate();
+    }
+
+    /**
+     * 把某个症状挂到一条疾病边上，用来把症状标成「被人工精修疾病引用」。
+     *
+     * <p>归一化的分层判据是这个，不是 id 大小，所以测试也必须造出
+     * 真实的致命条件 —— 只插症状和别名，curated 永远是 0，
+     * 测不出分层到底有没有生效。
+     */
+    private void attachToCurated(Integer symptomId) {
+        var illness = new Illness();
+        illness.setName("测试疾病" + symptomId);
+        illness.setCategoryId(1);
+        illness.setCause("测试");
+        illness.setSymptom("测试");
+        illness.setStatus(1);
+        illness.setDataSource("curated");
+        illnessMapper.insert(illness);
+
+        var edge = new DiseaseSymptom();
+        edge.setIllnessId(illness.getId());
+        edge.setSymptomId(symptomId);
+        edge.setWeight(new BigDecimal("0.90"));
+        edge.setIsCardinal(true);
+        edge.setIsRedFlag(false);
+        diseaseSymptomMapper.insert(edge);
     }
 
     private Integer symptom(String name, String bodyPart, String category, int status) {
@@ -289,5 +327,49 @@ class SymptomNormalizerTest {
         assertThat(hits).extracting(NormalizedSymptom::getSymptomName)
                 .containsExactly("口腔溃疡");
         assertThat(hits.get(0).getMatchedText()).isEqualTo("嘴里溃疡");
+    }
+
+    @Test
+    @DisplayName("分层：导入症状的更长别名不能抢走人工症状的说法")
+    void importedAliasDoesNotStealFromCurated() {
+        // 人工：口腔溃疡 ← 嘴里溃疡（0.95），并挂了疾病边
+        Integer curated = symptom("口腔溃疡", "口腔", "口腔", 1);
+        alias(curated, "嘴里溃疡", "0.95");
+        attachToCurated(curated);
+
+        // 导入：口腔黏膜溃疡 ← 嘴里长溃疡（0.85），只是生成了更长的别名
+        Integer imported = symptom("口腔黏膜溃疡", "口腔", "口腔", 1);
+        alias(imported, "嘴里长溃疡", "0.85");
+
+        normalizer.invalidate();
+
+        var hits = normalizer.normalize("嘴里长了个溃疡，疼得吃不下饭");
+
+        // 按「最长优先」一趟扫，导入那句更长的别名会先占住字符区间，
+        // 人工的「嘴里溃疡」就再也命中不了 —— 这正是线上发生的回归：
+        // 用户问口腔溃疡，榜单变成「老年人消化性溃疡 / 原发性小肠溃疡」
+        assertThat(hits).extracting(NormalizedSymptom::getSymptomName)
+                .containsExactly("口腔溃疡");
+        assertThat(hits.get(0).getMatchedText()).isEqualTo("嘴里长了个溃疡");
+    }
+
+    @Test
+    @DisplayName("分层：人工词表没覆盖的说法，导入词表仍然可以命中")
+    void importedAliasStillWorksWhenCuratedIsSilent() {
+        Integer curated = symptom("口腔溃疡", "口腔", "口腔", 1);
+        alias(curated, "嘴里溃疡", "0.95");
+        attachToCurated(curated);
+
+        Integer imported = symptom("牙龈溃烂", "口腔", "口腔", 1);
+        alias(imported, "牙齿肉烂了", "0.85");
+
+        normalizer.invalidate();
+
+        var hits = normalizer.normalize("牙齿肉烂了一块");
+
+        // 分层不是禁掉导入词表，只是让人工的优先。人工没说法时
+        // 导入的那条必须还能命中，否则扩库就白扩了
+        assertThat(hits).extracting(NormalizedSymptom::getSymptomName)
+                .containsExactly("牙龈溃烂");
     }
 }

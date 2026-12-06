@@ -92,12 +92,14 @@ CREATE TABLE `illness` (
     `special_symptom` TEXT         DEFAULT NULL,
     `view_count`      INT          DEFAULT 0,
     `status`          TINYINT      NOT NULL DEFAULT 1,
+    `data_source`     VARCHAR(16)  NOT NULL DEFAULT 'curated',
     `deleted`         TINYINT      NOT NULL DEFAULT 0,
     `create_time`     DATETIME     DEFAULT CURRENT_TIMESTAMP,
     `update_time`     DATETIME     DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (`id`)
 );
 CREATE INDEX `idx_category_id` ON `illness` (`category_id`);
+CREATE INDEX `idx_illness_source` ON `illness` (`data_source`);
 
 DROP TABLE IF EXISTS `disease_symptom`;
 CREATE TABLE `disease_symptom` (

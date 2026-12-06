@@ -143,6 +143,12 @@ mysql -h127.0.0.1 -P3306 -uroot -p mediquery < backend/src/main/resources/db/see
 mysql -h127.0.0.1 -P3306 -uroot -p mediquery < backend/src/main/resources/db/seed-knowledge.sql
 mysql -h127.0.0.1 -P3306 -uroot -p mediquery < backend/src/main/resources/db/seed-knowledge-extra.sql
 
+# 2.3 可选：灌公开语料（8735 条疾病 / 5463 症状 / 1999 口语别名，约 25 MB）
+# 不灌的话知识库只有 172 条人工病种，失眠/腰痛/头晕这类常见主诉基本召不回来。
+# 必须在 2.2 之后跑 —— 它依赖前面建好的 symptom / illness_category。
+mysql -h127.0.0.1 -P3306 -uroot -p --max-allowed-packet=64M mediquery \
+  < backend/src/main/resources/db/seed-kg.sql
+
 # 3. 启动后端
 cd backend
 mvn spring-boot:run
@@ -200,10 +206,11 @@ mediquery-demo/
 │   └── src/main/resources/
 │       ├── application.yml
 │       └── db/
-│           ├── migration/            # Flyway 迁移（V1 基线 / V2 信息卡 / V3 清遗留 / V4 症状图谱）
+│           ├── migration/            # Flyway 迁移（V1 基线 / V2 信息卡 / V3 清遗留 / V4 症状图谱 / V5 数据来源）
 │           ├── seed.sql              # 种子数据（10 疾病 / 7 药品 / 2 账户）
 │           ├── seed-knowledge.sql    # 症状图谱基础数据（53 症状 / 144 同义词 / 61 症状边 / 14 科室边）
-│           └── seed-knowledge-extra.sql  # 扩充数据（86 病，由 tools/kb/generate.py 生成）
+│           ├── seed-knowledge-extra.sql  # 人工精修扩充（172 病，由 tools/kb/generate.py 生成）
+│           └── seed-kg.sql           # 公开语料导入（8735 病 / 5463 症状，由 tools/kb/import_kg.py 生成）
 │
 ├── frontend/                         # Vue 3 前端
 │   ├── src/
@@ -269,29 +276,34 @@ mediquery-demo/
 
 知识库这条链路不是"接了个 RAG 就完了"，它有一套可复现的尺子：
 
-| 指标 | 当前值 | 说明 |
-|---|---|---|
-| Recall@3 | 100.0%（30/30） | Top3 里出现正确疾病的用例占比 |
-| MRR | 0.983 | 第一个正确疾病排名的倒数均值 |
-| 科室一致率 | 100.0%（30/30） | 榜首疾病的建议科室与期望一致 |
-| 红旗召回 | 7/7 | 危险信号必须**全部**命中，漏一个算失败 |
-| 负例误报 | 0/5 | 知识库没有的病，不许硬凑 |
+| 指标 | 当前值 | 及格线 | 说明 |
+|---|---|---|---|
+| Recall@3 | 98.9%（90/91） | 0.96 | Top3 里出现正确疾病的用例占比 |
+| MRR | 0.879 | 0.85 | 第一个正确疾病排名的倒数均值 |
+| 科室一致率 | 84.6%（77/91） | 0.82 | 榜首疾病的建议科室与期望一致 |
+| 红旗召回 | 30/30 | 必须全中 | 危险信号漏一个算失败 |
+| 负例误报 | 0/3 | 不许有 | 知识库没有的病，不许硬凑 |
 
-评测集在 `backend/src/test/resources/eval/retrieval-cases.json`（35 条，含 5 条负例），
+**这些数字的语料就是线上那 8826 个病** —— `RetrievalEvalTest` 会把 `seed-kg.sql` 一起灌进 H2。
+2026-12-06 之前它只灌人工的 172 条，那个 98.9% 测的是另一个系统，正好藏住了一条红旗漏报。
+
+评测集在 `backend/src/test/resources/eval/retrieval-cases.json`（94 条，含 3 条负例），
 跑 `mvn test -Dtest=RetrievalEvalTest` 后看 `backend/target/retrieval-eval.txt`。
 
 **为什么要有这个文件**：没有它，任何"我优化了检索"的说法都无法验证。第 20 章那个
 "打对折的否定机制其实是空实现"就是靠控制实验抓出来的 —— 指标涨了 0.7 个百分点，
 把系数改回 1.0 一跑，一模一样。
 
-**这些数字是怎么来的**：93.3% → 100.0% 不是靠"调参调出来的"，是两次控制实验分离出来的——
-补同义词别名贡献 1 条（c18），归一化容忍虚词夹字再贡献 1 条（c08），两个都要有才到 100%。
-关掉任一个，指标立刻掉回 96.7% / 93.3%。详见设计文档第 21 章。
+**这些数字是怎么来的**：一次一次被控制实验逼出来的，不是调参调出来的。
+每一轮改了检索逻辑，都会把新规则注释掉重跑一遍，确认指标真的会掉 ——
+掉不动就说明那条代码是空实现。这个项目里已经抓出四回空实现/假绿测试，
+最近一次是「导入层只认病名」那条：注释掉之后唯一失败的正是为它写的那条用例。
 
-```bash
-# 想自己验证「虚词夹字」到底值多少，把下面这个开关打开重跑评测
-# （改 SymptomNormalizer 加一行 return; 到 matchLoose 开头，然后对比 EVAL 行）
-```
+**知识库是怎么从 91 条变成 8826 条的**：不是手写的，是灌了公开语料
+（`QASystemOnMedicalKG`，4424 条疾病条目），再叠三层规则 ——
+人工层优先（`data_source='curated'` 的病先上榜）、导入层要求命中 ≥2 个症状、
+导入层只认病名不认百科正文。口语别名补了 1999 条，只覆盖被 20 个以上疾病引用的
+347 个高频症状，A/B 实测 Recall 68.1% → 82.4%。全过程见设计文档第 23 章。
 
 ---
 

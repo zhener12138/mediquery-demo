@@ -1,7 +1,7 @@
 package com.mediquery.module.knowledge.service;
 
 import com.mediquery.module.knowledge.dto.DiseaseSymptomEdge;
-import com.mediquery.module.knowledge.dto.SymptomDf;
+import com.mediquery.module.knowledge.dto.SymptomHit;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -12,187 +12,152 @@ import java.util.Map;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * 打分逻辑的纯单测：不连库、不起 Spring。
+ * 分层排序的单元测试。
  *
- * <p>这一层以前是藏在 SQL 的 {@code SUM()} 里的，改一次要跑整个容器才能
- * 看一眼结果，所以「发热该不该比骨擦音值钱」这个问题从来没人能回答。
- * 拆出来之后它就是一个纯函数，答案几行就能验证。
+ * <p>为什么要把这几条钉死在测试里：这两种错误都不会报错，只会让结果变差 ——
+ * 一个是「导入疾病靠一个通用症状顶掉人工精修的病」，另一个是
+ * 「导入疾病只要命中一个症状就能上榜」。上一轮扩库时两者都真实发生过，
+ * 表现是「我最近总睡不着」排成「肝炎后综合征 / 甲醇中毒 / 羰基镍中毒」。
+ *
+ * <p>不连数据库：{@link DiseaseScorer} 是无状态的纯函数，
+ * 用构造出来的边就能说清楚规则。真正「灌了 8826 个病之后还准不准」
+ * 由端到端探针验证，两条路各管一件事。
  */
 class DiseaseScorerTest {
 
-    @Test
-    @DisplayName("常见症状的系数低于罕见症状，且都大于 0")
-    void commonSymptomGetsLowerIdf() {
-        // 100 个病，发热挂在 80 个上，骨擦音只挂在 1 个上
-        var idf = DiseaseScorer.idf(100, List.of(df(1, 80), df(2, 1)));
-
-        assertThat(idf.get(1)).isLessThan(idf.get(2));
-        // 平滑公式下 df = N 也不归零：发热仍然是「一条证据」，只是不值钱
-        assertThat(idf.get(1)).isGreaterThan(0.0);
-        assertThat(idf.get(2)).isGreaterThan(1.5);
+    private static DiseaseSymptomEdge edge(int illnessId, int symptomId, double weight,
+                                          String source, boolean cardinal) {
+        var e = new DiseaseSymptomEdge();
+        e.setIllnessId(illnessId);
+        e.setIllnessName("病" + illnessId);
+        e.setSymptomId(symptomId);
+        e.setWeight(BigDecimal.valueOf(weight));
+        e.setDataSource(source);
+        e.setIsCardinal(cardinal);
+        e.setIsRedFlag(false);
+        return e;
     }
 
-    @Test
-    @DisplayName("一个症状挂满所有疾病时，系数退到 1.0 而不是 0")
-    void ubiquitousSymptomDoesNotVanish() {
-        var idf = DiseaseScorer.idf(10, List.of(df(1, 10)));
-
-        // 教科书 log(N/df) 在这里会给出 0，等于把「发热」整个删掉；
-        // 用户最常说的那个词反而最没份量，显然不对
-        assertThat(idf.get(1)).isCloseTo(1.0, org.assertj.core.data.Offset.offset(1e-9));
+    private static List<String> names(List<SymptomHit> hits) {
+        return hits.stream().map(SymptomHit::getIllnessName).toList();
     }
 
-    @Test
-    @DisplayName("df 缺失的症状不在表里，调用方按 1.0 处理")
-    void unknownSymptomIsNotInMap() {
-        var idf = DiseaseScorer.idf(10, List.of(df(1, 3)));
-
-        assertThat(idf).containsOnlyKeys(1);
-    }
+    /** 所有症状 idf 相同，方便把注意力放在分层规则上。 */
+    private static final Map<Integer, Double> FLAT = Map.of(1, 1.0, 2, 1.0, 3, 1.0);
 
     @Test
-    @DisplayName("知识库为空时不算出 NaN 或负无穷")
-    void emptyKnowledgeBaseIsSafe() {
-        var idf = DiseaseScorer.idf(0, List.of(df(1, 1)));
-
-        assertThat(idf.get(1)).isFinite();
-        assertThat(idf.get(1)).isGreaterThan(0.0);
-    }
-
-    @Test
-    @DisplayName("同分时核心症状命中多的排前面")
-    void cardinalHitsBreakTies() {
-        // 甲命中一个核心症状，乙只命中边缘症状，两边 weight 一样
+    @DisplayName("导入疾病分数更高也排在人工精修之后")
+    void curatedOutranksImportedEvenWithLowerScore() {
+        // 人工病：一条 0.60 的边 → 0.60 分
+        // 导入病：同症状权重 1.00，且命中两个症状 → 2.00 分，明显更高
         var edges = List.of(
-                edge(1, "甲", 10, true, new BigDecimal("1.0")),
-                edge(2, "乙", 10, false, new BigDecimal("1.0")));
+                edge(100, 1, 0.60, "curated", true),
+                edge(200001, 1, 1.00, "imported", false),
+                edge(200001, 2, 1.00, "imported", false));
 
-        var ranked = DiseaseScorer.score(edges, Map.of(10, 1.0), 3);
+        var ranked = DiseaseScorer.score(edges, FLAT, 3);
 
-        assertThat(ranked).extracting(h -> h.getIllnessName()).containsExactly("甲", "乙");
+        assertThat(names(ranked)).containsExactly("病100", "病200001");
     }
 
     @Test
-    @DisplayName("罕见症状把低权重的病顶到常见症状前面")
-    void rareSymptomOutweighsCommonOne() {
-        // 甲：命中「发热」(weight 1.0，df=8，idf≈1.1)
-        // 乙：命中「骨擦音」(weight 0.5，df=1，idf≈2.3)
-        // 不加 idf 时甲赢（1.0 > 0.5），加了之后乙应该反超
-        var idf = DiseaseScorer.idf(10, List.of(df(1, 8), df(2, 1)));
+    @DisplayName("导入疾病只命中一个症状就不上榜")
+    void importedNeedsAtLeastTwoHits() {
         var edges = List.of(
-                edge(1, "常见病甲", 1, false, new BigDecimal("1.0")),
-                edge(2, "罕见病乙", 2, false, new BigDecimal("0.5")));
+                edge(200001, 1, 1.00, "imported", false),
+                edge(200002, 1, 1.00, "imported", false),
+                edge(200002, 2, 1.00, "imported", false));
 
-        var withoutIdf = DiseaseScorer.score(edges, Map.of(1, 1.0, 2, 1.0), 3);
-        var withIdf = DiseaseScorer.score(edges, idf, 3);
+        var ranked = DiseaseScorer.score(edges, FLAT, 3);
 
-        assertThat(withoutIdf.get(0).getIllnessName()).isEqualTo("常见病甲");
-        assertThat(withIdf.get(0).getIllnessName()).isEqualTo("罕见病乙");
+        assertThat(names(ranked)).containsExactly("病200002");
     }
 
     @Test
-    @DisplayName("红旗不参与打分，只是标记")
-    void redFlagIsOnlyAMarker() {
+    @DisplayName("人工精修层为空时，导入层顶上兜底")
+    void importedFillsInWhenCuratedIsEmpty() {
         var edges = List.of(
-                edge(1, "有病", 1, false, new BigDecimal("1.0")),
-                edge(2, "另一种", 2, false, new BigDecimal("1.0")));
-        edges.get(0).setIsRedFlag(true);
+                edge(200001, 1, 1.00, "imported", false),
+                edge(200001, 3, 1.00, "imported", false));
 
-        var ranked = DiseaseScorer.score(edges, Map.of(1, 1.0, 2, 1.0), 3);
+        var ranked = DiseaseScorer.score(edges, FLAT, 3);
 
-        assertThat(ranked.get(0).getHasRedFlag()).isTrue();
-        // 两者分数仍然相等 —— 红旗没有给它加分
-        assertThat(ranked.get(0).getScore()).isEqualByComparingTo(ranked.get(1).getScore());
+        assertThat(names(ranked)).containsExactly("病200001");
     }
 
     @Test
-    @DisplayName("同样的输入永远得到同样的顺序")
-    void orderIsStableForEqualScores() {
+    @DisplayName("人工层先出场：人工候选不足三个时由导入层补齐，且不超过 limit")
+    void curatedComesFirstThenImportedFillsTheRest() {
         var edges = List.of(
-                edge(3, "丙", 1, false, new BigDecimal("1.0")),
-                edge(1, "甲", 1, false, new BigDecimal("1.0")),
-                edge(2, "乙", 1, false, new BigDecimal("1.0")));
+                edge(100, 1, 0.90, "curated", true),
+                edge(101, 2, 0.80, "curated", true),
+                edge(200001, 1, 1.00, "imported", false),
+                edge(200001, 2, 1.00, "imported", false));
 
-        var ranked = DiseaseScorer.score(edges, Map.of(1, 1.0), 3);
+        var ranked = DiseaseScorer.score(edges, FLAT, 3);
 
-        assertThat(ranked).extracting(h -> h.getIllnessName()).containsExactly("甲", "乙", "丙");
+        assertThat(names(ranked)).hasSize(3);
+        // 前两个必须是人工层，第三个才是导入层
+        assertThat(names(ranked).subList(0, 2)).containsExactly("病100", "病101");
+        assertThat(names(ranked).get(2)).isEqualTo("病200001");
     }
 
     @Test
-    @DisplayName("limit 生效，且不因超限抛异常")
-    void limitIsRespected() {
+    @DisplayName("否认为的症状不计分、也不计入命中数")
+    void deniedSymptomIsNeitherScoredNorCounted() {
         var edges = List.of(
-                edge(1, "甲", 1, false, new BigDecimal("1.0")),
-                edge(2, "乙", 1, false, new BigDecimal("0.9")),
-                edge(3, "丙", 1, false, new BigDecimal("0.8")));
+                edge(100, 1, 1.00, "curated", true),
+                edge(100, 2, 1.00, "curated", false));
 
-        assertThat(DiseaseScorer.score(edges, Map.of(), 2)).hasSize(2);
-        assertThat(DiseaseScorer.score(edges, Map.of(), 0)).hasSize(3);
-        assertThat(DiseaseScorer.score(List.of(), Map.of(), 3)).isEmpty();
-    }
-
-    @Test
-    @DisplayName("否认的症状不计分：靠「发热」撑起来的病会被拉到后面")
-    void deniedSymptomIsDiscounted() {
-        // 甲：只有「发热」一条边（weight 1.0）
-        // 乙：「咽痛」一条边（weight 0.7）
-        // 不否认时甲赢；患者说了「没有发烧」，甲的那条边一分不得，跌到乙后面
-        var edges = List.of(
-                edge(1, "靠发热撑的病", 1, false, new BigDecimal("1.0")),
-                edge(2, "靠咽痛的病", 2, false, new BigDecimal("0.7")));
-
-        var normal = DiseaseScorer.score(edges, Map.of(), 3);
-        var withDenial = DiseaseScorer.score(edges, Map.of(), List.of(1), 3);
-
-        assertThat(normal.get(0).getIllnessName()).isEqualTo("靠发热撑的病");
-        assertThat(withDenial.get(0).getIllnessName()).isEqualTo("靠咽痛的病");
-    }
-
-    @Test
-    @DisplayName("否认不删除候选：只剩它一个时仍然在列表里，只是分数为 0")
-    void denialNeverDropsTheOnlyCandidate() {
-        // 「宁可排错也不能漏掉」的底线：把可能正确的病直接踢出候选，
-        // 用户看到的是「系统没提这个病」，比排最后一行难发现得多
-        var edges = List.of(edge(1, "唯一的病", 1, false, new BigDecimal("1.0")));
-
-        var ranked = DiseaseScorer.score(edges, Map.of(), List.of(1), 3);
+        var ranked = DiseaseScorer.score(edges, FLAT, List.of(2), 3);
 
         assertThat(ranked).hasSize(1);
-        assertThat(ranked.get(0).getScore()).isEqualByComparingTo("0.000");
+        assertThat(ranked.get(0).getScore()).isEqualByComparingTo("1.000");
+        assertThat(ranked.get(0).getCardinalHits()).isEqualTo(1);
+        // 命中两个症状、其中一个被否认 → 只算一个
+        assertThat(ranked.get(0).getHintCount()).isEqualTo(1);
     }
 
     @Test
-    @DisplayName("否认一个症状不影响它没挂的那些病")
-    void denialOnlyTouchesMatchingEdges() {
+    @DisplayName("导入层门槛把被否认的症状排除在外，不会凑数")
+    void deniedSymptomDoesNotSatisfyTheImportedThreshold() {
+        // 导入病命中 1 和 2，但 2 被否认 → 实际只算 1 个 → 不上榜
         var edges = List.of(
-                edge(1, "有发热的病", 1, false, new BigDecimal("1.0")),
-                edge(2, "没写发热的病", 2, false, new BigDecimal("1.0")));
+                edge(200001, 1, 1.00, "imported", false),
+                edge(200001, 2, 1.00, "imported", false));
 
-        var ranked = DiseaseScorer.score(edges, Map.of(), List.of(1), 3);
+        var ranked = DiseaseScorer.score(edges, FLAT, List.of(2), 3);
 
-        // 甲被清零，乙原封不动 —— 两者的差距正是「否认」这件事的贡献
-        assertThat(ranked).extracting(h -> h.getIllnessName())
-                .containsExactly("没写发热的病", "有发热的病");
-        assertThat(ranked.get(1).getScore()).isEqualByComparingTo("0.000");
-        assertThat(ranked.get(0).getScore()).isEqualByComparingTo("1.000");
+        assertThat(ranked).isEmpty();
     }
 
-    private static SymptomDf df(int symptomId, int df) {
-        var row = new SymptomDf();
-        row.setSymptomId(symptomId);
-        row.setDf(df);
-        return row;
+    @Test
+    @DisplayName("同分时按核心命中数、再按命中数、最后按 ID，顺序稳定")
+    void tiesAreBrokenDeterministically() {
+        var edges = List.of(
+                edge(300, 1, 1.00, "curated", false),
+                edge(200, 1, 1.00, "curated", true),
+                edge(100, 1, 1.00, "curated", true),
+                edge(400, 1, 1.00, "curated", false),
+                edge(400, 2, 1.00, "curated", false));
+
+        var ranked = DiseaseScorer.score(edges, FLAT, 10);
+
+        // 100 与 200 都是「1 分 + 一个核心」→ 按 ID 升序；
+        // 400 是「2 分 + 零核心」，分数最高，所以排最前。
+        assertThat(names(ranked)).containsExactly("病400", "病100", "病200", "病300");
     }
 
-    private static DiseaseSymptomEdge edge(int illnessId, String name, int symptomId,
-                                           boolean cardinal, BigDecimal weight) {
-        var edge = new DiseaseSymptomEdge();
-        edge.setIllnessId(illnessId);
-        edge.setIllnessName(name);
-        edge.setSymptomId(symptomId);
-        edge.setWeight(weight);
-        edge.setIsCardinal(cardinal);
-        edge.setIsRedFlag(false);
-        return edge;
+    @Test
+    @DisplayName("dataSource 为 null 时按人工精修对待（保守方向）")
+    void unknownSourceIsTreatedAsCurated() {
+        var edges = List.of(
+                edge(100, 1, 1.00, null, false),
+                edge(200001, 1, 1.00, "imported", false),
+                edge(200001, 2, 1.00, "imported", false));
+
+        var ranked = DiseaseScorer.score(edges, FLAT, 3);
+
+        assertThat(names(ranked)).containsExactly("病100", "病200001");
     }
 }

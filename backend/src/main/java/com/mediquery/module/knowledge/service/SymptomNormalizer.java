@@ -152,18 +152,25 @@ public class SymptomNormalizer {
         Map<Integer, NormalizedSymptom> hits = new LinkedHashMap<>();
         Map<Integer, NormalizedSymptom> denied = new LinkedHashMap<>();
 
+        // 两遍：先人工精修的症状，再导入的症状。
+        //
+        // 为什么要分层：最早的写法是整张词表按「最长优先」一趟扫完，结果是
+        // 导入症状「口腔黏膜溃疡」的一条生成别名「嘴里长溃疡」比人工
+        // 「口腔溃疡」的「嘴里溃疡」长一个字，先命中并占住字符区间，
+        // 于是「嘴里长了个溃疡」归一到导入症状，人工「口腔溃疡」那条
+        // 权重 0.90 的核心边从此拿不到这句话 —— 用户问口腔溃疡，
+        // 榜单变成「老年人消化性溃疡 / 原发性小肠溃疡」。
+        //
+        // 人工词表是给人看过的、带权重和红旗的；导入词表是按规则灌进来的。
+        // 两者冲突时让人工的赢，和 DiseaseScorer 的分层是同一个道理。
         for (var row : vocabulary) {
-            var token = row.getMatchText();
-            if (token == null || token.isEmpty()) {
-                continue;
+            if (Boolean.TRUE.equals(row.getCurated())) {
+                matchRow(text, row, taken, hits, denied);
             }
-            boolean matchedExactly = matchExact(text, token, taken, row, hits, denied);
-            // 精确一条都没中的长词，才退到松散匹配。
-            // 必须在同一个循环里做：拆成两遍的话，「吐了一口血」里的「吐」
-            // 已经被更短的「吐了」占住，轮到「吐血」时 overlaps 直接把它挡回去，
-            // 而「吐了」是错的那条。
-            if (!matchedExactly) {
-                matchLoose(text, token, taken, row, hits, denied);
+        }
+        for (var row : vocabulary) {
+            if (!Boolean.TRUE.equals(row.getCurated())) {
+                matchRow(text, row, taken, hits, denied);
             }
         }
 
@@ -213,6 +220,26 @@ public class SymptomNormalizer {
                 row.getCategory(),
                 matchedText,
                 weightOf(row));
+    }
+
+    /**
+     * 单行词表项的匹配：精确没中才退松散。
+     *
+     * <p>必须在同一个方法里做，不能拆成「先全部精确、再全部松散」两遍：
+     * 「吐了一口血」里的「吐」已经被更短的「吐了」占住，轮到「吐血」时
+     * {@link #overlaps} 直接把它挡回去，而「吐了」是错的那条。
+     */
+    private static void matchRow(String text, SymptomVocabularyRow row, boolean[] taken,
+                                 Map<Integer, NormalizedSymptom> hits,
+                                 Map<Integer, NormalizedSymptom> denied) {
+        var token = row.getMatchText();
+        if (token == null || token.isEmpty()) {
+            return;
+        }
+        boolean matchedExactly = matchExact(text, token, taken, row, hits, denied);
+        if (!matchedExactly) {
+            matchLoose(text, token, taken, row, hits, denied);
+        }
     }
 
     private static boolean overlaps(boolean[] taken, int start, int end) {

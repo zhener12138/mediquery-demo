@@ -2,6 +2,7 @@ package com.mediquery.integration.ai;
 
 import com.mediquery.module.illness.entity.Illness;
 import com.mediquery.module.knowledge.service.GraphRetrievalService;
+import com.mediquery.module.knowledge.dto.NormalizedSymptom;
 import com.mediquery.module.illness.service.IllnessService;
 import com.mediquery.module.medicine.entity.Medicine;
 import org.junit.jupiter.api.BeforeEach;
@@ -146,6 +147,37 @@ class KnowledgeRetrievalServiceTest {
     }
 
     @Test
+    @DisplayName("两个字只是病名的片段时不再豁免：长文本「阴茎」不召回「阴茎癌」")
+    void shortNameFragmentDoesNotBypassGate() {
+        // 真实事故（2026-12-06）：用户问性行为方面的知识，界面标注「参考了：阴茎癌」。
+        // 「阴茎」两个字是「阴茎癌」的前缀，但整篇文本里没提过「阴茎癌」，
+        // 它只是病名里的部位，跟「压力」之于「口腔溃疡」是同一类噪声。
+        when(strategy.recallIllnesses(anyList(), anyInt())).thenReturn(List.of(
+                illness(1, "阴茎癌", "包皮过长、HPV 感染", "阴茎肿块、溃疡、出血"),
+                illness(2, "口腔溃疡", "压力大容易起", "出现明显疼痛")));
+        when(strategy.recallMedicines(anyList(), anyInt())).thenReturn(List.of());
+
+        var text = "只让女友用手轻抚阴茎（不揉、不快速摩擦），那这个和我自己手淫训练"
+                + "有什么不同吗，我需要的是脱敏训练";
+
+        assertThat(service.retrieveWithSources(text).sources()).isEmpty();
+    }
+
+    @Test
+    @DisplayName("两个字正好是整个病名时仍然豁免：长文本「乙肝」召回「乙肝」")
+    void exactShortNameStillBypassesGate() {
+        // 与上一条同一条边界：不能因为「两个字太短」就把亲口说出的病名也拦掉。
+        when(strategy.recallIllnesses(anyList(), anyInt())).thenReturn(List.of(
+                illness(1, "乙肝", "乙肝病毒感染", "乏力、食欲减退、肝区不适")));
+        when(strategy.recallMedicines(anyList(), anyInt())).thenReturn(List.of());
+
+        var text = "查出乙肝好多年了，最近总觉得累，吃饭没胃口，"
+                + "一直在随访复查，想问问平时饮食该注意些什么";
+
+        assertThat(service.retrieveWithSources(text).sources()).containsExactly("乙肝");
+    }
+
+    @Test
     @DisplayName("短主诉的密集命中不被密度门槛误杀")
     void denseShortComplaintStillRecalls() {
         when(strategy.recallIllnesses(anyList(), anyInt())).thenReturn(List.of(
@@ -155,6 +187,67 @@ class KnowledgeRetrievalServiceTest {
         // 短句里连续命中「牙龈」「出血」「牙齿」三个词，密度天然高
         assertThat(service.retrieveWithSources("牙龈老是出血，牙齿有点松").sources())
                 .containsExactly("牙周炎");
+    }
+
+    @Test
+    @DisplayName("只否认、没承认的症状不走关键词兜底：否则会把刚排除的症状复活")
+    void allDeniedMessageDoesNotFallBackToKeywords() {
+        // 真实事故（2026-12-06）：第二轮对话「没有肿，也没受过伤，就是反复抱小孩之后开始的」
+        // 在 1 万条病的库上召回了「新生儿缺氧缺血性脑病 / 早期乳腺癌 / 非典」。
+        // 根因不是切词，是方向错了：患者这一轮什么都没承认，关键词路径却
+        // 拿滑窗切出的「肿」「受过伤」去正文里撞，把否认过的症状又变成了候选。
+        var denied = new NormalizedSymptom();
+        denied.setSymptomId(27);
+        denied.setSymptomName("局部肿胀");
+        when(graphRetrievalService.retrieve(anyString()))
+                .thenReturn(new GraphRetrievalService.Result(List.of(), List.of(denied),
+                        List.of(), List.of()));
+        // 关键：这个病的正文里真的含有那句话切出来的词，所以如果守卫不存在，
+        // 关键词路径一定会把它捞进 sources。用例必须能复现「非法召回」，
+        // 否则它只是在验证一个恒为空的路径（第一版就是这么写错的，控制实验直接抓出来）。
+        // 用的是真实命中的词：那句话滑窗切出「就是」「反复」「开始」这类碎片，
+        // 它们在全量库的长篇疾病描述里必然存在 —— 这才是噪声召回的真正机制，
+        // 跟「肿」这个单字反而无关（单字切不出来）。
+        when(strategy.recallIllnesses(anyList(), anyInt())).thenReturn(List.of(
+                illness(1, "新生儿缺氧缺血性脑病", "围产期缺氧", "就是反复开始的反应差与惊厥")));
+        when(strategy.recallMedicines(anyList(), anyInt())).thenReturn(List.of());
+
+        var retrieved = service.retrieveWithSources("没有肿，也没受过伤，就是反复抱小孩之后开始的");
+
+        assertThat(retrieved.sources()).isEmpty();
+        assertThat(retrieved.context()).isEmpty();
+    }
+
+    @Test
+    @DisplayName("导入层的百科长文不参与正文匹配：两字碎片撞不上就当没命中")
+    void importedIllnessDoesNotMatchOnArticleBody() {
+        // 真实事故（2026-12-06）：第二轮追问召回了「新生儿缺氧缺血性脑病 / 早期乳腺癌 / 非典」。
+        // 导入层的 cause 字段是一两千字的百科文章，里面「就是」「反复」「开始」这种
+        // 两字碎片必然存在 —— 拿滑窗词去撞它，撞上不等于在说这个病。
+        when(graphRetrievalService.retrieve(anyString()))
+                .thenReturn(GraphRetrievalService.Result.empty());
+        var imported = illness(1, "新生儿缺氧缺血性脑病", "围产期缺氧", "就是反复开始的反应差与惊厥");
+        imported.setDataSource("imported");
+        when(strategy.recallIllnesses(anyList(), anyInt())).thenReturn(List.of(imported));
+        when(strategy.recallMedicines(anyList(), anyInt())).thenReturn(List.of());
+
+        assertThat(service.retrieveWithSources("没有肿，也没受过伤，就是反复抱小孩之后开始的")
+                .sources()).isEmpty();
+    }
+
+    @Test
+    @DisplayName("导入层的病名命中也算：患者亲口说出「痛风」要能召回")
+    void importedIllnessStillMatchesOnItsName() {
+        // 上一条的反面：限制只针对正文，不能把「导入病永远召不回来」写成副作用。
+        when(graphRetrievalService.retrieve(anyString()))
+                .thenReturn(GraphRetrievalService.Result.empty());
+        var imported = illness(1, "痛风", "尿酸代谢异常", "关节红肿热痛");
+        imported.setDataSource("imported");
+        when(strategy.recallIllnesses(anyList(), anyInt())).thenReturn(List.of(imported));
+        when(strategy.recallMedicines(anyList(), anyInt())).thenReturn(List.of());
+
+        assertThat(service.retrieveWithSources("我爸爸查出痛风好几年了，想问下饮食要注意什么")
+                .sources()).containsExactly("痛风");
     }
 
     @Test

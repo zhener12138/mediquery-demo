@@ -31,6 +31,18 @@ public class DiseaseSymptomEdge {
     /** 这条边挂的症状 */
     private Integer symptomId;
 
+    /**
+     * 疾病的数据来源：{@code curated}（人工精修）或 {@code imported}（公开语料导入）。
+     *
+     * <p>排序要按它分层。理由不是「人工的更好听」，是两类边的权重口径根本不同：
+     * 人工边的权重是逐个判断「这个症状对本病有多典型」得到的，均值 0.63；
+     * 导入边只有「这个病有这些症状」，权重统一 1.00。
+     * 混在一起按同一个公式打分，任何导入疾病命中同一症状都会压过
+     * 那条被认真评过分的边 —— 实测把「我最近总睡不着」排成
+     * 「肝炎后综合征 / 甲醇中毒 / 羰基镍中毒」。
+     */
+    private String dataSource;
+
     /** 该症状对本病的典型程度，0 到 1 */
     private BigDecimal weight;
 
