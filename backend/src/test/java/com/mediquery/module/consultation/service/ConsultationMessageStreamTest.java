@@ -1,7 +1,6 @@
 package com.mediquery.module.consultation.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.mediquery.config.AsyncConfig;
 import com.mediquery.integration.ai.DashScopeClient;
 import com.mediquery.integration.ai.KnowledgeRetrievalService;
 import com.mediquery.module.consultation.entity.AiChatRecord;
@@ -24,9 +23,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
-import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.timeout;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;

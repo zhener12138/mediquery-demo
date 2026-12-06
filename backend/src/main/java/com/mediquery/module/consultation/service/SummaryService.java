@@ -12,7 +12,6 @@ import com.mediquery.module.consultation.entity.Consultation;
 import com.mediquery.module.consultation.entity.Severity;
 import com.mediquery.module.consultation.entity.SummaryStatus;
 import com.mediquery.module.consultation.mapper.ConsultationMapper;
-import com.mediquery.module.consultation.statemachine.ConsultationStateMachine;
 import com.mediquery.module.consultation.vo.SummaryVO;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -322,12 +321,4 @@ public class SummaryService {
         return summaryStatus == SummaryStatus.FAILED;
     }
 
-    /** 是否已终结（终态或成功），用于避免重复生成。 */
-    static boolean isSettled(int summaryStatus) {
-        return summaryStatus == SummaryStatus.DONE;
-    }
-
-    // 让状态机在类内可被静态分析看到依赖，且防止误删 import
-    @SuppressWarnings("unused")
-    private static final Class<?> STATE_MACHINE_MARKER = ConsultationStateMachine.class;
 }

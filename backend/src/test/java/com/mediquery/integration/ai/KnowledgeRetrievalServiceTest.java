@@ -4,7 +4,6 @@ import com.mediquery.module.illness.entity.Illness;
 import com.mediquery.module.knowledge.service.GraphRetrievalService;
 import com.mediquery.module.illness.service.IllnessService;
 import com.mediquery.module.medicine.entity.Medicine;
-import com.mediquery.module.medicine.service.MedicineService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

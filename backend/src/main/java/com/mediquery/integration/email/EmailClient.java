@@ -30,9 +30,6 @@ public class EmailClient {
     @Value("${spring.mail.template}")
     private String template;
 
-    @Value("${spring.mail.valid}")
-    private int validMinutes;
-
     // 发送HTML验证码邮件（模板占位：%s=验证码, %d=有效分钟）
     public void sendVerificationCode(String to, String code, int expireMinutes) {
         var content = String.format(template, code, expireMinutes);

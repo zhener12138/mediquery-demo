@@ -3,7 +3,6 @@ package com.mediquery.module.consultation.service;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
-import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -596,10 +595,5 @@ public class ConsultationService {
                 action.run();
             }
         });
-    }
-
-    /** 供 Controller 判断「非本人」用，避免重复查库。 */
-    static boolean ownedBy(Consultation c, Integer patientId) {
-        return c != null && c.getPatientId().equals(patientId);
     }
 }

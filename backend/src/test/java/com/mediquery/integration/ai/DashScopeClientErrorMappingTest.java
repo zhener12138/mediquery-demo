@@ -5,7 +5,6 @@ import com.alibaba.dashscope.exception.ApiException;
 import com.mediquery.common.exception.AiServiceException;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.springframework.test.util.ReflectionTestUtils;
 
 import java.lang.reflect.Method;
 
