@@ -1,0 +1,5 @@
+库里已有症状=159  seed-kg 新增症状=5463  合计=5622
+库里已有别名=601  症状标准名=5622
+可写入别名=1999  丢弃：库里已有=0 与标准名撞车=0 形态不合规=0 只有程度=34 症状找不到=0
+
+已追加到 E:\JavaAIProject\mediquery-demo\backend\src\main\resources\db\seed-kg.sql（2033 行 SQL）

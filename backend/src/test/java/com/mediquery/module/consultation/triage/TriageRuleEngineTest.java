@@ -225,7 +225,30 @@ class TriageRuleEngineTest {
                 "后半句孩子真的生病了，不能因为前半句是『抱小孩』就把整句的儿科否掉");
     }
 
-    // ────────────────────── 给模型的指令 ──────────────────────
+    @Test
+    @DisplayName("儿童患者优先去儿科，不被内科/呼吸内科挤掉")
+    void pediatricsOutranksGenericDepartments() {
+        var departments = engine.triage("小孩咳嗽一周了").departments();
+
+        assertEquals("儿科", departments.get(0),
+                "『小孩』和『咳嗽』都是 1 分，纯按分数排会把儿科挤到第三名；"
+                        + "年龄限定必须先过一遍，实际推荐是 " + departments);
+        assertTrue(departments.contains("呼吸内科"),
+                "儿科之外仍要给出更具体的呼吸方向，而不是笼统的『内科』：" + departments);
+    }
+
+    @Test
+    @DisplayName("具体科室优先于上位科室，泛词堆命中也不能顶掉定位明确的科室")
+    void specificDepartmentBeatsUmbrella() {
+        // 内科命中三个泛词（发烧/乏力/头晕），消化内科只命中一个「胃」。
+        // 纯按命中数排，内科会靠 3 分压过 1 分 —— 但患者说的是胃不舒服，
+        // 发烧乏力头晕这些不定位的词不该把胃的方向挤掉。
+        var departments = engine.triage("发烧、乏力、头晕，胃不舒服").departments();
+
+        assertEquals("消化内科", departments.get(0),
+                "具体科室必须先于上位科室，实际推荐是 " + departments);
+    }
+
 
     @Test
     @DisplayName("命中高危时，给模型的指令必须要求先提示就医")

@@ -1,0 +1,52 @@
+total_diseases=8826  idf_base=log((n+1)/(df+1))+1
+
+====================================================================================================
+CASE 失眠  words=['睡不着', '失眠', '白天没精神']
+  word=睡不着      -> [['67', '失眠', '睡不着\r']]
+  word=失眠       -> [['67', '失眠', '睡不着\r'], ['67', '失眠', '入睡困难\r'], ['67', '失眠', '半夜老醒\r']]
+  word=白天没精神    -> []
+  symptom ids=[67]  df={67: 88}
+  idf={67: 5.6}
+  --- top6 by raw SUM(weight*idf) ---
+    病态窦房结综合征   sum=  5.60  matched=1  ownSymptoms=6  失眠(w=1.00,idf=5.60,+5.60)
+    慢性肺源性心脏病   sum=  5.60  matched=1  ownSymptoms=10  失眠(w=1.00,idf=5.60,+5.60)
+    肝炎后综合征     sum=  5.60  matched=1  ownSymptoms=10  失眠(w=1.00,idf=5.60,+5.60)
+    甲醇中毒       sum=  5.60  matched=1  ownSymptoms=10  失眠(w=1.00,idf=5.60,+5.60)
+    尿崩症        sum=  5.60  matched=1  ownSymptoms=8  失眠(w=1.00,idf=5.60,+5.60)
+    阿尔茨海默病     sum=  5.60  matched=1  ownSymptoms=9  失眠(w=1.00,idf=5.60,+5.60)
+  --- top6 by sum/sqrt(matched) ---
+    病态窦房结综合征   norm=  5.60  matched=1  ownSymptoms=6
+    慢性肺源性心脏病   norm=  5.60  matched=1  ownSymptoms=10
+    肝炎后综合征     norm=  5.60  matched=1  ownSymptoms=10
+    甲醇中毒       norm=  5.60  matched=1  ownSymptoms=10
+    尿崩症        norm=  5.60  matched=1  ownSymptoms=8
+    阿尔茨海默病     norm=  5.60  matched=1  ownSymptoms=9
+
+====================================================================================================
+CASE 心悸  words=['心慌', '手心出汗', '瘦']
+  word=心慌       -> [['108', '心悸', '心慌\r'], ['101661', '心慌', 'NULL\r']]
+  word=手心出汗     -> []
+  word=瘦        -> []
+  symptom ids=[108, 101661]  df={108: 247, 101661: 50}
+  idf={108: 4.57, 101661: 6.15}
+  --- top6 by raw SUM(weight*idf) ---
+    冠心病        sum= 10.73  matched=2  ownSymptoms=10  心悸(w=1.00,idf=4.57,+4.57) 心慌(w=1.00,idf=6.15,+6.15)
+    心脏神经官能症    sum= 10.73  matched=2  ownSymptoms=8  心悸(w=1.00,idf=4.57,+4.57) 心慌(w=1.00,idf=6.15,+6.15)
+    甲亢合并妊娠     sum= 10.73  matched=2  ownSymptoms=10  心悸(w=1.00,idf=4.57,+4.57) 心慌(w=1.00,idf=6.15,+6.15)
+    窦性期前收缩     sum= 10.73  matched=2  ownSymptoms=3  心悸(w=1.00,idf=4.57,+4.57) 心慌(w=1.00,idf=6.15,+6.15)
+    小儿期前收缩     sum= 10.73  matched=2  ownSymptoms=5  心悸(w=1.00,idf=4.57,+4.57) 心慌(w=1.00,idf=6.15,+6.15)
+    加速性房性逸搏心律  sum= 10.73  matched=2  ownSymptoms=5  心悸(w=1.00,idf=4.57,+4.57) 心慌(w=1.00,idf=6.15,+6.15)
+  --- top6 by sum/sqrt(matched) ---
+    冠心病        norm=  7.58  matched=2  ownSymptoms=10
+    心脏神经官能症    norm=  7.58  matched=2  ownSymptoms=8
+    甲亢合并妊娠     norm=  7.58  matched=2  ownSymptoms=10
+    窦性期前收缩     norm=  7.58  matched=2  ownSymptoms=3
+    小儿期前收缩     norm=  7.58  matched=2  ownSymptoms=5
+    加速性房性逸搏心律  norm=  7.58  matched=2  ownSymptoms=5
+
+====================================================================================================
+CASE c37  words=['喉咙', '声音哑', '堵']
+  word=喉咙       -> []
+  word=声音哑      -> []
+  word=堵        -> []
+  (no symptom matched)

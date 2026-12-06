@@ -424,6 +424,15 @@ public class DashScopeClient {
         if (httpStatus == 401 || "InvalidApiKey".equals(code)) {
             return AiServiceException.authFailed(code, msg);
         }
+        // 欠费：同样是「确定失败」，重试不会好，文案必须指向人去充值。
+        // 真实事故：欠费两小时里 137 次调用全失败，界面一律「请稍后重试」。
+        //
+        // 位置必须在 403 之前：实测 DashScope 欠费返回的是 httpStatus=400 + code=Arrearage，
+        // 但同类错误也可能带 403（InvalidAccountStatus），放在 403 后面就会被
+        // 「模型未开通」那条先拦走，用户看到的又是另一句无关的提示。
+        if (AiServiceException.isArrearsCode(code)) {
+            return AiServiceException.accountArrears(code, msg);
+        }
         if (httpStatus == 403 || "AccessDenied".equals(code)) {
             return AiServiceException.modelDenied(model, code);
         }

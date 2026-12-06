@@ -4,8 +4,10 @@ import com.mediquery.common.text.NegationMatcher;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * 危险信号与科室指向的确定性预筛。
@@ -113,6 +115,24 @@ public class TriageRuleEngine {
      */
     private static final String CARE_ACTION_BEFORE_CHILD = "抱带哄陪送看领接教逗";
 
+    /** 儿科是本表里唯一带「年龄限定」语义的科室，排序时单独提一级。 */
+    private static final String PEDIATRICS = "儿科";
+
+    /**
+     * 本表内部的上位科室关系。
+     *
+     * <p>「内科」「外科」这类科室自己也在关键词表里（发烧、乏力、扭伤），
+     * 于是同一句话会同时命中「内科」和「呼吸内科」。按命中数排序时两者
+     * 都是 1 分，稳定排序取前两名就变成「内科、呼吸内科」——把更具体的那个
+     * 挤到第三名，用户拿到一个「挂内科」的建议。实际去医院，咳嗽该挂呼吸内科。
+     *
+     * <p>所以出榜前，如果下位科室已经在候选里，上位科室要让位。
+     * 和 {@code GraphRetrievalService.UMBRELLA_DEPARTMENTS} 是一个道理，
+     * 只是那边管的是知识库里的科室边，这边管的是规则层的科室指向。
+     */
+    private static final Map<String, List<String>> UMBRELLA_RULE = Map.of(
+            "内科", List.of("消化内科", "呼吸内科", "心内科", "神经内科"));
+
     /**
      * 单条消息的预筛入口。
      *
@@ -169,15 +189,20 @@ public class TriageRuleEngine {
     /**
      * 匹配科室，最多返回 2 个。
      *
-     * <p>按命中词数量排序而不是按表顺序：一句话里出现三个「胃」相关词，
-     * 显然比只出现一个「头」更该指向消化内科。
+     * <p>不是按表顺序排，而是按「该往哪一科去」的确定性从高到低：
+     * 年龄限定（儿科）＞ 具体科室优于上位科室 ＞ 命中词数量。
+     *
+     * <p>之所以不能只按命中数：「小孩咳嗽一周了」会同时命中内科（咳嗽）、
+     * 呼吸内科（咳）、儿科（小孩），三个都是 1 分，纯按分数排前两名是
+     * 「内科、呼吸内科」，儿科直接被挤掉 —— 儿童咳嗽被建议挂内科，
+     * 这是实测抓到过的真实缺陷，所以年龄限定必须先过一遍。
      */
     private List<String> matchDepartments(String text) {
         var scored = new ArrayList<DeptScore>();
         for (var entry : DEPARTMENT_HINTS.entrySet()) {
             int hit = 0;
             for (String kw : entry.getValue()) {
-                if ("儿科".equals(entry.getKey()) && isCareObject(text, kw)) {
+                if (PEDIATRICS.equals(entry.getKey()) && isCareObject(text, kw)) {
                     continue;
                 }
                 if (NegationMatcher.containsUnnegated(text, kw)) {
@@ -188,13 +213,51 @@ public class TriageRuleEngine {
                 scored.add(new DeptScore(entry.getKey(), hit));
             }
         }
-        scored.sort((a, b) -> Integer.compare(b.hits, a.hits));
+        var present = new HashSet<String>();
+        for (var d : scored) {
+            present.add(d.name);
+        }
+        // 排序层级，从上往下依次决定：
+        //   ① 儿科优先 —— 年龄是最强的路由信号，儿童咳嗽该去儿科，不是呼吸内科
+        //   ② 具体科室优于上位科室 —— 三个泛词（发烧乏力头晕）命中内科，
+        //      也不该压过一个有定位的词（胃 → 消化内科）
+        //   ③ 命中词多的优先 —— 同层级内，一句话扯到三个「胃」比只提一个「头」更像消化科
+        scored.sort((a, b) -> {
+            int byTier = Integer.compare(priorityTier(a.name), priorityTier(b.name));
+            if (byTier != 0) {
+                return byTier;
+            }
+            int byUmbrella = Integer.compare(umbrellaRank(a.name, present), umbrellaRank(b.name, present));
+            if (byUmbrella != 0) {
+                return byUmbrella;
+            }
+            return Integer.compare(b.hits, a.hits);
+        });
         var out = new ArrayList<String>();
         for (var d : scored) {
             if (out.size() >= 2) break;
             out.add(d.name);
         }
         return out;
+    }
+
+    /** 儿科单独一级，其余科室同级。 */
+    private static int priorityTier(String department) {
+        return PEDIATRICS.equals(department) ? 0 : 1;
+    }
+
+    /**
+     * 上位科室在「下位科室也在候选里」时的让位标记，小者优先。
+     *
+     * <p>下位科室不在候选里就返回 0 —— 那时「内科」至少还是个可挂的方向，
+     * 不该因为它是上位科室就被排到后面。
+     */
+    private static int umbrellaRank(String department, Set<String> present) {
+        var children = UMBRELLA_RULE.get(department);
+        if (children != null && children.stream().anyMatch(present::contains)) {
+            return 1;
+        }
+        return 0;
     }
 
     /**

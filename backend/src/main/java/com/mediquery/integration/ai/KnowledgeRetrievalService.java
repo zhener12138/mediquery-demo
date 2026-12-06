@@ -10,6 +10,7 @@ import com.mediquery.module.illness.mapper.IllnessMedicineRelMapper;
 import com.mediquery.module.knowledge.dto.NormalizedSymptom;
 import com.mediquery.module.knowledge.entity.DiseaseDepartment;
 import com.mediquery.module.knowledge.dto.DiseaseMedicine;
+import com.mediquery.module.knowledge.mapper.DiseaseDepartmentMapper;
 import com.mediquery.module.knowledge.service.FollowUpQuestionService;
 import com.mediquery.module.knowledge.service.GraphRetrievalService;
 import com.mediquery.module.medicine.entity.Medicine;
@@ -83,15 +84,18 @@ public class KnowledgeRetrievalService {
     private final RetrievalStrategy retrievalStrategy;
     private final IllnessMedicineRelMapper relMapper;
     private final GraphRetrievalService graphRetrievalService;
+    private final DiseaseDepartmentMapper departmentMapper;
 
     private static final Logger log = LoggerFactory.getLogger(KnowledgeRetrievalService.class);
 
     public KnowledgeRetrievalService(RetrievalStrategy retrievalStrategy,
                                      IllnessMedicineRelMapper relMapper,
-                                     GraphRetrievalService graphRetrievalService) {
+                                     GraphRetrievalService graphRetrievalService,
+                                     DiseaseDepartmentMapper departmentMapper) {
         this.retrievalStrategy = retrievalStrategy;
         this.relMapper = relMapper;
         this.graphRetrievalService = graphRetrievalService;
+        this.departmentMapper = departmentMapper;
     }
 
     /**
@@ -153,7 +157,45 @@ public class KnowledgeRetrievalService {
         var sources = new LinkedHashSet<String>();
         for (var i : illnesses) sources.add(i.getName());
         for (var m : medicines) sources.add(m.getName());
-        return new Retrieved(context.toString(), List.copyOf(sources));
+        return new Retrieved(context.toString(), List.copyOf(sources), departmentsOf(illnesses));
+    }
+
+    /**
+     * 从兜底路径命中的疾病里取科室，规则与图谱路径一致：只取每个病的首选科室，去重保序。
+     *
+     * <p>为什么兜底路径也要给科室：实测「痔疮出血了」这句，症状词表里没有「出血」这个症状
+     * （便血的别名只有「大便带血/血便/拉血/擦纸有血」），于是图谱零命中、退回关键词检索，
+     * 命中了「痔疮」这个病 —— 但 {@code Retrieved} 的老构造只带 sources，
+     * 前端于是显示「参考了：痔疮」却推荐不出科室，用户点开只看到「可以先挂：」后面一片空白。
+     *
+     * <p>查不到不是错误：疾病可能本来就没有科室边（导入层有少量），
+     * 这时返回空列表，前端不渲染那一行即可。
+     */
+    private List<String> departmentsOf(List<Illness> illnesses) {
+        if (illnesses == null || illnesses.isEmpty()) return List.of();
+        var ids = illnesses.stream()
+                .map(Illness::getId)
+                .filter(java.util.Objects::nonNull)
+                .distinct()
+                .toList();
+        if (ids.isEmpty()) return List.of();
+        try {
+            var edges = departmentMapper.selectByIllnessIds(ids);
+            if (edges == null || edges.isEmpty()) return List.of();
+            // selectByIllnessIds 已按 (illness_id, priority) 排序，直接取每个病的首条
+            var hints = new LinkedHashSet<String>();
+            for (var edge : edges) {
+                if (edge.getPriority() != null && edge.getPriority() == 1
+                        && StringUtils.hasText(edge.getDepartment())) {
+                    hints.add(edge.getDepartment());
+                }
+            }
+            return List.copyOf(hints);
+        } catch (RuntimeException e) {
+            // 科室只是锦上添花，查失败不该让整轮问诊降级
+            log.warn("兜底路径补科室失败 illnessIds={}，跳过", ids, e);
+            return List.of();
+        }
     }
 
     /**

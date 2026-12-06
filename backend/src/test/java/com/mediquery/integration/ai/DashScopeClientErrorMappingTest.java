@@ -70,6 +70,40 @@ class DashScopeClientErrorMappingTest {
     }
 
     @Test
+    @DisplayName("账号欠费：说清要充值，不能让用户对着「稍后重试」重发一下午")
+    void arrearageIsReportedAsBillingProblem() throws Exception {
+        // 实测 DashScope 欠费返回的是 400 + Arrearage（不是 403），
+        // 日志原文：httpStatus=400 code=Arrearage msg=Access denied, please make sure
+        // your account is in good standing.
+        var ex = translate(400, "Arrearage",
+                "Access denied, please make sure your account is in good standing.");
+
+        assertThat(ex.getUpstreamCode()).isEqualTo("Arrearage");
+        assertThat(ex.getMessage())
+                .as("欠费是确定失败，文案必须指向「联系管理员充值」而不是「再试一次」")
+                .contains("额度")
+                .contains("充值")
+                .doesNotContain("稍后重试");
+        assertThat(ex.getUpstreamStatus()).as("不是限流，不该被标成可重试").isNotEqualTo(429);
+    }
+
+    @Test
+    @DisplayName("欠费的几种同义 code 都要识别")
+    void allArrearsCodeVariantsAreRecognised() throws Exception {
+        for (var code : new String[]{"Arrearage", "AccountInArrears", "InvalidAccountStatus"}) {
+            assertThat(AiServiceException.isArrearsCode(code))
+                    .as("code=%s 应被识别为欠费", code)
+                    .isTrue();
+            assertThat(translate(403, code, "denied").getMessage())
+                    .as("code=%s 带 403 时也不能被「模型未开通」先拦走", code)
+                    .doesNotContain("稍后重试")
+                    .doesNotContain("未开通");
+        }
+        assertThat(AiServiceException.isArrearsCode("Throttling.RateQuota")).isFalse();
+        assertThat(AiServiceException.isArrearsCode(null)).isFalse();
+    }
+
+    @Test
     @DisplayName("限流仍然是可重试的，别被内容审核的改动带偏")
     void throttlingStaysRetryable() throws Exception {
         var ex = translate(429, "Throttling.RateQuota", "Requests rate limit exceeded");

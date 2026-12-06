@@ -61,8 +61,10 @@ class DiseaseScorerTest {
     }
 
     @Test
-    @DisplayName("导入疾病只命中一个症状就不上榜")
+    @DisplayName("导入疾病只命中一个泛症状就不上榜")
     void importedNeedsAtLeastTwoHits() {
+        // FLAT 里 idf 全是 1.0：单条边贡献 1.00，低于 IMPORTED_STRONG_WEIGHT(1.5)，
+        // 所以「只命中一个」的导入病仍然被挡 —— 这正是防「失眠」这类泛症状的原意。
         var edges = List.of(
                 edge(200001, 1, 1.00, "imported", false),
                 edge(200002, 1, 1.00, "imported", false),
@@ -71,6 +73,41 @@ class DiseaseScorerTest {
         var ranked = DiseaseScorer.score(edges, FLAT, 3);
 
         assertThat(names(ranked)).containsExactly("病200002");
+    }
+
+    @Test
+    @DisplayName("导入疾病命中一个「高度特异」的症状就放行：数量不等于线索价值")
+    void importedSingleSpecificSymptomPasses() {
+        // 复现「乳房摸到一个硬块」：只命中「乳房肿块」一条，
+        // 但它只挂在 37/8826 个病上，idf 6.45 —— 这种单一线索比
+        // 命中两个「失眠」「乏力」之类的泛症状有用得多。
+        var idf = Map.of(1, 6.45, 2, 1.09, 3, 1.09);
+        var edges = List.of(
+                // 病 200001 只命中一个特异症状 → 应该放行
+                edge(200001, 1, 1.00, "imported", false),
+                // 病 200002 命中两个泛症状 → 也放行，但分数（2.18）低于 6.45
+                edge(200002, 2, 1.00, "imported", false),
+                edge(200002, 3, 1.00, "imported", false));
+
+        var ranked = DiseaseScorer.score(edges, idf, 3);
+
+        assertThat(names(ranked))
+                .as("单条特异症状的导入病必须能上榜，否则「乳房硬块」这类主诉会一条都召不回")
+                .containsExactly("病200001", "病200002");
+    }
+
+    @Test
+    @DisplayName("单条边贡献刚好卡在门槛上时放行，差一点就挡")
+    void strongWeightThresholdIsInclusive() {
+        // 门槛是 1.5（含）：idf 1.5 × weight 1.0 = 1.5 放行
+        var passIdf = Map.of(1, 1.5);
+        var passEdges = List.of(edge(200001, 1, 1.00, "imported", false));
+        assertThat(names(DiseaseScorer.score(passEdges, passIdf, 3)))
+                .containsExactly("病200001");
+
+        // idf 1.49 差一点，挡掉
+        var failIdf = Map.of(1, 1.49);
+        assertThat(DiseaseScorer.score(passEdges, failIdf, 3)).isEmpty();
     }
 
     @Test

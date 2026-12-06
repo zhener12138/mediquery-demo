@@ -61,6 +61,35 @@ public class AiServiceException extends RuntimeException {
                         + "或用更中性的词描述你的情况后再试一次。");
     }
 
+    /**
+     * 账号欠费 / 额度耗尽：不可重试，需要人去充值。
+     *
+     * <p>和内容审核拦截是同一类问题：上游返回的是一个「确定失败」，
+     * 但如果并进 {@link #upstream}，用户看到的是「请稍后重试」。
+     * 实测欠费两小时里，每一次问诊都弹这句话，重试一百次也不会好。
+     *
+     * <p>这类故障只能由人处理，所以文案必须指向「联系管理员」而不是「再试一次」。
+     */
+    public static AiServiceException accountArrears(String code, String detail) {
+        return new AiServiceException(402, code == null ? "Arrearage" : code,
+                "AI 服务的账户额度已用完，暂时无法生成回复。"
+                        + "请联系管理员充值后再试（不是网络问题，重试也不会恢复）。");
+    }
+
+    /**
+     * 判断厂商错误码是否属于「账号欠费 / 额度耗尽」。
+     *
+     * <p>DashScope 用 {@code Arrearage}，阿里云其他产品偶尔用
+     * {@code InvalidAccountStatus} / {@code AccountInArrears}，统一在这里识别。
+     */
+    public static boolean isArrearsCode(String code) {
+        if (code == null) return false;
+        var normalized = code.toLowerCase().replace("_", "").replace("-", "");
+        return normalized.contains("arrearage")
+                || normalized.contains("arrears")
+                || normalized.contains("invalidaccountstatus");
+    }
+
     /** 其他上游故障 */
     public static AiServiceException upstream(int status, String code, String message) {
         return new AiServiceException(status, code, "AI 助手暂时无法回答，请稍后重试");

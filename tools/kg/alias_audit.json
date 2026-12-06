@@ -1,0 +1,11881 @@
+{
+ "candidates": 1979,
+ "bad": 1900,
+ "unknown": 0,
+ "results": [
+  {
+   "id": 20,
+   "alias": "低烧",
+   "symptom": "发热",
+   "verdict": "OK"
+  },
+  {
+   "id": 21,
+   "alias": "体温高",
+   "symptom": "发热",
+   "verdict": "OK"
+  },
+  {
+   "id": 24,
+   "alias": "脑袋疼",
+   "symptom": "头痛",
+   "verdict": "OK"
+  },
+  {
+   "id": 33,
+   "alias": "憋气",
+   "symptom": "呼吸困难",
+   "verdict": "OK"
+  },
+  {
+   "id": 36,
+   "alias": "怕冷",
+   "symptom": "恶寒",
+   "verdict": "OK"
+  },
+  {
+   "id": 39,
+   "alias": "冷得发抖",
+   "symptom": "恶寒",
+   "verdict": "OK"
+  },
+  {
+   "id": 53,
+   "alias": "一跳一跳的疼",
+   "symptom": "搏动性头痛",
+   "verdict": "OK"
+  },
+  {
+   "id": 54,
+   "alias": "血管跳着疼",
+   "symptom": "搏动性头痛",
+   "verdict": "OK"
+  },
+  {
+   "id": 60,
+   "alias": "反胃",
+   "symptom": "恶心",
+   "verdict": "OK"
+  },
+  {
+   "id": 66,
+   "alias": "怕吵",
+   "symptom": "畏声",
+   "verdict": "OK"
+  },
+  {
+   "id": 86,
+   "alias": "活动受限",
+   "symptom": "功能障碍",
+   "verdict": "BAD"
+  },
+  {
+   "id": 111,
+   "alias": "打嗝",
+   "symptom": "嗳气",
+   "verdict": "OK"
+  },
+  {
+   "id": 120,
+   "alias": "嘴里长泡",
+   "symptom": "口腔溃疡",
+   "verdict": "OK"
+  },
+  {
+   "id": 149,
+   "alias": "带脓",
+   "symptom": "粘液便",
+   "verdict": "BAD"
+  },
+  {
+   "id": 169,
+   "alias": "没意识",
+   "symptom": "昏迷",
+   "verdict": "OK"
+  },
+  {
+   "id": 171,
+   "alias": "旁边看不见",
+   "symptom": "视野缺损",
+   "verdict": "OK"
+  },
+  {
+   "id": 177,
+   "alias": "整个人很虚",
+   "symptom": "乏力",
+   "verdict": "OK"
+  },
+  {
+   "id": 178,
+   "alias": "没精神",
+   "symptom": "乏力",
+   "verdict": "OK"
+  },
+  {
+   "id": 181,
+   "alias": "掉秤",
+   "symptom": "体重下降",
+   "verdict": "OK"
+  },
+  {
+   "id": 188,
+   "alias": "按下去有坑",
+   "symptom": "水肿",
+   "verdict": "OK"
+  },
+  {
+   "id": 193,
+   "alias": "吃一点就饱",
+   "symptom": "食欲减退",
+   "verdict": "BAD"
+  },
+  {
+   "id": 200,
+   "alias": "总想喝水",
+   "symptom": "口渴",
+   "verdict": "OK"
+  },
+  {
+   "id": 204,
+   "alias": "太阳穴疼",
+   "symptom": "头痛",
+   "verdict": "OK"
+  },
+  {
+   "id": 205,
+   "alias": "后脑勺疼",
+   "symptom": "头痛",
+   "verdict": "OK"
+  },
+  {
+   "id": 208,
+   "alias": "跟心跳一样疼",
+   "symptom": "搏动性头痛",
+   "verdict": "OK"
+  },
+  {
+   "id": 213,
+   "alias": "站不稳",
+   "symptom": "头晕",
+   "verdict": "BAD"
+  },
+  {
+   "id": 218,
+   "alias": "转圈的感觉",
+   "symptom": "眩晕",
+   "verdict": "OK"
+  },
+  {
+   "id": 225,
+   "alias": "一晚上没睡",
+   "symptom": "失眠",
+   "verdict": "OK"
+  },
+  {
+   "id": 234,
+   "alias": "低头费劲",
+   "symptom": "颈部僵硬",
+   "verdict": "BAD"
+  },
+  {
+   "id": 242,
+   "alias": "笑起来一边不动",
+   "symptom": "口角歪斜",
+   "verdict": "OK"
+  },
+  {
+   "id": 254,
+   "alias": "老是担心",
+   "symptom": "焦虑",
+   "verdict": "BAD"
+  },
+  {
+   "id": 261,
+   "alias": "眼前不清",
+   "symptom": "视物模糊",
+   "verdict": "OK"
+  },
+  {
+   "id": 293,
+   "alias": "吃东西卡",
+   "symptom": "吞咽困难",
+   "verdict": "OK"
+  },
+  {
+   "id": 294,
+   "alias": "喝水都费劲",
+   "symptom": "吞咽困难",
+   "verdict": "OK"
+  },
+  {
+   "id": 308,
+   "alias": "嘴里烂",
+   "symptom": "口腔溃疡",
+   "verdict": "OK"
+  },
+  {
+   "id": 319,
+   "alias": "嘴里有味",
+   "symptom": "口臭",
+   "verdict": "BAD"
+  },
+  {
+   "id": 340,
+   "alias": "胸口闷得喘不上",
+   "symptom": "憋气",
+   "verdict": "OK"
+  },
+  {
+   "id": 373,
+   "alias": "肚子鼓",
+   "symptom": "腹胀",
+   "verdict": "OK"
+  },
+  {
+   "id": 377,
+   "alias": "好几天没放屁",
+   "symptom": "停止排气排便",
+   "verdict": "BAD"
+  },
+  {
+   "id": 385,
+   "alias": "一天拉好几次",
+   "symptom": "腹泻",
+   "verdict": "OK"
+  },
+  {
+   "id": 386,
+   "alias": "排不出",
+   "symptom": "便秘",
+   "verdict": "OK"
+  },
+  {
+   "id": 388,
+   "alias": "没上厕所",
+   "symptom": "排便次数减少",
+   "verdict": "BAD"
+  },
+  {
+   "id": 395,
+   "alias": "拉完还想拉",
+   "symptom": "里急后重",
+   "verdict": "OK"
+  },
+  {
+   "id": 400,
+   "alias": "松手更疼",
+   "symptom": "反跳痛",
+   "verdict": "OK"
+  },
+  {
+   "id": 401,
+   "alias": "右下腹按着疼",
+   "symptom": "麦氏点压痛",
+   "verdict": "OK"
+  },
+  {
+   "id": 402,
+   "alias": "老跑厕所",
+   "symptom": "尿频",
+   "verdict": "OK"
+  },
+  {
+   "id": 403,
+   "alias": "一晚上起好几次",
+   "symptom": "尿频",
+   "verdict": "OK"
+  },
+  {
+   "id": 428,
+   "alias": "分泌物多",
+   "symptom": "白带异常",
+   "verdict": "OK"
+  },
+  {
+   "id": 441,
+   "alias": "抬不起来",
+   "symptom": "功能障碍",
+   "verdict": "BAD"
+  },
+  {
+   "id": 442,
+   "alias": "歪着长",
+   "symptom": "肢体畸形",
+   "verdict": "OK"
+  },
+  {
+   "id": 449,
+   "alias": "弯不下去",
+   "symptom": "活动受限",
+   "verdict": "OK"
+  },
+  {
+   "id": 456,
+   "alias": "站不起来",
+   "symptom": "肢体无力",
+   "verdict": "BAD"
+  },
+  {
+   "id": 466,
+   "alias": "一粒一粒",
+   "symptom": "丘疹",
+   "verdict": "OK"
+  },
+  {
+   "id": 469,
+   "alias": "破皮流水",
+   "symptom": "糜烂",
+   "verdict": "OK"
+  },
+  {
+   "id": 475,
+   "alias": "一片一片鼓起来",
+   "symptom": "风团",
+   "verdict": "OK"
+  },
+  {
+   "id": 476,
+   "alias": "像蚊子咬的包",
+   "symptom": "风团",
+   "verdict": "OK"
+  },
+  {
+   "id": 482,
+   "alias": "淤青",
+   "symptom": "瘀点瘀斑",
+   "verdict": "OK"
+  },
+  {
+   "id": 492,
+   "alias": "像狗叫",
+   "symptom": "咳嗽",
+   "verdict": "BAD"
+  },
+  {
+   "id": 497,
+   "alias": "肚脐周围疼",
+   "symptom": "腹痛",
+   "verdict": "OK"
+  },
+  {
+   "id": 498,
+   "alias": "肚脐疼",
+   "symptom": "腹痛",
+   "verdict": "OK"
+  },
+  {
+   "id": 508,
+   "alias": "老想上厕所",
+   "symptom": "尿频",
+   "verdict": "OK"
+  },
+  {
+   "id": 509,
+   "alias": "总想上厕所",
+   "symptom": "尿频",
+   "verdict": "OK"
+  },
+  {
+   "id": 511,
+   "alias": "夜里总起来上厕所",
+   "symptom": "尿频",
+   "verdict": "OK"
+  },
+  {
+   "id": 528,
+   "alias": "两边太阳穴疼",
+   "symptom": "头痛",
+   "verdict": "OK"
+  },
+  {
+   "id": 529,
+   "alias": "像被带子勒着",
+   "symptom": "头痛",
+   "verdict": "OK"
+  },
+  {
+   "id": 543,
+   "alias": "口吐白沫",
+   "symptom": "抽搐",
+   "verdict": "OK"
+  },
+  {
+   "id": 550,
+   "alias": "心里总是发慌",
+   "symptom": "焦虑",
+   "verdict": "BAD"
+  },
+  {
+   "id": 552,
+   "alias": "紧张得睡不着",
+   "symptom": "失眠",
+   "verdict": "OK"
+  },
+  {
+   "id": 557,
+   "alias": "蹲下去起不来",
+   "symptom": "活动受限",
+   "verdict": "OK"
+  },
+  {
+   "id": 558,
+   "alias": "蹲下起不来",
+   "symptom": "活动受限",
+   "verdict": "OK"
+  },
+  {
+   "id": 569,
+   "alias": "一天跑十几次",
+   "symptom": "腹泻",
+   "verdict": "OK"
+  },
+  {
+   "id": 580,
+   "alias": "躺下就喘",
+   "symptom": "端坐呼吸",
+   "verdict": "OK"
+  },
+  {
+   "id": 581,
+   "alias": "不能平躺",
+   "symptom": "端坐呼吸",
+   "verdict": "OK"
+  },
+  {
+   "id": 592,
+   "alias": "肚子鼓起来",
+   "symptom": "腹部膨隆",
+   "verdict": "OK"
+  },
+  {
+   "id": 2612,
+   "alias": "拉黑便",
+   "symptom": "肺泡炎症",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2613,
+   "alias": "便像柏油",
+   "symptom": "肺泡炎症",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2614,
+   "alias": "吐咖啡渣",
+   "symptom": "肺泡炎症",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2615,
+   "alias": "眼皮耷拉",
+   "symptom": "痰呈粘液脓性",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2616,
+   "alias": "眼皮抬不起来",
+   "symptom": "痰呈粘液脓性",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2617,
+   "alias": "眼皮老往下掉",
+   "symptom": "痰呈粘液脓性",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2618,
+   "alias": "眼皮沉",
+   "symptom": "痰呈粘液脓性",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2619,
+   "alias": "眼皮重",
+   "symptom": "痰呈粘液脓性",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2620,
+   "alias": "眼皮总想闭着",
+   "symptom": "痰呈粘液脓性",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2621,
+   "alias": "眼皮遮眼睛",
+   "symptom": "痰呈粘液脓性",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2622,
+   "alias": "肚子上面不舒服",
+   "symptom": "肺内空洞",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2623,
+   "alias": "胃那儿难受",
+   "symptom": "肺内空洞",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2624,
+   "alias": "心口窝胀",
+   "symptom": "肺内空洞",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2625,
+   "alias": "胃里发闷",
+   "symptom": "肺内空洞",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2626,
+   "alias": "肚子上面胀",
+   "symptom": "肺内空洞",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2627,
+   "alias": "心口窝不舒服",
+   "symptom": "肺内空洞",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2628,
+   "alias": "胃里烧烧的",
+   "symptom": "肺内空洞",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2629,
+   "alias": "腿肿了",
+   "symptom": "低温性昏迷",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2630,
+   "alias": "脚肿了",
+   "symptom": "低温性昏迷",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2631,
+   "alias": "脚踝肿了",
+   "symptom": "低温性昏迷",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2632,
+   "alias": "腿发胀",
+   "symptom": "低温性昏迷",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2633,
+   "alias": "脚面肿了",
+   "symptom": "低温性昏迷",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2634,
+   "alias": "膝盖以下肿",
+   "symptom": "低温性昏迷",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2635,
+   "alias": "走路腿沉",
+   "symptom": "低温性昏迷",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2636,
+   "alias": "肚子下面疼",
+   "symptom": "酩酊感",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2637,
+   "alias": "肚脐下面疼",
+   "symptom": "酩酊感",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2638,
+   "alias": "下边肚子疼",
+   "symptom": "酩酊感",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2639,
+   "alias": "小腹疼",
+   "symptom": "酩酊感",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2640,
+   "alias": "肚子底下疼",
+   "symptom": "酩酊感",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2641,
+   "alias": "肚脐往下疼",
+   "symptom": "酩酊感",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2642,
+   "alias": "肚子下面长硬块",
+   "symptom": "呛咳",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2643,
+   "alias": "小肚子摸到硬疙瘩",
+   "symptom": "呛咳",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2644,
+   "alias": "下边鼓了个包",
+   "symptom": "呛咳",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2645,
+   "alias": "小腹有个肿块",
+   "symptom": "呛咳",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2646,
+   "alias": "肚脐下面有硬块",
+   "symptom": "呛咳",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2647,
+   "alias": "小肚子硬邦邦的",
+   "symptom": "呛咳",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2648,
+   "alias": "下腹摸着有东西",
+   "symptom": "呛咳",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2649,
+   "alias": "小肚子鼓起来",
+   "symptom": "呛咳",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2650,
+   "alias": "老是发烧",
+   "symptom": "神志不清",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2651,
+   "alias": "一直低烧",
+   "symptom": "神志不清",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2652,
+   "alias": "烧得没道理",
+   "symptom": "神志不清",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2654,
+   "alias": "反反复复发烧",
+   "symptom": "神志不清",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2655,
+   "alias": "烧了又退退了又烧",
+   "symptom": "神志不清",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2656,
+   "alias": "控制不住地动",
+   "symptom": "心脏压塞征象",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2657,
+   "alias": "身子乱晃",
+   "symptom": "心脏压塞征象",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2658,
+   "alias": "不由自主地抽动",
+   "symptom": "心脏压塞征象",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2659,
+   "alias": "老是晃来晃去",
+   "symptom": "心脏压塞征象",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2660,
+   "alias": "手脚发颤",
+   "symptom": "心脏压塞征象",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2661,
+   "alias": "不听使唤地动",
+   "symptom": "心脏压塞征象",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2662,
+   "alias": "自己动不了手",
+   "symptom": "心脏压塞征象",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2663,
+   "alias": "发烧一阵一阵的",
+   "symptom": "脓肿",
+   "verdict": "OK"
+  },
+  {
+   "id": 2664,
+   "alias": "烧得没个准头",
+   "symptom": "脓肿",
+   "verdict": "OK"
+  },
+  {
+   "id": 2665,
+   "alias": "烧得没规律",
+   "symptom": "脓肿",
+   "verdict": "OK"
+  },
+  {
+   "id": 2666,
+   "alias": "乳房里有硬块",
+   "symptom": "猩红热样皮疹",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2667,
+   "alias": "乳房摸到疙瘩",
+   "symptom": "猩红热样皮疹",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2669,
+   "alias": "乳房有个硬疙瘩",
+   "symptom": "猩红热样皮疹",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2670,
+   "alias": "乳房里面硬硬的",
+   "symptom": "猩红热样皮疹",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2671,
+   "alias": "乳房有个肿块",
+   "symptom": "猩红热样皮疹",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2672,
+   "alias": "乳房摸起来不平",
+   "symptom": "猩红热样皮疹",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2673,
+   "alias": "乳房有硬东西",
+   "symptom": "猩红热样皮疹",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2674,
+   "alias": "乳房胀胀的",
+   "symptom": "疖肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2675,
+   "alias": "乳房发紧",
+   "symptom": "疖肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2676,
+   "alias": "乳房不舒服",
+   "symptom": "疖肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2678,
+   "alias": "乳房疼得慌",
+   "symptom": "疖肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2679,
+   "alias": "性情大变",
+   "symptom": "升主动脉根部环状缩窄",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2680,
+   "alias": "判若两人",
+   "symptom": "升主动脉根部环状缩窄",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2681,
+   "alias": "像变了个人",
+   "symptom": "升主动脉根部环状缩窄",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2682,
+   "alias": "脾气古怪",
+   "symptom": "升主动脉根部环状缩窄",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2683,
+   "alias": "行为反常",
+   "symptom": "升主动脉根部环状缩窄",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2684,
+   "alias": "人不对劲",
+   "symptom": "升主动脉根部环状缩窄",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2685,
+   "alias": "越来越怪",
+   "symptom": "升主动脉根部环状缩窄",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2686,
+   "alias": "不似从前",
+   "symptom": "升主动脉根部环状缩窄",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2687,
+   "alias": "晕过去了",
+   "symptom": "第一心音亢进",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2688,
+   "alias": "人没了知觉",
+   "symptom": "第一心音亢进",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2689,
+   "alias": "突然倒地",
+   "symptom": "第一心音亢进",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2690,
+   "alias": "呼吸微弱",
+   "symptom": "第一心音亢进",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2696,
+   "alias": "有点发烧",
+   "symptom": "颈静脉怒张",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2697,
+   "alias": "老是热乎乎的",
+   "symptom": "颈静脉怒张",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2698,
+   "alias": "总觉得发热",
+   "symptom": "颈静脉怒张",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2699,
+   "alias": "人有点烧",
+   "symptom": "颈静脉怒张",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2700,
+   "alias": "体温上来了",
+   "symptom": "颈静脉怒张",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2701,
+   "alias": "身上不凉快",
+   "symptom": "颈静脉怒张",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2702,
+   "alias": "容易浮肿",
+   "symptom": "代脉",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2703,
+   "alias": "老是水肿",
+   "symptom": "代脉",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2704,
+   "alias": "腿肿脸肿",
+   "symptom": "代脉",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2705,
+   "alias": "头发变黄",
+   "symptom": "代脉",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2706,
+   "alias": "容易晕倒",
+   "symptom": "一过性昏厥",
+   "verdict": "OK"
+  },
+  {
+   "id": 2707,
+   "alias": "站起来就晕",
+   "symptom": "一过性昏厥",
+   "verdict": "OK"
+  },
+  {
+   "id": 2708,
+   "alias": "肌肉抽筋",
+   "symptom": "心悸伴高血压",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2709,
+   "alias": "脚抽筋",
+   "symptom": "眼花",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2710,
+   "alias": "手指发麻",
+   "symptom": "眼花",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2711,
+   "alias": "嘴唇发麻",
+   "symptom": "眼花",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2712,
+   "alias": "瘦了好多",
+   "symptom": "心肌细胞的浊肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2713,
+   "alias": "人变轻了",
+   "symptom": "心肌细胞的浊肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2714,
+   "alias": "吃不胖了",
+   "symptom": "心肌细胞的浊肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2715,
+   "alias": "胃口不好瘦了",
+   "symptom": "心肌细胞的浊肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2716,
+   "alias": "衣服都变大了",
+   "symptom": "心肌细胞的浊肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2717,
+   "alias": "没怎么吃就瘦了",
+   "symptom": "心肌细胞的浊肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2718,
+   "alias": "看东西少一半",
+   "symptom": "胃肠道淤血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2719,
+   "alias": "一边看不见",
+   "symptom": "胃肠道淤血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2720,
+   "alias": "视野缺一块",
+   "symptom": "胃肠道淤血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2721,
+   "alias": "只能看见半边",
+   "symptom": "胃肠道淤血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2722,
+   "alias": "眼睛漏光",
+   "symptom": "胃肠道淤血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2723,
+   "alias": "看东西缺角",
+   "symptom": "胃肠道淤血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2724,
+   "alias": "视线被挡住一半",
+   "symptom": "胃肠道淤血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2725,
+   "alias": "半边世界看不见",
+   "symptom": "胃肠道淤血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2726,
+   "alias": "老忘事",
+   "symptom": "颈部粗",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2727,
+   "alias": "忘东忘西",
+   "symptom": "颈部粗",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2728,
+   "alias": "脑子不记事",
+   "symptom": "颈部粗",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2729,
+   "alias": "刚说过就忘",
+   "symptom": "颈部粗",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2730,
+   "alias": "想不起名字",
+   "symptom": "颈部粗",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2731,
+   "alias": "一转身就忘",
+   "symptom": "颈部粗",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2732,
+   "alias": "容易生病",
+   "symptom": "近迫性心肌梗塞",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2733,
+   "alias": "一碰就病",
+   "symptom": "近迫性心肌梗塞",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2734,
+   "alias": "抵抗力差",
+   "symptom": "近迫性心肌梗塞",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2735,
+   "alias": "动不动发烧",
+   "symptom": "近迫性心肌梗塞",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2736,
+   "alias": "伤口好得慢",
+   "symptom": "近迫性心肌梗塞",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2737,
+   "alias": "稍微着凉就咳",
+   "symptom": "近迫性心肌梗塞",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2738,
+   "alias": "站不稳当",
+   "symptom": "下颌后缩",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2739,
+   "alias": "手脚不听使唤",
+   "symptom": "下颌后缩",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2740,
+   "alias": "走路打晃",
+   "symptom": "下颌后缩",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2741,
+   "alias": "手抖得拿不住东西",
+   "symptom": "下颌后缩",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2742,
+   "alias": "走路像喝醉酒",
+   "symptom": "下颌后缩",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2743,
+   "alias": "身体发飘",
+   "symptom": "下颌后缩",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2744,
+   "alias": "控制不了手脚",
+   "symptom": "下颌后缩",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2745,
+   "alias": "身体里面出血",
+   "symptom": "智力发育迟缓",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2746,
+   "alias": "肚子里面出血",
+   "symptom": "智力发育迟缓",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2747,
+   "alias": "脑子里出血",
+   "symptom": "智力发育迟缓",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2748,
+   "alias": "胃里出血",
+   "symptom": "智力发育迟缓",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2749,
+   "alias": "肺里出血",
+   "symptom": "智力发育迟缓",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2750,
+   "alias": "肠子出血",
+   "symptom": "智力发育迟缓",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2751,
+   "alias": "身上没伤口却出血",
+   "symptom": "智力发育迟缓",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2752,
+   "alias": "直冒冷汗",
+   "symptom": "精神萎靡",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2753,
+   "alias": "浑身发冷汗",
+   "symptom": "精神萎靡",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2754,
+   "alias": "身上直冒汗",
+   "symptom": "精神萎靡",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2755,
+   "alias": "手心脚心冒汗",
+   "symptom": "精神萎靡",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2756,
+   "alias": "后背发凉出汗",
+   "symptom": "精神萎靡",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2757,
+   "alias": "额头直冒汗",
+   "symptom": "精神萎靡",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2758,
+   "alias": "一出就是冷汗",
+   "symptom": "精神萎靡",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2759,
+   "alias": "手脚冰凉出汗",
+   "symptom": "精神萎靡",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2760,
+   "alias": "容易出血",
+   "symptom": "心脏“偷停”感",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2761,
+   "alias": "一碰就青",
+   "symptom": "心脏“偷停”感",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2762,
+   "alias": "伤口难止血",
+   "symptom": "心脏“偷停”感",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2763,
+   "alias": "牙龈老出血",
+   "symptom": "心脏“偷停”感",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2764,
+   "alias": "皮肤爱淤青",
+   "symptom": "心脏“偷停”感",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2765,
+   "alias": "流鼻血频繁",
+   "symptom": "心脏“偷停”感",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2766,
+   "alias": "小伤就流血",
+   "symptom": "心脏“偷停”感",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2767,
+   "alias": "指甲有竖纹",
+   "symptom": "心脏“偷停”感",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2768,
+   "alias": "受伤了",
+   "symptom": "循环衰竭",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2769,
+   "alias": "磕着了",
+   "symptom": "循环衰竭",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2770,
+   "alias": "碰破了",
+   "symptom": "循环衰竭",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2771,
+   "alias": "划破了",
+   "symptom": "循环衰竭",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2772,
+   "alias": "撞伤了",
+   "symptom": "循环衰竭",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2773,
+   "alias": "砸到了",
+   "symptom": "循环衰竭",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2774,
+   "alias": "扭到了",
+   "symptom": "循环衰竭",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2775,
+   "alias": "扎到了",
+   "symptom": "循环衰竭",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2776,
+   "alias": "皮肤大片脱皮",
+   "symptom": "进行性肝缩小",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2777,
+   "alias": "身上掉白皮屑",
+   "symptom": "进行性肝缩小",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2778,
+   "alias": "皮肤像蛇一样蜕皮",
+   "symptom": "进行性肝缩小",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2779,
+   "alias": "全身皮肤发红脱皮",
+   "symptom": "进行性肝缩小",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2780,
+   "alias": "皮肤一层层剥落",
+   "symptom": "进行性肝缩小",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2781,
+   "alias": "脸和身子都脱皮",
+   "symptom": "进行性肝缩小",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2782,
+   "alias": "皮肤红肿还掉皮",
+   "symptom": "进行性肝缩小",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2783,
+   "alias": "一碰就掉皮",
+   "symptom": "进行性肝缩小",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2784,
+   "alias": "疼得受不了",
+   "symptom": "粪便量少",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2785,
+   "alias": "疼得直冒汗",
+   "symptom": "粪便量少",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2786,
+   "alias": "疼得打滚",
+   "symptom": "粪便量少",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2787,
+   "alias": "疼得晕过去",
+   "symptom": "粪便量少",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2788,
+   "alias": "疼得想哭",
+   "symptom": "粪便量少",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2789,
+   "alias": "疼得睡不着",
+   "symptom": "粪便量少",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2790,
+   "alias": "疼得没法动",
+   "symptom": "粪便量少",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2791,
+   "alias": "痒得直抓挠",
+   "symptom": "进食困难",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2792,
+   "alias": "痒得抓破皮",
+   "symptom": "进食困难",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2794,
+   "alias": "痒得坐立不安",
+   "symptom": "进食困难",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2795,
+   "alias": "痒得想咬自己",
+   "symptom": "进食困难",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2796,
+   "alias": "疼死了",
+   "symptom": "肠痉挛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2797,
+   "alias": "疼得站不住",
+   "symptom": "肠痉挛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2798,
+   "alias": "血管堵了",
+   "symptom": "稀便",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2799,
+   "alias": "血管变硬",
+   "symptom": "稀便",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2800,
+   "alias": "血管狭窄",
+   "symptom": "稀便",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2801,
+   "alias": "血管老化",
+   "symptom": "稀便",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2802,
+   "alias": "血管生锈",
+   "symptom": "稀便",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2803,
+   "alias": "血管有斑块",
+   "symptom": "稀便",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2804,
+   "alias": "血管不畅通",
+   "symptom": "稀便",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2805,
+   "alias": "食欲不好",
+   "symptom": "颤抖",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2806,
+   "alias": "吃饭不香",
+   "symptom": "颤抖",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2807,
+   "alias": "老是出血",
+   "symptom": "板状腹",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2808,
+   "alias": "总出血",
+   "symptom": "板状腹",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2809,
+   "alias": "一直出血",
+   "symptom": "板状腹",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2810,
+   "alias": "隔三差五出血",
+   "symptom": "板状腹",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2811,
+   "alias": "时不时出血",
+   "symptom": "板状腹",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2812,
+   "alias": "反反复复出血",
+   "symptom": "板状腹",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2813,
+   "alias": "经常出血",
+   "symptom": "板状腹",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2814,
+   "alias": "动不动就出血",
+   "symptom": "板状腹",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2815,
+   "alias": "老是吐血",
+   "symptom": "胆囊收缩功能不良",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2816,
+   "alias": "一直吐血",
+   "symptom": "胆囊收缩功能不良",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2817,
+   "alias": "隔三差五吐血",
+   "symptom": "胆囊收缩功能不良",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2819,
+   "alias": "吐了好多次血",
+   "symptom": "胆囊收缩功能不良",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2820,
+   "alias": "反反复复吐血",
+   "symptom": "胆囊收缩功能不良",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2821,
+   "alias": "一吐就是一大口血",
+   "symptom": "胆囊收缩功能不良",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2822,
+   "alias": "老是感冒",
+   "symptom": "胆囊体积缩小",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2823,
+   "alias": "动不动就发烧",
+   "symptom": "胆囊体积缩小",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2824,
+   "alias": "隔三差五生病",
+   "symptom": "胆囊体积缩小",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2825,
+   "alias": "免疫力特别差",
+   "symptom": "胆囊体积缩小",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2826,
+   "alias": "容易得各种病",
+   "symptom": "胆囊体积缩小",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2827,
+   "alias": "一病刚好又病",
+   "symptom": "胆囊体积缩小",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2828,
+   "alias": "总在吃药打针",
+   "symptom": "胆囊体积缩小",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2830,
+   "alias": "反应慢半拍",
+   "symptom": "胆囊积水",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2831,
+   "alias": "脑子不灵光",
+   "symptom": "胆囊积水",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2832,
+   "alias": "脑子像生锈",
+   "symptom": "胆囊积水",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2833,
+   "alias": "反应特别慢",
+   "symptom": "胆囊积水",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2834,
+   "alias": "脑子迟钝",
+   "symptom": "胆囊积水",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2835,
+   "alias": "脑子转得慢",
+   "symptom": "胆囊积水",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2836,
+   "alias": "反应木木的",
+   "symptom": "胆囊积水",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2837,
+   "alias": "红肿",
+   "symptom": "胆汁潴留",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2838,
+   "alias": "肿起来了",
+   "symptom": "胆汁潴留",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2839,
+   "alias": "热乎乎的",
+   "symptom": "胆汁潴留",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2840,
+   "alias": "火辣辣的",
+   "symptom": "胆汁潴留",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2841,
+   "alias": "发烫",
+   "symptom": "胆汁潴留",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2842,
+   "alias": "发烧了",
+   "symptom": "胆结石",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2843,
+   "alias": "身上烫",
+   "symptom": "胆结石",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2844,
+   "alias": "热得慌",
+   "symptom": "胆结石",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2845,
+   "alias": "脸发烫",
+   "symptom": "胆结石",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2846,
+   "alias": "直冒汗",
+   "symptom": "胆结石",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2847,
+   "alias": "头昏沉",
+   "symptom": "胆结石",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2848,
+   "alias": "浑身发软",
+   "symptom": "胆结石",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2849,
+   "alias": "发冷发烧",
+   "symptom": "中上腹痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2850,
+   "alias": "打摆子",
+   "symptom": "中上腹痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2851,
+   "alias": "一阵冷一阵热",
+   "symptom": "中上腹痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2852,
+   "alias": "冷热交替",
+   "symptom": "中上腹痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2853,
+   "alias": "嘴唇发紫",
+   "symptom": "腹泻与便秘交替",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2854,
+   "alias": "脸色发青",
+   "symptom": "腹泻与便秘交替",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2855,
+   "alias": "手指发紫",
+   "symptom": "腹泻与便秘交替",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2856,
+   "alias": "嘴唇青紫",
+   "symptom": "腹泻与便秘交替",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2857,
+   "alias": "手脚发青",
+   "symptom": "腹泻与便秘交替",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2858,
+   "alias": "脸发青",
+   "symptom": "腹泻与便秘交替",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2859,
+   "alias": "指甲发紫",
+   "symptom": "腹泻与便秘交替",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2860,
+   "alias": "口唇发紫",
+   "symptom": "腹泻与便秘交替",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2861,
+   "alias": "嘴巴起泡",
+   "symptom": "产后腹痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2862,
+   "alias": "舌头烂了",
+   "symptom": "产后腹痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2863,
+   "alias": "嘴唇溃烂",
+   "symptom": "产后腹痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2864,
+   "alias": "嘴边烂了",
+   "symptom": "产后腹痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2865,
+   "alias": "嘴巴里烂了",
+   "symptom": "内脏性肥胖",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2866,
+   "alias": "口腔里起泡",
+   "symptom": "内脏性肥胖",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2867,
+   "alias": "嘴上长疮",
+   "symptom": "内脏性肥胖",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2868,
+   "alias": "牙龈溃烂",
+   "symptom": "内脏性肥胖",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2869,
+   "alias": "嘴唇里面烂",
+   "symptom": "内脏性肥胖",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2870,
+   "alias": "右边肚子疼",
+   "symptom": "进食异常",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2871,
+   "alias": "肝区疼",
+   "symptom": "进食异常",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2872,
+   "alias": "右肋下疼",
+   "symptom": "进食异常",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2873,
+   "alias": "右边肋骨下面疼",
+   "symptom": "进食异常",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2874,
+   "alias": "右边腰上面疼",
+   "symptom": "进食异常",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2875,
+   "alias": "右边胸口下面疼",
+   "symptom": "进食异常",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2876,
+   "alias": "右边腹部疼",
+   "symptom": "进食异常",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2877,
+   "alias": "右上边肚子疼",
+   "symptom": "进食异常",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2878,
+   "alias": "腿肿脚肿",
+   "symptom": "多梦",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2879,
+   "alias": "晚上睡不好",
+   "symptom": "多梦",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2880,
+   "alias": "一动就累",
+   "symptom": "多梦",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2881,
+   "alias": "胸口闷闷的",
+   "symptom": "多梦",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2882,
+   "alias": "脸有点浮肿",
+   "symptom": "多梦",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2883,
+   "alias": "咽东西疼",
+   "symptom": "上腹壁的中央线缺损",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2884,
+   "alias": "吃东西喉咙疼",
+   "symptom": "上腹壁的中央线缺损",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2885,
+   "alias": "喝水疼",
+   "symptom": "上腹壁的中央线缺损",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2886,
+   "alias": "吞口水疼",
+   "symptom": "上腹壁的中央线缺损",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2887,
+   "alias": "嗓子一咽就疼",
+   "symptom": "上腹壁的中央线缺损",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2888,
+   "alias": "咽东西像刀割",
+   "symptom": "上腹壁的中央线缺损",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2889,
+   "alias": "喉咙吞咽疼",
+   "symptom": "上腹壁的中央线缺损",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2890,
+   "alias": "咽东西火烧火燎",
+   "symptom": "上腹壁的中央线缺损",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2891,
+   "alias": "咽不下东西",
+   "symptom": "肛管狭窄",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2892,
+   "alias": "吃东西卡嗓子",
+   "symptom": "肛管狭窄",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2893,
+   "alias": "吞东西费劲",
+   "symptom": "肛管狭窄",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2894,
+   "alias": "喝水容易呛",
+   "symptom": "肛管狭窄",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2895,
+   "alias": "吃饭老噎着",
+   "symptom": "肛管狭窄",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2896,
+   "alias": "咽口水困难",
+   "symptom": "肛管狭窄",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2897,
+   "alias": "吃东西下不去",
+   "symptom": "肛管狭窄",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2898,
+   "alias": "一吃就堵得慌",
+   "symptom": "肛管狭窄",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2899,
+   "alias": "耳朵聋",
+   "symptom": "脓疱",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2900,
+   "alias": "耳朵不灵",
+   "symptom": "脓疱",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2901,
+   "alias": "嗝不停",
+   "symptom": "肌张力减低",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2902,
+   "alias": "一直打嗝",
+   "symptom": "肌张力减低",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2903,
+   "alias": "嗝得慌",
+   "symptom": "肌张力减低",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2904,
+   "alias": "嗝个没完",
+   "symptom": "肌张力减低",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2905,
+   "alias": "咳得喘不上气",
+   "symptom": "急性胃扩张",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2906,
+   "alias": "咳得直咳嗽",
+   "symptom": "急性胃扩张",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2907,
+   "alias": "咳得停不下来",
+   "symptom": "急性胃扩张",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2908,
+   "alias": "咳得脸通红",
+   "symptom": "急性胃扩张",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2909,
+   "alias": "咳得想吐",
+   "symptom": "急性胃扩张",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2910,
+   "alias": "咳得直干呕",
+   "symptom": "急性胃扩张",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2911,
+   "alias": "咳得直呛水",
+   "symptom": "急性胃扩张",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2912,
+   "alias": "上不来气",
+   "symptom": "腹肌肌肉抽搐",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2913,
+   "alias": "喘气声小",
+   "symptom": "总胆红素高",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2914,
+   "alias": "呼吸声轻",
+   "symptom": "总胆红素高",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2915,
+   "alias": "听不见喘气",
+   "symptom": "总胆红素高",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2916,
+   "alias": "气声变弱",
+   "symptom": "总胆红素高",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2917,
+   "alias": "喘气没声音",
+   "symptom": "总胆红素高",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2918,
+   "alias": "呼吸声变小",
+   "symptom": "总胆红素高",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2919,
+   "alias": "气若游丝",
+   "symptom": "总胆红素高",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2920,
+   "alias": "喘气声弱",
+   "symptom": "总胆红素高",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2921,
+   "alias": "咳嗽出血",
+   "symptom": "胆囊壁厚",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2922,
+   "alias": "血痰",
+   "symptom": "胆囊壁厚",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2923,
+   "alias": "咳出血来",
+   "symptom": "胆囊壁厚",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2924,
+   "alias": "嘴里吐血",
+   "symptom": "胆囊壁厚",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2925,
+   "alias": "咳出来的血",
+   "symptom": "胆囊壁厚",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2926,
+   "alias": "一吞口水就疼",
+   "symptom": "夜盲",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2927,
+   "alias": "说话疼",
+   "symptom": "夜盲",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2928,
+   "alias": "嗓子不舒服",
+   "symptom": "夜盲",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2929,
+   "alias": "喉咙不舒服",
+   "symptom": "夜盲",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2930,
+   "alias": "咽东西难受",
+   "symptom": "夜盲",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2931,
+   "alias": "喉咙里有东西",
+   "symptom": "胃慢性出血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2932,
+   "alias": "嗓子堵得慌",
+   "symptom": "胃慢性出血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2933,
+   "alias": "喉咙卡住了",
+   "symptom": "胃慢性出血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2934,
+   "alias": "咽东西不顺畅",
+   "symptom": "胃慢性出血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2935,
+   "alias": "喉咙老不舒服",
+   "symptom": "胃慢性出血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2936,
+   "alias": "总觉得有痰卡着",
+   "symptom": "胃慢性出血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2937,
+   "alias": "喉咙发紧",
+   "symptom": "胃慢性出血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2938,
+   "alias": "吞口水难受",
+   "symptom": "胃慢性出血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2939,
+   "alias": "喘气有嘶嘶声",
+   "symptom": "脏腑功能失调",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2940,
+   "alias": "呼吸像拉风箱",
+   "symptom": "脏腑功能失调",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2941,
+   "alias": "喘气呼噜呼噜",
+   "symptom": "脏腑功能失调",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2942,
+   "alias": "喘气吱吱响",
+   "symptom": "脏腑功能失调",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2943,
+   "alias": "呼吸有啸声",
+   "symptom": "脏腑功能失调",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2944,
+   "alias": "喉咙有杂音",
+   "symptom": "齿龈铅线",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2945,
+   "alias": "喘气带哨声",
+   "symptom": "齿龈铅线",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2946,
+   "alias": "呼吸有呼噜声",
+   "symptom": "齿龈铅线",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2947,
+   "alias": "胸口有水泡声",
+   "symptom": "齿龈铅线",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2948,
+   "alias": "呼吸有痰音",
+   "symptom": "齿龈铅线",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2949,
+   "alias": "喘气有杂音",
+   "symptom": "齿龈铅线",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2950,
+   "alias": "呼吸有嘶嘶声",
+   "symptom": "齿龈铅线",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2951,
+   "alias": "肺里有响声",
+   "symptom": "齿龈铅线",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2952,
+   "alias": "老想睡觉",
+   "symptom": "横结肠下垂",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2953,
+   "alias": "整天犯困",
+   "symptom": "横结肠下垂",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2954,
+   "alias": "昏昏欲睡",
+   "symptom": "横结肠下垂",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2955,
+   "alias": "一坐就打盹",
+   "symptom": "横结肠下垂",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2956,
+   "alias": "眼皮发沉",
+   "symptom": "横结肠下垂",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2957,
+   "alias": "总打哈欠",
+   "symptom": "横结肠下垂",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2958,
+   "alias": "血里嗜酸细胞多",
+   "symptom": "轻瘫",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2959,
+   "alias": "血液里坏细胞多",
+   "symptom": "轻瘫",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2960,
+   "alias": "白细胞里有怪细胞",
+   "symptom": "轻瘫",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2961,
+   "alias": "血常规异常",
+   "symptom": "轻瘫",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2962,
+   "alias": "血象不正常",
+   "symptom": "轻瘫",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2963,
+   "alias": "过敏细胞偏高",
+   "symptom": "轻瘫",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2964,
+   "alias": "免疫细胞乱了",
+   "symptom": "轻瘫",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2965,
+   "alias": "身体过敏太厉害",
+   "symptom": "轻瘫",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2966,
+   "alias": "里面长了个水包",
+   "symptom": "恶食凉物",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2967,
+   "alias": "摸起来软软的包",
+   "symptom": "恶食凉物",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2968,
+   "alias": "里面是水的疙瘩",
+   "symptom": "恶食凉物",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2969,
+   "alias": "鼓起来的软包",
+   "symptom": "恶食凉物",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2970,
+   "alias": "按着不疼的包",
+   "symptom": "恶食凉物",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2971,
+   "alias": "皮肤下面水囊",
+   "symptom": "恶食凉物",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2972,
+   "alias": "晃来晃去的包",
+   "symptom": "恶食凉物",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2973,
+   "alias": "长了个包",
+   "symptom": "粪便量多",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2974,
+   "alias": "鼓了个包",
+   "symptom": "粪便量多",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2975,
+   "alias": "皮下疙瘩",
+   "symptom": "粪便量多",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2976,
+   "alias": "摸着硬硬的",
+   "symptom": "粪便量多",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2977,
+   "alias": "里面有个球",
+   "symptom": "粪便量多",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2978,
+   "alias": "软软的一个包",
+   "symptom": "粪便量多",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2979,
+   "alias": "一碰就动的包",
+   "symptom": "粪便量多",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2980,
+   "alias": "不疼不痒的包",
+   "symptom": "粪便量多",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2981,
+   "alias": "手脚发冷",
+   "symptom": "胃糜烂",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2982,
+   "alias": "手脚凉",
+   "symptom": "胃糜烂",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2983,
+   "alias": "身上发冷",
+   "symptom": "胃糜烂",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2984,
+   "alias": "脚丫子凉",
+   "symptom": "胃糜烂",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2985,
+   "alias": "手心脚心凉",
+   "symptom": "胃糜烂",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2986,
+   "alias": "胳膊腿儿凉",
+   "symptom": "胃糜烂",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2987,
+   "alias": "手脚没劲",
+   "symptom": "胃阴虚",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2988,
+   "alias": "胳膊腿发软",
+   "symptom": "胃阴虚",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2989,
+   "alias": "抬不起手",
+   "symptom": "胃阴虚",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2991,
+   "alias": "手脚都不能动",
+   "symptom": "分泌性腹泻",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2992,
+   "alias": "全身不能动",
+   "symptom": "分泌性腹泻",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2993,
+   "alias": "胳膊腿都动不了",
+   "symptom": "分泌性腹泻",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2994,
+   "alias": "身子全瘫了",
+   "symptom": "分泌性腹泻",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2995,
+   "alias": "手和脚都瘫了",
+   "symptom": "分泌性腹泻",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2996,
+   "alias": "上半身也不能动",
+   "symptom": "分泌性腹泻",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2997,
+   "alias": "脖子以下没知觉",
+   "symptom": "分泌性腹泻",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2998,
+   "alias": "下面火辣辣的",
+   "symptom": "颅内出血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 2999,
+   "alias": "下面又烫又痒",
+   "symptom": "颅内出血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3000,
+   "alias": "下面像被火烧",
+   "symptom": "颅内出血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3001,
+   "alias": "下面刺刺的疼",
+   "symptom": "颅内出血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3002,
+   "alias": "下面热热的难受",
+   "symptom": "颅内出血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3003,
+   "alias": "下面烧得慌",
+   "symptom": "颅内出血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3004,
+   "alias": "下面又烧又痒",
+   "symptom": "颅内出血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3005,
+   "alias": "尿得多",
+   "symptom": "不典型增生",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3006,
+   "alias": "尿得勤",
+   "symptom": "不典型增生",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3007,
+   "alias": "一喝就尿",
+   "symptom": "不典型增生",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3008,
+   "alias": "尿特别多",
+   "symptom": "不典型增生",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3009,
+   "alias": "尿频尿多",
+   "symptom": "不典型增生",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3010,
+   "alias": "喝水多尿多",
+   "symptom": "不典型增生",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3011,
+   "alias": "尿得次数多",
+   "symptom": "不典型增生",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3012,
+   "alias": "老做梦",
+   "symptom": "饱食后胸痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3013,
+   "alias": "睡觉不踏实",
+   "symptom": "饱食后胸痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3014,
+   "alias": "一晚上梦不停",
+   "symptom": "饱食后胸痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3015,
+   "alias": "梦特别多",
+   "symptom": "饱食后胸痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3016,
+   "alias": "睡不好老做梦",
+   "symptom": "饱食后胸痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3017,
+   "alias": "整晚都在做梦",
+   "symptom": "饱食后胸痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3018,
+   "alias": "梦来梦去的",
+   "symptom": "饱食后胸痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3019,
+   "alias": "梦太多睡不醒",
+   "symptom": "饱食后胸痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3020,
+   "alias": "老想喝水",
+   "symptom": "腰部酸胀及无力",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3021,
+   "alias": "总口渴",
+   "symptom": "腰部酸胀及无力",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3022,
+   "alias": "喝很多水",
+   "symptom": "腰部酸胀及无力",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3023,
+   "alias": "一天喝好多水",
+   "symptom": "腰部酸胀及无力",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3024,
+   "alias": "水喝得特别多",
+   "symptom": "腰部酸胀及无力",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3025,
+   "alias": "老觉得口干",
+   "symptom": "腰部酸胀及无力",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3026,
+   "alias": "喝水比以前多",
+   "symptom": "腰部酸胀及无力",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3027,
+   "alias": "半夜总上厕所",
+   "symptom": "腰痛伴肾区叩击痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3028,
+   "alias": "夜里尿多",
+   "symptom": "腰痛伴肾区叩击痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3029,
+   "alias": "一晚要起好几次",
+   "symptom": "腰痛伴肾区叩击痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3030,
+   "alias": "睡着了还得尿",
+   "symptom": "腰痛伴肾区叩击痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3031,
+   "alias": "晚上尿得勤",
+   "symptom": "腰痛伴肾区叩击痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3032,
+   "alias": "半夜老起来撒尿",
+   "symptom": "腰痛伴肾区叩击痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3033,
+   "alias": "夜里老跑厕所",
+   "symptom": "腰痛伴肾区叩击痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3034,
+   "alias": "小便发黄",
+   "symptom": "痱疹样皮疹",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3035,
+   "alias": "嗓子冒烟",
+   "symptom": "痱疹样皮疹",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3036,
+   "alias": "脑袋发晕",
+   "symptom": "尿滤过分数明显下降",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3037,
+   "alias": "脑子发蒙",
+   "symptom": "尿滤过分数明显下降",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3038,
+   "alias": "脖子僵硬",
+   "symptom": "排尿障碍",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3039,
+   "alias": "脖子不敢动",
+   "symptom": "排尿障碍",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3040,
+   "alias": "脖子发紧",
+   "symptom": "排尿障碍",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3041,
+   "alias": "脖子活动不开",
+   "symptom": "排尿障碍",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3042,
+   "alias": "脖子像卡住",
+   "symptom": "排尿障碍",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3043,
+   "alias": "脖子不灵活",
+   "symptom": "排尿障碍",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3044,
+   "alias": "脖子转动疼",
+   "symptom": "排尿障碍",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3045,
+   "alias": "月经不干净",
+   "symptom": "发热伴有皮疹",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3046,
+   "alias": "月经老不走",
+   "symptom": "发热伴有皮疹",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3047,
+   "alias": "阴道一直流血",
+   "symptom": "发热伴有皮疹",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3048,
+   "alias": "下面老出血",
+   "symptom": "发热伴有皮疹",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3049,
+   "alias": "月经拖拖拉拉",
+   "symptom": "发热伴有皮疹",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3050,
+   "alias": "月经后又来血",
+   "symptom": "发热伴有皮疹",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3051,
+   "alias": "找不到北",
+   "symptom": "口吃",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3052,
+   "alias": "分不清东南西北",
+   "symptom": "口吃",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3053,
+   "alias": "不知道自己在哪",
+   "symptom": "口吃",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3054,
+   "alias": "搞不清今天星期几",
+   "symptom": "口吃",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3055,
+   "alias": "认不出熟悉的地方",
+   "symptom": "口吃",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3056,
+   "alias": "时间地点都糊涂",
+   "symptom": "口吃",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3057,
+   "alias": "人和地方都认不得",
+   "symptom": "口吃",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3058,
+   "alias": "心脏有洞",
+   "symptom": "足和足趾不能背屈",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3059,
+   "alias": "心口漏风",
+   "symptom": "足和足趾不能背屈",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3060,
+   "alias": "心脏漏血",
+   "symptom": "足和足趾不能背屈",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3061,
+   "alias": "胸口呼呼响",
+   "symptom": "足和足趾不能背屈",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3063,
+   "alias": "心杂音",
+   "symptom": "足和足趾不能背屈",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3064,
+   "alias": "心脏噗噗响",
+   "symptom": "足和足趾不能背屈",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3065,
+   "alias": "心脏乱跳",
+   "symptom": "肠蠕动减少",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3066,
+   "alias": "心跳停一下",
+   "symptom": "肠蠕动减少",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3067,
+   "alias": "心扑通乱跳",
+   "symptom": "肠蠕动减少",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3068,
+   "alias": "心跳没规律",
+   "symptom": "肠蠕动减少",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3069,
+   "alias": "心突然停跳",
+   "symptom": "肠蠕动减少",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3070,
+   "alias": "打冷战",
+   "symptom": "肌肉跳动",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3071,
+   "alias": "直打哆嗦",
+   "symptom": "肌肉跳动",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3072,
+   "alias": "牙齿打颤",
+   "symptom": "肌肉跳动",
+   "verdict": "OK"
+  },
+  {
+   "id": 3073,
+   "alias": "冷得打摆子",
+   "symptom": "肌肉跳动",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3074,
+   "alias": "身上发冷打颤",
+   "symptom": "肌肉跳动",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3075,
+   "alias": "冷得直哆嗦",
+   "symptom": "肌肉跳动",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3076,
+   "alias": "手抖拿不稳东西",
+   "symptom": "偏身麻木",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3077,
+   "alias": "动作不协调",
+   "symptom": "偏身麻木",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3078,
+   "alias": "容易摔跤",
+   "symptom": "偏身麻木",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3079,
+   "alias": "尿得少",
+   "symptom": "功能性震颤",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3080,
+   "alias": "尿少了",
+   "symptom": "功能性震颤",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3081,
+   "alias": "尿不多",
+   "symptom": "功能性震颤",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3082,
+   "alias": "尿量少",
+   "symptom": "功能性震颤",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3083,
+   "alias": "小便少",
+   "symptom": "功能性震颤",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3084,
+   "alias": "撒尿少",
+   "symptom": "功能性震颤",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3085,
+   "alias": "尿得不多",
+   "symptom": "功能性震颤",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3086,
+   "alias": "尿裤子",
+   "symptom": "写字或拿小物品困难",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3088,
+   "alias": "漏尿",
+   "symptom": "写字或拿小物品困难",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3089,
+   "alias": "尿急尿不出来",
+   "symptom": "写字或拿小物品困难",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3090,
+   "alias": "一咳嗽就尿",
+   "symptom": "写字或拿小物品困难",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3091,
+   "alias": "打喷嚏尿裤子",
+   "symptom": "写字或拿小物品困难",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3092,
+   "alias": "走路尿裤子",
+   "symptom": "写字或拿小物品困难",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3093,
+   "alias": "尿得特别多",
+   "symptom": "扭转痉挛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3094,
+   "alias": "喝水多尿也多",
+   "symptom": "扭转痉挛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3095,
+   "alias": "一天上好多次厕所",
+   "symptom": "扭转痉挛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3096,
+   "alias": "尿得跟水一样",
+   "symptom": "扭转痉挛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3097,
+   "alias": "喝多少尿多少",
+   "symptom": "扭转痉挛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3098,
+   "alias": "尿得停不下来",
+   "symptom": "扭转痉挛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3099,
+   "alias": "尿得特别勤",
+   "symptom": "扭转痉挛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3104,
+   "alias": "小便有泡泡",
+   "symptom": "生殖泌尿道危象",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3105,
+   "alias": "听见别人说话",
+   "symptom": "子宫小",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3106,
+   "alias": "听到有人叫我",
+   "symptom": "子宫小",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3107,
+   "alias": "听见奇怪声音",
+   "symptom": "子宫小",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3108,
+   "alias": "好像有人在说话",
+   "symptom": "子宫小",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3109,
+   "alias": "听见不存在的声音",
+   "symptom": "子宫小",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3110,
+   "alias": "耳边有声音",
+   "symptom": "子宫小",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3111,
+   "alias": "听到别人心里话",
+   "symptom": "子宫小",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3112,
+   "alias": "看见不存在的东西",
+   "symptom": "无胡须",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3113,
+   "alias": "眼前发花乱晃",
+   "symptom": "无胡须",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3114,
+   "alias": "耳边有人说话",
+   "symptom": "无胡须",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3115,
+   "alias": "总觉得有人跟着",
+   "symptom": "无胡须",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3116,
+   "alias": "发烧一阵阵的",
+   "symptom": "婴儿睡觉不踏实",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3117,
+   "alias": "忽冷忽热",
+   "symptom": "婴儿睡觉不踏实",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3118,
+   "alias": "烧了退退了烧",
+   "symptom": "婴儿睡觉不踏实",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3122,
+   "alias": "烧烧停停",
+   "symptom": "婴儿睡觉不踏实",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3123,
+   "alias": "烧得断断续续",
+   "symptom": "婴儿睡觉不踏实",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3125,
+   "alias": "晚上憋醒",
+   "symptom": "搏动性肿块",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3126,
+   "alias": "容易疲劳",
+   "symptom": "搏动性肿块",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3127,
+   "alias": "心跳慢",
+   "symptom": "喉结下方有肿块",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3128,
+   "alias": "心率低",
+   "symptom": "喉结下方有肿块",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3129,
+   "alias": "心跳太慢",
+   "symptom": "喉结下方有肿块",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3130,
+   "alias": "心慌但跳得慢",
+   "symptom": "喉结下方有肿块",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3131,
+   "alias": "心跳不给力",
+   "symptom": "喉结下方有肿块",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3132,
+   "alias": "心跳懒洋洋",
+   "symptom": "喉结下方有肿块",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3133,
+   "alias": "心跳特别快",
+   "symptom": "舌根部脓肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3134,
+   "alias": "心扑通扑通跳",
+   "symptom": "舌根部脓肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3135,
+   "alias": "心跳得飞快",
+   "symptom": "舌根部脓肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3136,
+   "alias": "心咚咚直跳",
+   "symptom": "舌根部脓肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3137,
+   "alias": "心跳像打鼓",
+   "symptom": "舌根部脓肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3138,
+   "alias": "心慌心跳快",
+   "symptom": "舌根部脓肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3140,
+   "alias": "胸口像压着石头",
+   "symptom": "额部疼痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3141,
+   "alias": "深呼吸就难受",
+   "symptom": "额部疼痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3142,
+   "alias": "胸口针扎一样",
+   "symptom": "额部疼痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3144,
+   "alias": "躺下就难受",
+   "symptom": "乳汁分泌减少",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3145,
+   "alias": "心跳不齐",
+   "symptom": "颈部肿瘤",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3146,
+   "alias": "心跳忽快忽慢",
+   "symptom": "颈部肿瘤",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3147,
+   "alias": "心慌心悸",
+   "symptom": "颈部肿瘤",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3148,
+   "alias": "心跳乱跳",
+   "symptom": "颈部肿瘤",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3149,
+   "alias": "心跳漏一拍",
+   "symptom": "颈部肿瘤",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3150,
+   "alias": "心跳特别慢",
+   "symptom": "颈部肿瘤",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3151,
+   "alias": "心扑通扑通",
+   "symptom": "颈部肿瘤",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3152,
+   "alias": "心咚咚跳",
+   "symptom": "男性乳房大",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3153,
+   "alias": "心慌慌",
+   "symptom": "男性乳房大",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3154,
+   "alias": "心突突跳",
+   "symptom": "男性乳房大",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3155,
+   "alias": "心怦怦跳",
+   "symptom": "男性乳房大",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3156,
+   "alias": "心砰砰跳",
+   "symptom": "雀斑",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3157,
+   "alias": "心跳加速",
+   "symptom": "雀斑",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3158,
+   "alias": "心口发紧",
+   "symptom": "乳头破碎",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3160,
+   "alias": "胸口闷得慌",
+   "symptom": "乳头破碎",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3161,
+   "alias": "心口一阵阵疼",
+   "symptom": "乳头破碎",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3162,
+   "alias": "胸口像被掐住",
+   "symptom": "乳头破碎",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3163,
+   "alias": "心口发慌",
+   "symptom": "乳头破碎",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3164,
+   "alias": "胸闷喘不上气",
+   "symptom": "月经稀少",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3165,
+   "alias": "胸口绞着疼",
+   "symptom": "月经稀少",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3166,
+   "alias": "心口像刀割",
+   "symptom": "月经稀少",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3167,
+   "alias": "胸口憋得慌",
+   "symptom": "月经稀少",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3168,
+   "alias": "心脏变大了",
+   "symptom": "光感性皮肤损害",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3169,
+   "alias": "心口发胀",
+   "symptom": "光感性皮肤损害",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3170,
+   "alias": "心跳没劲儿",
+   "symptom": "光感性皮肤损害",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3171,
+   "alias": "心口堵得慌",
+   "symptom": "光感性皮肤损害",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3172,
+   "alias": "心跳不踏实",
+   "symptom": "光感性皮肤损害",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3173,
+   "alias": "心口像压着块石头",
+   "symptom": "光感性皮肤损害",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3174,
+   "alias": "心跳有声音",
+   "symptom": "男性性早熟",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3175,
+   "alias": "心跳怪怪的",
+   "symptom": "男性性早熟",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3176,
+   "alias": "心跳有异响",
+   "symptom": "男性性早熟",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3177,
+   "alias": "心跳不顺畅",
+   "symptom": "男性性早熟",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3178,
+   "alias": "肚子疼得直不起腰",
+   "symptom": "骨髓损害",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3179,
+   "alias": "肚子疼得满地打滚",
+   "symptom": "骨髓损害",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3180,
+   "alias": "肚子一阵阵绞着疼",
+   "symptom": "骨髓损害",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3181,
+   "alias": "肚子疼得冒冷汗",
+   "symptom": "骨髓损害",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3182,
+   "alias": "肚子疼得想上厕所",
+   "symptom": "骨髓损害",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3183,
+   "alias": "肚子疼得直喊救命",
+   "symptom": "骨髓损害",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3184,
+   "alias": "同房疼",
+   "symptom": "颅骨增生",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3185,
+   "alias": "做爱疼",
+   "symptom": "颅骨增生",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3186,
+   "alias": "房事疼痛",
+   "symptom": "颅骨增生",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3190,
+   "alias": "性交时疼",
+   "symptom": "颅骨增生",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3191,
+   "alias": "一碰就疼",
+   "symptom": "颅骨增生",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3192,
+   "alias": "啪啪疼",
+   "symptom": "咖啡斑",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3193,
+   "alias": "房事疼",
+   "symptom": "咖啡斑",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3194,
+   "alias": "那个时候疼",
+   "symptom": "咖啡斑",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3195,
+   "alias": "没兴趣",
+   "symptom": "指甲翘起",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3196,
+   "alias": "不想那个",
+   "symptom": "指甲翘起",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3197,
+   "alias": "性冷淡",
+   "symptom": "指甲翘起",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3198,
+   "alias": "懒得做爱",
+   "symptom": "指甲翘起",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3199,
+   "alias": "对房事没感觉",
+   "symptom": "指甲翘起",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3200,
+   "alias": "不想过性生活",
+   "symptom": "指甲翘起",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3201,
+   "alias": "性欲下降",
+   "symptom": "指甲翘起",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3202,
+   "alias": "长了个肉疙瘩",
+   "symptom": "胎儿水肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3203,
+   "alias": "长了个小肉球",
+   "symptom": "胎儿水肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3204,
+   "alias": "长了个小肉粒",
+   "symptom": "胎儿水肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3205,
+   "alias": "长了个小肉赘",
+   "symptom": "胎儿水肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3206,
+   "alias": "长了个小肉瘤",
+   "symptom": "胎儿水肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3207,
+   "alias": "长了个小肉芽",
+   "symptom": "胎儿水肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3208,
+   "alias": "长了个小肉包",
+   "symptom": "胎儿水肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3209,
+   "alias": "长了个小肉突",
+   "symptom": "胎儿水肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3210,
+   "alias": "恶心反酸",
+   "symptom": "溶血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3211,
+   "alias": "吐酸水",
+   "symptom": "溶血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3212,
+   "alias": "人瘦脱相了",
+   "symptom": "贫血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3213,
+   "alias": "瘦得只剩骨头",
+   "symptom": "贫血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3214,
+   "alias": "吃不胖还掉秤",
+   "symptom": "贫血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3215,
+   "alias": "越吃越瘦",
+   "symptom": "贫血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3216,
+   "alias": "瘦得不成样子",
+   "symptom": "贫血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3217,
+   "alias": "瘦得一阵风就倒",
+   "symptom": "贫血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3218,
+   "alias": "瘦得吓人",
+   "symptom": "贫血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3220,
+   "alias": "四肢抽筋",
+   "symptom": "眼睑下垂",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3222,
+   "alias": "浑身发抖",
+   "symptom": "眼睑下垂",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3223,
+   "alias": "昏过去了",
+   "symptom": "软组织肿胀",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3224,
+   "alias": "倒下了",
+   "symptom": "软组织肿胀",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3225,
+   "alias": "没知觉了",
+   "symptom": "软组织肿胀",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3226,
+   "alias": "不省人事",
+   "symptom": "软组织肿胀",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3227,
+   "alias": "失去意识",
+   "symptom": "软组织肿胀",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3228,
+   "alias": "人没了反应",
+   "symptom": "软组织肿胀",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3229,
+   "alias": "人糊涂了",
+   "symptom": "类风湿结节",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3230,
+   "alias": "脑子不清楚",
+   "symptom": "类风湿结节",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3231,
+   "alias": "昏昏沉沉",
+   "symptom": "类风湿结节",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3232,
+   "alias": "说胡话",
+   "symptom": "类风湿结节",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3233,
+   "alias": "特别怕疼",
+   "symptom": "持续性腰痛伴有晨僵",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3234,
+   "alias": "一碰就难受",
+   "symptom": "持续性腰痛伴有晨僵",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3235,
+   "alias": "皮肤太敏感",
+   "symptom": "持续性腰痛伴有晨僵",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3236,
+   "alias": "风吹都疼",
+   "symptom": "持续性腰痛伴有晨僵",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3237,
+   "alias": "轻轻一摸就受不了",
+   "symptom": "持续性腰痛伴有晨僵",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3238,
+   "alias": "麻麻的",
+   "symptom": "椎管大小变化",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3239,
+   "alias": "木木的",
+   "symptom": "椎管大小变化",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3240,
+   "alias": "没知觉",
+   "symptom": "椎管大小变化",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3241,
+   "alias": "发木",
+   "symptom": "椎管大小变化",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3242,
+   "alias": "刺痛",
+   "symptom": "椎管大小变化",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3243,
+   "alias": "烧灼感",
+   "symptom": "椎管大小变化",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3244,
+   "alias": "针扎样",
+   "symptom": "椎管大小变化",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3245,
+   "alias": "过电样",
+   "symptom": "椎管大小变化",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3246,
+   "alias": "下半身不能动",
+   "symptom": "眼距宽阔",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3247,
+   "alias": "腿没知觉了",
+   "symptom": "眼距宽阔",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3248,
+   "alias": "腰以下瘫了",
+   "symptom": "眼距宽阔",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3249,
+   "alias": "两条腿动不了",
+   "symptom": "眼距宽阔",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3250,
+   "alias": "屁股以下没感觉",
+   "symptom": "眼距宽阔",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3251,
+   "alias": "下身不能动",
+   "symptom": "眼距宽阔",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3252,
+   "alias": "腿脚不听使唤",
+   "symptom": "眼距宽阔",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3253,
+   "alias": "腰腿没力气",
+   "symptom": "眼距宽阔",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3254,
+   "alias": "心情不好",
+   "symptom": "脊柱退变",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3255,
+   "alias": "闷闷不乐",
+   "symptom": "脊柱退变",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3256,
+   "alias": "老想哭",
+   "symptom": "脊柱退变",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3257,
+   "alias": "对啥都没兴趣",
+   "symptom": "脊柱退变",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3258,
+   "alias": "整天没力气",
+   "symptom": "脊柱退变",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3259,
+   "alias": "不想跟人说话",
+   "symptom": "脊柱退变",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3260,
+   "alias": "不肯吃饭",
+   "symptom": "头皮触痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3261,
+   "alias": "不吃东西",
+   "symptom": "头皮触痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3262,
+   "alias": "一口都不吃",
+   "symptom": "头皮触痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3263,
+   "alias": "见饭就躲",
+   "symptom": "头皮触痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3264,
+   "alias": "一喂就吐",
+   "symptom": "头皮触痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3265,
+   "alias": "饿着也不吃",
+   "symptom": "头皮触痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3266,
+   "alias": "张不开嘴",
+   "symptom": "头皮触痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3267,
+   "alias": "一直发烧",
+   "symptom": "血液粘度增高",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3268,
+   "alias": "烧不退",
+   "symptom": "血液粘度增高",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3269,
+   "alias": "退了又烧",
+   "symptom": "血液粘度增高",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3270,
+   "alias": "烧个没完",
+   "symptom": "血液粘度增高",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3271,
+   "alias": "总在发烧",
+   "symptom": "血液粘度增高",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3272,
+   "alias": "烧着不退",
+   "symptom": "血液粘度增高",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3273,
+   "alias": "一直疼",
+   "symptom": "脑脊液蛋白量增高",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3274,
+   "alias": "老是疼",
+   "symptom": "脑脊液蛋白量增高",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3275,
+   "alias": "总疼",
+   "symptom": "脑脊液蛋白量增高",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3276,
+   "alias": "疼个不停",
+   "symptom": "脑脊液蛋白量增高",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3277,
+   "alias": "疼得没完没了",
+   "symptom": "脑脊液蛋白量增高",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3278,
+   "alias": "疼得断不了",
+   "symptom": "脑脊液蛋白量增高",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3279,
+   "alias": "疼得没停过",
+   "symptom": "脑脊液蛋白量增高",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3280,
+   "alias": "疼得没歇过",
+   "symptom": "脑脊液蛋白量增高",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3289,
+   "alias": "尿尿断断续续",
+   "symptom": "耻骨上痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3290,
+   "alias": "尿完还想尿",
+   "symptom": "耻骨上痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3291,
+   "alias": "尿得不舒服",
+   "symptom": "耻骨上痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3292,
+   "alias": "心脏有杂音",
+   "symptom": "无睾丸",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3293,
+   "alias": "心跳有杂音",
+   "symptom": "无睾丸",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3294,
+   "alias": "心口呼噜呼噜",
+   "symptom": "无睾丸",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3295,
+   "alias": "心跳不干净",
+   "symptom": "无睾丸",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3296,
+   "alias": "心口有声音",
+   "symptom": "无睾丸",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3297,
+   "alias": "心跳有响声",
+   "symptom": "无睾丸",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3298,
+   "alias": "心口有杂音",
+   "symptom": "无睾丸",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3299,
+   "alias": "心跳有异常",
+   "symptom": "无睾丸",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3300,
+   "alias": "疼得串到别处",
+   "symptom": "阴茎异常",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3301,
+   "alias": "疼得往别处跑",
+   "symptom": "阴茎异常",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3302,
+   "alias": "疼得扩散开",
+   "symptom": "阴茎异常",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3303,
+   "alias": "疼得蔓延到别处",
+   "symptom": "阴茎异常",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3304,
+   "alias": "疼得传到别的地方",
+   "symptom": "阴茎异常",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3305,
+   "alias": "疼得波及别处",
+   "symptom": "阴茎异常",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3306,
+   "alias": "身上起红点",
+   "symptom": "反射性腰痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3307,
+   "alias": "皮肤长小红疙瘩",
+   "symptom": "反射性腰痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3308,
+   "alias": "起一片片红疹子",
+   "symptom": "反射性腰痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3309,
+   "alias": "身上冒红疹",
+   "symptom": "反射性腰痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3310,
+   "alias": "皮肤上起红斑",
+   "symptom": "反射性腰痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3311,
+   "alias": "长红点点",
+   "symptom": "反射性腰痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3312,
+   "alias": "起红疹子",
+   "symptom": "反射性腰痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3313,
+   "alias": "身上红一块白一块",
+   "symptom": "反射性腰痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3314,
+   "alias": "身上长红点",
+   "symptom": "阔韧带内形成血肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3315,
+   "alias": "皮肤起红斑",
+   "symptom": "阔韧带内形成血肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3316,
+   "alias": "起一片片红疹",
+   "symptom": "阔韧带内形成血肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3317,
+   "alias": "皮肤发红起疹子",
+   "symptom": "阔韧带内形成血肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3318,
+   "alias": "身上冒红点点",
+   "symptom": "阔韧带内形成血肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3319,
+   "alias": "皮肤一块块发红",
+   "symptom": "阔韧带内形成血肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3320,
+   "alias": "起红红的斑斑",
+   "symptom": "阔韧带内形成血肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3321,
+   "alias": "斗鸡眼",
+   "symptom": "肛门瘙痒",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3322,
+   "alias": "眼睛歪了",
+   "symptom": "肛门瘙痒",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3323,
+   "alias": "两只眼不对齐",
+   "symptom": "肛门瘙痒",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3324,
+   "alias": "眼睛不往一块儿看",
+   "symptom": "肛门瘙痒",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3325,
+   "alias": "一只眼斜着",
+   "symptom": "肛门瘙痒",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3326,
+   "alias": "眼睛不齐",
+   "symptom": "肛门瘙痒",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3327,
+   "alias": "没劲儿",
+   "symptom": "盲肠阿米巴肉芽肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3328,
+   "alias": "提不起劲",
+   "symptom": "盲肠阿米巴肉芽肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3329,
+   "alias": "手脚发软",
+   "symptom": "盲肠阿米巴肉芽肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3330,
+   "alias": "站都站不稳",
+   "symptom": "盲肠阿米巴肉芽肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3331,
+   "alias": "走路打飘",
+   "symptom": "盲肠阿米巴肉芽肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3332,
+   "alias": "头晕没力气",
+   "symptom": "盲肠阿米巴肉芽肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3333,
+   "alias": "一点尿都没有",
+   "symptom": "直肠与肛门狭窄",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3334,
+   "alias": "完全没尿",
+   "symptom": "直肠与肛门狭窄",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3335,
+   "alias": "尿不出尿",
+   "symptom": "直肠与肛门狭窄",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3336,
+   "alias": "尿都没了",
+   "symptom": "直肠与肛门狭窄",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3337,
+   "alias": "一滴尿都没有",
+   "symptom": "直肠与肛门狭窄",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3338,
+   "alias": "尿全停了",
+   "symptom": "直肠与肛门狭窄",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3339,
+   "alias": "尿彻底没了",
+   "symptom": "直肠与肛门狭窄",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3340,
+   "alias": "总打瞌睡",
+   "symptom": "鼻裂",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3341,
+   "alias": "脑子不清醒",
+   "symptom": "鼻裂",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3342,
+   "alias": "一坐就犯迷糊",
+   "symptom": "鼻裂",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3343,
+   "alias": "晕倒了",
+   "symptom": "前臂旋转痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3344,
+   "alias": "突然摔倒",
+   "symptom": "前臂旋转痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3345,
+   "alias": "站不住了",
+   "symptom": "前臂旋转痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3346,
+   "alias": "身子发软",
+   "symptom": "前臂旋转痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3347,
+   "alias": "脑袋发懵",
+   "symptom": "前臂旋转痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3348,
+   "alias": "腿一软",
+   "symptom": "前臂旋转痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3349,
+   "alias": "早上起床手指发僵",
+   "symptom": "串珠肋",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3350,
+   "alias": "早晨手关节不灵活",
+   "symptom": "串珠肋",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3351,
+   "alias": "一早起来动不了",
+   "symptom": "串珠肋",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3352,
+   "alias": "早上身子发硬",
+   "symptom": "串珠肋",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3353,
+   "alias": "醒来手指伸不直",
+   "symptom": "串珠肋",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3354,
+   "alias": "早晨腰背僵硬",
+   "symptom": "串珠肋",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3355,
+   "alias": "早上活动不开",
+   "symptom": "串珠肋",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3356,
+   "alias": "记性差",
+   "symptom": "肺部转移",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3357,
+   "alias": "学东西费劲",
+   "symptom": "肺部转移",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3358,
+   "alias": "笨手笨脚",
+   "symptom": "肺部转移",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3359,
+   "alias": "脑子慢",
+   "symptom": "肩关节痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3360,
+   "alias": "学东西慢",
+   "symptom": "肩关节痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3361,
+   "alias": "不太聪明",
+   "symptom": "肩关节痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3362,
+   "alias": "说话晚",
+   "symptom": "肩关节痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3363,
+   "alias": "走路晚",
+   "symptom": "肩关节痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3364,
+   "alias": "理解力差",
+   "symptom": "肩关节痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3365,
+   "alias": "记性变差",
+   "symptom": "腰椎膨出",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3366,
+   "alias": "反应变慢",
+   "symptom": "腰椎膨出",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3367,
+   "alias": "脑子转不动",
+   "symptom": "腰椎膨出",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3368,
+   "alias": "越活越糊涂",
+   "symptom": "腰椎膨出",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3369,
+   "alias": "想事情费劲",
+   "symptom": "腰椎膨出",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3370,
+   "alias": "来事不准",
+   "symptom": "脊柱后突",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3371,
+   "alias": "大姨妈不按时",
+   "symptom": "脊柱后突",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3372,
+   "alias": "月经提前了",
+   "symptom": "脊柱后突",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3373,
+   "alias": "月经推迟了",
+   "symptom": "脊柱后突",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3374,
+   "alias": "来事儿忽早忽晚",
+   "symptom": "脊柱后突",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3375,
+   "alias": "月经时间不对",
+   "symptom": "脊柱后突",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3376,
+   "alias": "月经老不准",
+   "symptom": "脊柱后突",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3377,
+   "alias": "来月经量大",
+   "symptom": "骶椎腰化",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3378,
+   "alias": "月经哗哗流",
+   "symptom": "骶椎腰化",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3379,
+   "alias": "月经跟水一样",
+   "symptom": "骶椎腰化",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3380,
+   "alias": "月经止不住",
+   "symptom": "骶椎腰化",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3381,
+   "alias": "月经特别多",
+   "symptom": "骶椎腰化",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3382,
+   "alias": "月经不停歇",
+   "symptom": "骶椎腰化",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3383,
+   "alias": "月经像洪水",
+   "symptom": "骶椎腰化",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3384,
+   "alias": "月经量特别大",
+   "symptom": "骶椎腰化",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3385,
+   "alias": "身体发僵",
+   "symptom": "腓肠肌撕裂",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3386,
+   "alias": "全身发硬",
+   "symptom": "腓肠肌撕裂",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3387,
+   "alias": "像被定住了一样",
+   "symptom": "腓肠肌撕裂",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3388,
+   "alias": "身子发木",
+   "symptom": "腓肠肌撕裂",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3389,
+   "alias": "不能动弹",
+   "symptom": "腓肠肌撕裂",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3390,
+   "alias": "像块木头",
+   "symptom": "腓肠肌撕裂",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3391,
+   "alias": "手指头变鼓了",
+   "symptom": "舌型骨折",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3392,
+   "alias": "手指头像鼓槌",
+   "symptom": "舌型骨折",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3393,
+   "alias": "脚趾头变粗了",
+   "symptom": "舌型骨折",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3394,
+   "alias": "手指头变粗了",
+   "symptom": "舌型骨折",
+   "verdict": "OK"
+  },
+  {
+   "id": 3395,
+   "alias": "手指头变圆了",
+   "symptom": "舌型骨折",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3396,
+   "alias": "手指头变厚了",
+   "symptom": "舌型骨折",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3397,
+   "alias": "手指头像汤匙",
+   "symptom": "舌型骨折",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3398,
+   "alias": "手指头变弯了",
+   "symptom": "舌型骨折",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3399,
+   "alias": "嘴笨说不利索",
+   "symptom": "足跟淤血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3400,
+   "alias": "舌头不听使唤",
+   "symptom": "足跟淤血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3401,
+   "alias": "说话含糊不清",
+   "symptom": "足跟淤血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3402,
+   "alias": "张不开嘴说话",
+   "symptom": "足跟淤血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3403,
+   "alias": "舌头打结",
+   "symptom": "足跟淤血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3404,
+   "alias": "说话漏风",
+   "symptom": "足跟淤血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3405,
+   "alias": "宝宝没心跳了",
+   "symptom": "踝关节疼痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3406,
+   "alias": "肚子里宝宝不动了",
+   "symptom": "踝关节疼痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3407,
+   "alias": "胎儿没动静了",
+   "symptom": "踝关节疼痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3408,
+   "alias": "宝宝在肚子里没了",
+   "symptom": "踝关节疼痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3409,
+   "alias": "胎儿停止发育了",
+   "symptom": "踝关节疼痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3410,
+   "alias": "宝宝胎死腹中了",
+   "symptom": "踝关节疼痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3411,
+   "alias": "胎儿在子宫里死了",
+   "symptom": "踝关节疼痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3412,
+   "alias": "浑身发烫",
+   "symptom": "足畸形",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3413,
+   "alias": "寒战打摆子",
+   "symptom": "足畸形",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3414,
+   "alias": "身上发冷发热",
+   "symptom": "足畸形",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3415,
+   "alias": "脸色发青发紫",
+   "symptom": "足畸形",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3416,
+   "alias": "神志不清醒",
+   "symptom": "足畸形",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3417,
+   "alias": "全身没力气",
+   "symptom": "足畸形",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3418,
+   "alias": "呼吸急促费劲",
+   "symptom": "足畸形",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3419,
+   "alias": "呼哧带喘",
+   "symptom": "大转子叩痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3420,
+   "alias": "上气不接下气",
+   "symptom": "手与手指胀满感",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3421,
+   "alias": "气不够用",
+   "symptom": "手与手指胀满感",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3422,
+   "alias": "一动就喘",
+   "symptom": "手与手指胀满感",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3423,
+   "alias": "血里毒素多",
+   "symptom": "距骨坏死",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3424,
+   "alias": "肾功能不好",
+   "symptom": "距骨坏死",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3425,
+   "alias": "尿毒症前期",
+   "symptom": "距骨坏死",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3426,
+   "alias": "尿里毒素高",
+   "symptom": "距骨坏死",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3427,
+   "alias": "肾排毒不行",
+   "symptom": "距骨坏死",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3428,
+   "alias": "血中毒素高",
+   "symptom": "距骨坏死",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3429,
+   "alias": "肾没劲排毒",
+   "symptom": "距骨坏死",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3430,
+   "alias": "尿少毒素多",
+   "symptom": "距骨坏死",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3431,
+   "alias": "尿尿疼",
+   "symptom": "手臂肌肉萎缩",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3432,
+   "alias": "尿尿烧灼",
+   "symptom": "手臂肌肉萎缩",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3433,
+   "alias": "尿频尿急",
+   "symptom": "手臂肌肉萎缩",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3434,
+   "alias": "尿道不舒服",
+   "symptom": "手臂肌肉萎缩",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3435,
+   "alias": "尿尿有热感",
+   "symptom": "手臂肌肉萎缩",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3436,
+   "alias": "尿尿不舒服",
+   "symptom": "手臂肌肉萎缩",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3437,
+   "alias": "孩子没了",
+   "symptom": "胸锁乳突肌附着处压痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3438,
+   "alias": "小产了",
+   "symptom": "胸锁乳突肌附着处压痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3439,
+   "alias": "见红流产",
+   "symptom": "胸锁乳突肌附着处压痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3440,
+   "alias": "肚子疼掉孩子",
+   "symptom": "胸锁乳突肌附着处压痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3441,
+   "alias": "保不住胎",
+   "symptom": "胸锁乳突肌附着处压痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3442,
+   "alias": "流掉了",
+   "symptom": "胸锁乳突肌附着处压痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3443,
+   "alias": "没保住",
+   "symptom": "胸锁乳突肌附着处压痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3444,
+   "alias": "胎停了",
+   "symptom": "胸锁乳突肌附着处压痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3445,
+   "alias": "口水流出来",
+   "symptom": "腕关节囊状的突起",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3446,
+   "alias": "流口水",
+   "symptom": "腕关节囊状的突起",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3447,
+   "alias": "嘴边湿乎乎",
+   "symptom": "腕关节囊状的突起",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3448,
+   "alias": "老是淌口水",
+   "symptom": "腕关节囊状的突起",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3449,
+   "alias": "嘴巴不自觉流水",
+   "symptom": "腕关节囊状的突起",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3450,
+   "alias": "口水止不住",
+   "symptom": "腕关节囊状的突起",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3451,
+   "alias": "嘴角挂口水",
+   "symptom": "腕关节囊状的突起",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3452,
+   "alias": "口水滴滴答答",
+   "symptom": "腕关节囊状的突起",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3453,
+   "alias": "鼻子流清水",
+   "symptom": "胫骨粗隆肿胀",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3454,
+   "alias": "鼻涕哗哗流",
+   "symptom": "胫骨粗隆肿胀",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3455,
+   "alias": "鼻子老淌水",
+   "symptom": "胫骨粗隆肿胀",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3456,
+   "alias": "鼻涕止不住",
+   "symptom": "胫骨粗隆肿胀",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3457,
+   "alias": "鼻子一直流",
+   "symptom": "胫骨粗隆肿胀",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3458,
+   "alias": "鼻涕稀里哗啦",
+   "symptom": "胫骨粗隆肿胀",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3459,
+   "alias": "鼻子像漏水",
+   "symptom": "胫骨粗隆肿胀",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3460,
+   "alias": "鼻涕擦不完",
+   "symptom": "胫骨粗隆肿胀",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3461,
+   "alias": "胃不舒服",
+   "symptom": "中骨盆狭窄",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3462,
+   "alias": "吃不下饭",
+   "symptom": "中骨盆狭窄",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3463,
+   "alias": "胃里堵得慌",
+   "symptom": "中骨盆狭窄",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3464,
+   "alias": "吃完就胀",
+   "symptom": "中骨盆狭窄",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3465,
+   "alias": "胃口不好",
+   "symptom": "中骨盆狭窄",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3466,
+   "alias": "人变瘦了",
+   "symptom": "肌肉坏死",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3467,
+   "alias": "越来越瘦",
+   "symptom": "肌肉坏死",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3468,
+   "alias": "瘦脱相了",
+   "symptom": "肌肉坏死",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3469,
+   "alias": "瘦得皮包骨",
+   "symptom": "肌肉坏死",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3470,
+   "alias": "瘦得不像样",
+   "symptom": "肌肉坏死",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3471,
+   "alias": "瘦得没力气",
+   "symptom": "肌肉坏死",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3472,
+   "alias": "瘦得脸都凹进去了",
+   "symptom": "肌肉坏死",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3473,
+   "alias": "喉咙有水声",
+   "symptom": "神经根刺激",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3474,
+   "alias": "胸口咕噜响",
+   "symptom": "神经根刺激",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3475,
+   "alias": "呼吸带水音",
+   "symptom": "神经根刺激",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3476,
+   "alias": "肺里有水声",
+   "symptom": "神经根刺激",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3477,
+   "alias": "胸口有痰响",
+   "symptom": "神经根刺激",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3478,
+   "alias": "起湿疹了",
+   "symptom": "足痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3479,
+   "alias": "身上痒痒的",
+   "symptom": "足痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3480,
+   "alias": "皮肤起小疙瘩",
+   "symptom": "足痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3481,
+   "alias": "红红的一片",
+   "symptom": "足痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3482,
+   "alias": "皮肤干裂脱皮",
+   "symptom": "足痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3483,
+   "alias": "皮肤发痒起皮",
+   "symptom": "足痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3484,
+   "alias": "一抓就流水",
+   "symptom": "足痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3485,
+   "alias": "乳房自己流奶",
+   "symptom": "发育性骨盆异常",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3486,
+   "alias": "奶水不挤就出来",
+   "symptom": "发育性骨盆异常",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3487,
+   "alias": "没生孩子就泌乳",
+   "symptom": "发育性骨盆异常",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3488,
+   "alias": "一碰乳房就出奶",
+   "symptom": "发育性骨盆异常",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3489,
+   "alias": "乳房老是湿湿的",
+   "symptom": "发育性骨盆异常",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3490,
+   "alias": "轻轻一按就滴奶",
+   "symptom": "发育性骨盆异常",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3491,
+   "alias": "没怀孕也有奶水",
+   "symptom": "发育性骨盆异常",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3492,
+   "alias": "乳房无缘无故流水",
+   "symptom": "发育性骨盆异常",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3493,
+   "alias": "容易头晕",
+   "symptom": "胸腰段及腰椎前凸消失",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3494,
+   "alias": "尿色变深",
+   "symptom": "胸腰段及腰椎前凸消失",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3495,
+   "alias": "脸色苍白",
+   "symptom": "胸腰段及腰椎前凸消失",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3496,
+   "alias": "有炎症",
+   "symptom": "产育过多后腰痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3497,
+   "alias": "组织发炎",
+   "symptom": "产育过多后腰痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3498,
+   "alias": "局部发炎",
+   "symptom": "产育过多后腰痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3499,
+   "alias": "发炎反应",
+   "symptom": "产育过多后腰痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3500,
+   "alias": "炎症浸润",
+   "symptom": "产育过多后腰痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3501,
+   "alias": "身上长小红点",
+   "symptom": "骨无菌性坏死",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3502,
+   "alias": "冒小红点",
+   "symptom": "骨无菌性坏死",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3503,
+   "alias": "起针尖大小红点",
+   "symptom": "骨无菌性坏死",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3504,
+   "alias": "皮肤出血点",
+   "symptom": "骨无菌性坏死",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3505,
+   "alias": "小红点不痛不痒",
+   "symptom": "骨无菌性坏死",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3506,
+   "alias": "一抓就出小红点",
+   "symptom": "骨无菌性坏死",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3507,
+   "alias": "红点像针扎的",
+   "symptom": "骨无菌性坏死",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3508,
+   "alias": "心里发烫",
+   "symptom": "眼球不能随意动",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3509,
+   "alias": "身上燥热",
+   "symptom": "眼球不能随意动",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3510,
+   "alias": "老觉得热",
+   "symptom": "眼球不能随意动",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3512,
+   "alias": "浑身发热",
+   "symptom": "眼球不能随意动",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3513,
+   "alias": "手心脚心热",
+   "symptom": "眼球不能随意动",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3514,
+   "alias": "心里发毛",
+   "symptom": "眉下垂或位置低",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3515,
+   "alias": "心神不宁",
+   "symptom": "眉下垂或位置低",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3516,
+   "alias": "老想发火",
+   "symptom": "眉下垂或位置低",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3517,
+   "alias": "脾气特别大",
+   "symptom": "眉下垂或位置低",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3518,
+   "alias": "总想摔东西",
+   "symptom": "眉下垂或位置低",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3519,
+   "alias": "浑身不自在",
+   "symptom": "眉下垂或位置低",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3520,
+   "alias": "牙龈流血",
+   "symptom": "大腿刺痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3521,
+   "alias": "漱口出血",
+   "symptom": "大腿刺痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3522,
+   "alias": "咬东西出血",
+   "symptom": "大腿刺痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3523,
+   "alias": "牙龈渗血",
+   "symptom": "大腿刺痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3524,
+   "alias": "牙龈一碰就出血",
+   "symptom": "大腿刺痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3525,
+   "alias": "牙龈老是出血",
+   "symptom": "大腿刺痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3526,
+   "alias": "突然没了",
+   "symptom": "鼻衂",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3527,
+   "alias": "当场倒地",
+   "symptom": "鼻衂",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3528,
+   "alias": "说没就没",
+   "symptom": "鼻衂",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3529,
+   "alias": "一下子死了",
+   "symptom": "鼻衂",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3530,
+   "alias": "猝不及防没了",
+   "symptom": "鼻衂",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3531,
+   "alias": "倒下就没了",
+   "symptom": "鼻衂",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3532,
+   "alias": "没抢救过来",
+   "symptom": "鼻衂",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3533,
+   "alias": "人没了",
+   "symptom": "鼻衂",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3534,
+   "alias": "个子长得慢",
+   "symptom": "间歇性耳痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3535,
+   "alias": "长不高",
+   "symptom": "间歇性耳痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3536,
+   "alias": "发育晚",
+   "symptom": "间歇性耳痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3537,
+   "alias": "比同龄人矮",
+   "symptom": "间歇性耳痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3538,
+   "alias": "小时候就瘦小",
+   "symptom": "间歇性耳痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3539,
+   "alias": "身高上不去",
+   "symptom": "间歇性耳痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3540,
+   "alias": "一直不长个儿",
+   "symptom": "间歇性耳痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3541,
+   "alias": "长得太慢",
+   "symptom": "间歇性耳痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3542,
+   "alias": "容易犯困",
+   "symptom": "接触性出血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3543,
+   "alias": "老是没劲儿",
+   "symptom": "接触性出血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3544,
+   "alias": "怕冷又乏力",
+   "symptom": "接触性出血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3545,
+   "alias": "体重直往上长",
+   "symptom": "接触性出血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3546,
+   "alias": "脸和手有点肿",
+   "symptom": "接触性出血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3547,
+   "alias": "脖子变粗",
+   "symptom": "巨口",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3548,
+   "alias": "脖子肿了",
+   "symptom": "巨口",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3549,
+   "alias": "脖子前面鼓包",
+   "symptom": "巨口",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3550,
+   "alias": "下巴下面肿",
+   "symptom": "巨口",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3551,
+   "alias": "脖子上长疙瘩",
+   "symptom": "巨口",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3552,
+   "alias": "脖子粗大",
+   "symptom": "巨口",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3553,
+   "alias": "脖子前边肿块",
+   "symptom": "巨口",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3554,
+   "alias": "喉咙下面肿",
+   "symptom": "黑痣",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3555,
+   "alias": "脖子粗一圈",
+   "symptom": "黑痣",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3556,
+   "alias": "下巴底下肿",
+   "symptom": "黑痣",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3557,
+   "alias": "脖子上长包",
+   "symptom": "黑痣",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3558,
+   "alias": "脖子变大",
+   "symptom": "黑痣",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3559,
+   "alias": "不行了",
+   "symptom": "眼眶异物",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3560,
+   "alias": "硬不起来",
+   "symptom": "眼眶异物",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3561,
+   "alias": "时间太短",
+   "symptom": "眼眶异物",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3562,
+   "alias": "早泄了",
+   "symptom": "眼眶异物",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3563,
+   "alias": "勃起困难",
+   "symptom": "眼眶异物",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3564,
+   "alias": "坚持不久",
+   "symptom": "眼眶异物",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3565,
+   "alias": "没感觉了",
+   "symptom": "眼眶异物",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3566,
+   "alias": "力不从心",
+   "symptom": "眼眶异物",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3567,
+   "alias": "声音变粗",
+   "symptom": "阴道转移",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3568,
+   "alias": "长胡子多",
+   "symptom": "阴道转移",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3569,
+   "alias": "喉结突出",
+   "symptom": "阴道转移",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3570,
+   "alias": "体毛浓密",
+   "symptom": "阴道转移",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3571,
+   "alias": "肌肉发达",
+   "symptom": "阴道转移",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3572,
+   "alias": "脸变方正",
+   "symptom": "阴道转移",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3573,
+   "alias": "下巴宽大",
+   "symptom": "阴道转移",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3574,
+   "alias": "眉毛浓黑",
+   "symptom": "阴道转移",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3575,
+   "alias": "长水痘",
+   "symptom": "乳腺刺痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3576,
+   "alias": "嘴边起泡",
+   "symptom": "乳腺刺痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3577,
+   "alias": "脸上起疱",
+   "symptom": "乳腺刺痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3578,
+   "alias": "嘴唇起泡",
+   "symptom": "乳腺刺痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3579,
+   "alias": "身上起小水泡",
+   "symptom": "乳腺刺痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3580,
+   "alias": "嘴角烂了",
+   "symptom": "乳腺刺痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3581,
+   "alias": "皮肤起小泡泡",
+   "symptom": "乳腺刺痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3582,
+   "alias": "浑身没力气",
+   "symptom": "软腭疼痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3583,
+   "alias": "提不起精神",
+   "symptom": "软腭疼痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3584,
+   "alias": "懒得动弹",
+   "symptom": "软腭疼痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3585,
+   "alias": "头晕眼花",
+   "symptom": "软腭疼痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3586,
+   "alias": "累得慌",
+   "symptom": "颞部疼痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3587,
+   "alias": "困倦无力",
+   "symptom": "颞部疼痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3588,
+   "alias": "打不起精神",
+   "symptom": "颞部疼痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3589,
+   "alias": "身体发软",
+   "symptom": "颞部疼痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3590,
+   "alias": "拉肚子拉水",
+   "symptom": "磨牙后垫红肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3591,
+   "alias": "肚子疼拉稀",
+   "symptom": "磨牙后垫红肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3592,
+   "alias": "便血拉脓",
+   "symptom": "磨牙后垫红肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3593,
+   "alias": "一天拉好多次",
+   "symptom": "磨牙后垫红肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3594,
+   "alias": "肚子咕噜叫还拉",
+   "symptom": "磨牙后垫红肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3595,
+   "alias": "又拉又烧",
+   "symptom": "磨牙后垫红肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3596,
+   "alias": "拉得脱水了",
+   "symptom": "磨牙后垫红肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3597,
+   "alias": "脑子不好使",
+   "symptom": "同向性偏盲",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3599,
+   "alias": "糊涂了",
+   "symptom": "同向性偏盲",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3600,
+   "alias": "老糊涂",
+   "symptom": "同向性偏盲",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3601,
+   "alias": "反应慢",
+   "symptom": "同向性偏盲",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3602,
+   "alias": "脑子转不过弯",
+   "symptom": "同向性偏盲",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3603,
+   "alias": "忘事特别多",
+   "symptom": "同向性偏盲",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3604,
+   "alias": "说话颠三倒四",
+   "symptom": "同向性偏盲",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3606,
+   "alias": "皮肤发青",
+   "symptom": "子宫后位",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3607,
+   "alias": "磕青了",
+   "symptom": "子宫后位",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3608,
+   "alias": "淤青一块",
+   "symptom": "子宫后位",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3609,
+   "alias": "紫一块青一块",
+   "symptom": "子宫后位",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3610,
+   "alias": "青一块紫一块",
+   "symptom": "子宫后位",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3611,
+   "alias": "皮肤青紫",
+   "symptom": "子宫后位",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3612,
+   "alias": "有淤血",
+   "symptom": "子宫后位",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3613,
+   "alias": "身上发痒",
+   "symptom": "阴道横隔",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3614,
+   "alias": "老想抓挠",
+   "symptom": "阴道横隔",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3615,
+   "alias": "痒得抓心",
+   "symptom": "阴道横隔",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3616,
+   "alias": "痒得睡不着",
+   "symptom": "阴道横隔",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3617,
+   "alias": "痒得钻心",
+   "symptom": "阴道横隔",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3618,
+   "alias": "痒得直跺脚",
+   "symptom": "阴道横隔",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3619,
+   "alias": "不能动了",
+   "symptom": "女性小腹疼痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3620,
+   "alias": "身子动不了",
+   "symptom": "女性小腹疼痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3621,
+   "alias": "半边身子不能动",
+   "symptom": "女性小腹疼痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3622,
+   "alias": "腿脚没知觉",
+   "symptom": "女性小腹疼痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3623,
+   "alias": "站不起来了",
+   "symptom": "女性小腹疼痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3624,
+   "alias": "眼睛胀",
+   "symptom": "脐带血循环障碍",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3625,
+   "alias": "眼珠子发紧",
+   "symptom": "脐带血循环障碍",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3626,
+   "alias": "眼球发硬",
+   "symptom": "脐带血循环障碍",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3627,
+   "alias": "眼睛发沉",
+   "symptom": "脐带血循环障碍",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3628,
+   "alias": "眼睛闷胀",
+   "symptom": "脐带血循环障碍",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3629,
+   "alias": "眼睛胀得慌",
+   "symptom": "脐带血循环障碍",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3630,
+   "alias": "眼睛里面变了",
+   "symptom": "胎儿窘迫",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3631,
+   "alias": "眼底出问题了",
+   "symptom": "胎儿窘迫",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3632,
+   "alias": "眼睛后面不对劲",
+   "symptom": "胎儿窘迫",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3633,
+   "alias": "眼底有异常",
+   "symptom": "胎儿窘迫",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3634,
+   "alias": "眼睛深处变了",
+   "symptom": "胎儿窘迫",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3635,
+   "alias": "眼底不正常了",
+   "symptom": "胎儿窘迫",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3636,
+   "alias": "眼底有问题",
+   "symptom": "胎儿窘迫",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3637,
+   "alias": "眼睛转不动",
+   "symptom": "肝臭",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3638,
+   "alias": "眼球不听使唤",
+   "symptom": "肝臭",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3639,
+   "alias": "眼睛不能动",
+   "symptom": "肝臭",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3640,
+   "alias": "眼珠子不会转",
+   "symptom": "肝臭",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3641,
+   "alias": "眼睛僵住了",
+   "symptom": "肝臭",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3642,
+   "alias": "眼珠子转不了",
+   "symptom": "肝臭",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3643,
+   "alias": "眼睛发直",
+   "symptom": "肝臭",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3644,
+   "alias": "眼球卡住了",
+   "symptom": "肝臭",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3645,
+   "alias": "眼睛凸出来",
+   "symptom": "假性宫缩",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3646,
+   "alias": "眼球鼓出来",
+   "symptom": "假性宫缩",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3647,
+   "alias": "眼睛往外突",
+   "symptom": "假性宫缩",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3648,
+   "alias": "眼珠子突出",
+   "symptom": "假性宫缩",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3649,
+   "alias": "眼睛瞪得老大",
+   "symptom": "假性宫缩",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3650,
+   "alias": "眼珠子要掉出来",
+   "symptom": "假性宫缩",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3651,
+   "alias": "眼睛鼓鼓的",
+   "symptom": "假性宫缩",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3652,
+   "alias": "眼睛凸出",
+   "symptom": "假性宫缩",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3653,
+   "alias": "眼睛乱抖",
+   "symptom": "子宫破裂征象",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3654,
+   "alias": "眼睛直晃",
+   "symptom": "子宫破裂征象",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3655,
+   "alias": "眼球直跳",
+   "symptom": "子宫破裂征象",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3656,
+   "alias": "眼睛控制不住乱动",
+   "symptom": "子宫破裂征象",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3657,
+   "alias": "眼睛老是晃",
+   "symptom": "子宫破裂征象",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3658,
+   "alias": "眼睛不由自主抖",
+   "symptom": "子宫破裂征象",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3659,
+   "alias": "眼皮肿了",
+   "symptom": "儿童退缩行为",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3660,
+   "alias": "上眼皮肿",
+   "symptom": "儿童退缩行为",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3661,
+   "alias": "下眼皮肿",
+   "symptom": "儿童退缩行为",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3662,
+   "alias": "眼皮发胀",
+   "symptom": "儿童退缩行为",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3663,
+   "alias": "眼皮鼓起来",
+   "symptom": "儿童退缩行为",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3664,
+   "alias": "眼睛像没睡醒",
+   "symptom": "儿童退缩行为",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3665,
+   "alias": "眼睛肿得睁不开",
+   "symptom": "脐带绕颈",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3666,
+   "alias": "眼睛里长溃疡",
+   "symptom": "脐带绕颈",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3667,
+   "alias": "眼睛模糊看不清",
+   "symptom": "脐带绕颈",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3668,
+   "alias": "眼睛有白点溃烂",
+   "symptom": "脐带绕颈",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3669,
+   "alias": "眼睛又肿又疼",
+   "symptom": "脐带绕颈",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3670,
+   "alias": "眼睛歪斜",
+   "symptom": "胎动过频",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3671,
+   "alias": "眼睛不听使唤",
+   "symptom": "胎动过频",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3672,
+   "alias": "一只眼睛斜着",
+   "symptom": "胎动过频",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3673,
+   "alias": "眼睛对不准",
+   "symptom": "胎动过频",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3682,
+   "alias": "白眼球红",
+   "symptom": "牙缝增宽",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3683,
+   "alias": "白眼仁发红",
+   "symptom": "牙缝增宽",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3684,
+   "alias": "眼睛一大一小",
+   "symptom": "玻璃体有血迹",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3685,
+   "alias": "瞳孔忽大忽小",
+   "symptom": "玻璃体有血迹",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3686,
+   "alias": "眼睛黑眼仁不圆",
+   "symptom": "玻璃体有血迹",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3687,
+   "alias": "黑眼仁歪了",
+   "symptom": "玻璃体有血迹",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3688,
+   "alias": "黑眼仁变大了",
+   "symptom": "玻璃体有血迹",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3689,
+   "alias": "黑眼仁变小了",
+   "symptom": "玻璃体有血迹",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3690,
+   "alias": "两只眼睛不一样大",
+   "symptom": "玻璃体有血迹",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3691,
+   "alias": "黑眼仁抖动",
+   "symptom": "玻璃体有血迹",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3700,
+   "alias": "夜里磨牙",
+   "symptom": "两眼干涩",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3701,
+   "alias": "睡觉咯吱响",
+   "symptom": "两眼干涩",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3702,
+   "alias": "咬牙咯咯响",
+   "symptom": "两眼干涩",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3703,
+   "alias": "牙齿咯咯响",
+   "symptom": "两眼干涩",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3704,
+   "alias": "睡觉咬牙",
+   "symptom": "两眼干涩",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3705,
+   "alias": "磨得牙疼",
+   "symptom": "两眼干涩",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3706,
+   "alias": "半夜磨牙",
+   "symptom": "两眼干涩",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3707,
+   "alias": "人迷糊了",
+   "symptom": "耀光感",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3708,
+   "alias": "睁不开眼",
+   "symptom": "耀光感",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3709,
+   "alias": "人迷糊",
+   "symptom": "目痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3710,
+   "alias": "傻愣愣的",
+   "symptom": "目痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3711,
+   "alias": "睁眼像睡觉",
+   "symptom": "目痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3712,
+   "alias": "疼得钻心",
+   "symptom": "眼睑闭合不全",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3713,
+   "alias": "一阵一阵刺痛",
+   "symptom": "眼睑闭合不全",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3714,
+   "alias": "像电击一样疼",
+   "symptom": "眼睑闭合不全",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3715,
+   "alias": "火烧火燎地疼",
+   "symptom": "眼睑闭合不全",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3716,
+   "alias": "针扎似的疼",
+   "symptom": "眼睑闭合不全",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3717,
+   "alias": "抽着疼",
+   "symptom": "眼睑闭合不全",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3718,
+   "alias": "麻疼麻疼的",
+   "symptom": "眼睑闭合不全",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3719,
+   "alias": "又麻又疼",
+   "symptom": "眼睑闭合不全",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3720,
+   "alias": "肚子有水声",
+   "symptom": "角膜反射迟钝",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3721,
+   "alias": "肚子咚咚响",
+   "symptom": "角膜反射迟钝",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3722,
+   "alias": "肚子像装水",
+   "symptom": "角膜反射迟钝",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3723,
+   "alias": "肚子晃荡响",
+   "symptom": "角膜反射迟钝",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3724,
+   "alias": "肚子有晃动感",
+   "symptom": "角膜反射迟钝",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3725,
+   "alias": "肚子有水晃",
+   "symptom": "角膜反射迟钝",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3726,
+   "alias": "肚子像水袋",
+   "symptom": "角膜反射迟钝",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3727,
+   "alias": "拉稀",
+   "symptom": "虹膜发炎",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3728,
+   "alias": "便便稀",
+   "symptom": "虹膜发炎",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3729,
+   "alias": "拉水样便",
+   "symptom": "虹膜发炎",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3730,
+   "alias": "便不成形",
+   "symptom": "虹膜发炎",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3731,
+   "alias": "大便像水",
+   "symptom": "虹膜发炎",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3732,
+   "alias": "粑粑稀",
+   "symptom": "虹膜发炎",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3733,
+   "alias": "透不过气",
+   "symptom": "瞳孔缘色素外翻",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3734,
+   "alias": "喉咙堵住",
+   "symptom": "瞳孔缘色素外翻",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3735,
+   "alias": "快窒息了",
+   "symptom": "瞳孔缘色素外翻",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3736,
+   "alias": "气都喘不过来",
+   "symptom": "瞳孔缘色素外翻",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3737,
+   "alias": "白细胞低",
+   "symptom": "视近困难",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3738,
+   "alias": "免疫力差",
+   "symptom": "视近困难",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3739,
+   "alias": "容易发烧",
+   "symptom": "视近困难",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3740,
+   "alias": "动不动就病",
+   "symptom": "视近困难",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3741,
+   "alias": "一碰就感染",
+   "symptom": "视近困难",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3742,
+   "alias": "身体扛不住",
+   "symptom": "视近困难",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3743,
+   "alias": "总得吃药",
+   "symptom": "视近困难",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3744,
+   "alias": "拉脓带血",
+   "symptom": "鼻粘膜溃疡",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3745,
+   "alias": "便血脓便",
+   "symptom": "鼻粘膜溃疡",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3746,
+   "alias": "大便有脓",
+   "symptom": "鼻粘膜溃疡",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3747,
+   "alias": "拉血拉脓",
+   "symptom": "鼻粘膜溃疡",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3748,
+   "alias": "便里有血",
+   "symptom": "鼻粘膜溃疡",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3749,
+   "alias": "大便带脓",
+   "symptom": "鼻粘膜溃疡",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3750,
+   "alias": "拉出来的血",
+   "symptom": "鼻粘膜溃疡",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3752,
+   "alias": "神经不正常",
+   "symptom": "扁桃体上有灰色膜",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3753,
+   "alias": "精神不正常",
+   "symptom": "扁桃体上有灰色膜",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3754,
+   "alias": "疯疯癫癫",
+   "symptom": "扁桃体上有灰色膜",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3755,
+   "alias": "胡言乱语",
+   "symptom": "扁桃体上有灰色膜",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3756,
+   "alias": "行为怪异",
+   "symptom": "扁桃体上有灰色膜",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3757,
+   "alias": "情绪失控",
+   "symptom": "扁桃体上有灰色膜",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3758,
+   "alias": "尿里有糖",
+   "symptom": "鼻端出火",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3759,
+   "alias": "尿甜",
+   "symptom": "鼻端出火",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3760,
+   "alias": "尿发黏",
+   "symptom": "鼻端出火",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3761,
+   "alias": "尿泡泡多",
+   "symptom": "鼻端出火",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3762,
+   "alias": "尿像蜂蜜",
+   "symptom": "鼻端出火",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3763,
+   "alias": "尿黏糊糊",
+   "symptom": "鼻端出火",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3764,
+   "alias": "尿拉丝",
+   "symptom": "鼻端出火",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3765,
+   "alias": "心里打鼓",
+   "symptom": "耳廓红肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3766,
+   "alias": "手心出汗",
+   "symptom": "耳廓红肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3767,
+   "alias": "腿肚子转筋",
+   "symptom": "耳廓红肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3768,
+   "alias": "脑子一片空白",
+   "symptom": "耳廓红肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3769,
+   "alias": "呼吸发紧",
+   "symptom": "耳廓红肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3770,
+   "alias": "嘴唇发青",
+   "symptom": "扁桃体变小而坚韧",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3771,
+   "alias": "手脚发紫",
+   "symptom": "扁桃体变小而坚韧",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3772,
+   "alias": "脸发青紫",
+   "symptom": "扁桃体变小而坚韧",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3773,
+   "alias": "发炎了",
+   "symptom": "耳流脓",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3774,
+   "alias": "感染了",
+   "symptom": "耳流脓",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3775,
+   "alias": "中招了",
+   "symptom": "耳流脓",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3776,
+   "alias": "闹肚子",
+   "symptom": "耳流脓",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3778,
+   "alias": "伤口红肿",
+   "symptom": "耳流脓",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3779,
+   "alias": "眼白变红",
+   "symptom": "异常鱼鳞癣",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3780,
+   "alias": "眼睛红红的",
+   "symptom": "异常鱼鳞癣",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3781,
+   "alias": "眼白充血",
+   "symptom": "异常鱼鳞癣",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3782,
+   "alias": "眼睛红了",
+   "symptom": "异常鱼鳞癣",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3783,
+   "alias": "眼睛血丝多",
+   "symptom": "异常鱼鳞癣",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3784,
+   "alias": "眼白红红的",
+   "symptom": "异常鱼鳞癣",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3785,
+   "alias": "小肿块",
+   "symptom": "口腔痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3786,
+   "alias": "小包块",
+   "symptom": "口腔痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3787,
+   "alias": "小硬块",
+   "symptom": "口腔痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3788,
+   "alias": "小结节",
+   "symptom": "口腔痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3789,
+   "alias": "小肉球",
+   "symptom": "口腔痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3790,
+   "alias": "小鼓包",
+   "symptom": "口腔痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3791,
+   "alias": "小硬疙瘩",
+   "symptom": "口腔痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3792,
+   "alias": "停经了",
+   "symptom": "牙槽突型",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3793,
+   "alias": "不来月经了",
+   "symptom": "牙槽突型",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3794,
+   "alias": "大姨妈没了",
+   "symptom": "牙槽突型",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3795,
+   "alias": "更年期来了",
+   "symptom": "牙槽突型",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3796,
+   "alias": "绝经期到了",
+   "symptom": "牙槽突型",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3797,
+   "alias": "月经停了",
+   "symptom": "牙槽突型",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3798,
+   "alias": "不来例假了",
+   "symptom": "牙槽突型",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3799,
+   "alias": "又感染了",
+   "symptom": "眶周水肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3800,
+   "alias": "二次感染",
+   "symptom": "眶周水肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3801,
+   "alias": "再感染了",
+   "symptom": "眶周水肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3802,
+   "alias": "病情加重了",
+   "symptom": "眶周水肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3803,
+   "alias": "老是反复",
+   "symptom": "眶周水肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3804,
+   "alias": "又发炎了",
+   "symptom": "眶周水肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3805,
+   "alias": "又发烧了",
+   "symptom": "眶周水肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3806,
+   "alias": "耳朵聋了",
+   "symptom": "创伤性湿肺",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3807,
+   "alias": "听不清楚",
+   "symptom": "创伤性湿肺",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3808,
+   "alias": "耳朵不好使",
+   "symptom": "创伤性湿肺",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3809,
+   "alias": "耳朵背了",
+   "symptom": "创伤性湿肺",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3810,
+   "alias": "听不到声音",
+   "symptom": "创伤性湿肺",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3811,
+   "alias": "耳朵不灵光",
+   "symptom": "创伤性湿肺",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3812,
+   "alias": "听不大清",
+   "symptom": "创伤性湿肺",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3813,
+   "alias": "小肉疙瘩",
+   "symptom": "腹壁广泛性钙质沉着",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3814,
+   "alias": "硬疙瘩",
+   "symptom": "腹壁广泛性钙质沉着",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3815,
+   "alias": "肿块",
+   "symptom": "腹壁广泛性钙质沉着",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3816,
+   "alias": "小包",
+   "symptom": "腹壁广泛性钙质沉着",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3817,
+   "alias": "鼓包",
+   "symptom": "腹壁广泛性钙质沉着",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3818,
+   "alias": "肉球",
+   "symptom": "腹壁广泛性钙质沉着",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3819,
+   "alias": "硬包",
+   "symptom": "腹壁广泛性钙质沉着",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3820,
+   "alias": "软绵绵的",
+   "symptom": "胸壁疼痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3821,
+   "alias": "手脚无力",
+   "symptom": "胸壁疼痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3822,
+   "alias": "松松垮垮",
+   "symptom": "胸壁疼痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3823,
+   "alias": "站都站不住",
+   "symptom": "胸壁疼痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3824,
+   "alias": "浑身松垮",
+   "symptom": "静脉出血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3825,
+   "alias": "肌肉没弹性",
+   "symptom": "静脉出血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3826,
+   "alias": "骨头疼",
+   "symptom": "缺乏深睡眠",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3827,
+   "alias": "肌肉发酸",
+   "symptom": "缺乏深睡眠",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3828,
+   "alias": "身子发酸",
+   "symptom": "缺乏深睡眠",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3829,
+   "alias": "肌肉胀痛",
+   "symptom": "缺乏深睡眠",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3830,
+   "alias": "酸胀难受",
+   "symptom": "缺乏深睡眠",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3831,
+   "alias": "胳膊变细了",
+   "symptom": "小指半月甲呈粉红色",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3832,
+   "alias": "腿没劲儿了",
+   "symptom": "小指半月甲呈粉红色",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3833,
+   "alias": "肌肉变少了",
+   "symptom": "小指半月甲呈粉红色",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3834,
+   "alias": "身子发软了",
+   "symptom": "小指半月甲呈粉红色",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3835,
+   "alias": "手没力气了",
+   "symptom": "小指半月甲呈粉红色",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3836,
+   "alias": "肉都松垮了",
+   "symptom": "小指半月甲呈粉红色",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3837,
+   "alias": "身体缩了一圈",
+   "symptom": "小指半月甲呈粉红色",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3838,
+   "alias": "身体突然抖一下",
+   "symptom": "促脉",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3839,
+   "alias": "胳膊腿自己跳",
+   "symptom": "促脉",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3840,
+   "alias": "不受控制地抽动",
+   "symptom": "促脉",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3841,
+   "alias": "肌肉一跳一跳",
+   "symptom": "促脉",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3842,
+   "alias": "身子猛地一颤",
+   "symptom": "促脉",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3843,
+   "alias": "手或脚突然弹起",
+   "symptom": "促脉",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3844,
+   "alias": "肌肉不自觉跳",
+   "symptom": "促脉",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3845,
+   "alias": "身体一哆嗦",
+   "symptom": "促脉",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3846,
+   "alias": "屁股坠得慌",
+   "symptom": "头颈分离感",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3847,
+   "alias": "肛门往下掉",
+   "symptom": "头颈分离感",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3848,
+   "alias": "直肠要掉出来",
+   "symptom": "头颈分离感",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3849,
+   "alias": "屁股沉甸甸的",
+   "symptom": "头颈分离感",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3850,
+   "alias": "肛门发紧发胀",
+   "symptom": "头颈分离感",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3851,
+   "alias": "老想蹲厕所",
+   "symptom": "头颈分离感",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3852,
+   "alias": "屁股往下坠",
+   "symptom": "头颈分离感",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3853,
+   "alias": "肛门坠着难受",
+   "symptom": "头颈分离感",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3854,
+   "alias": "屁股疼",
+   "symptom": "气机不畅",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3855,
+   "alias": "肛门疼",
+   "symptom": "气机不畅",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3856,
+   "alias": "屁眼疼",
+   "symptom": "气机不畅",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3857,
+   "alias": "屁股眼疼",
+   "symptom": "气机不畅",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3858,
+   "alias": "坐凳子疼",
+   "symptom": "气机不畅",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3859,
+   "alias": "一拉屎就疼",
+   "symptom": "气机不畅",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3860,
+   "alias": "蹲下就疼",
+   "symptom": "气机不畅",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3861,
+   "alias": "擦屁股疼",
+   "symptom": "气机不畅",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3862,
+   "alias": "屁股痒",
+   "symptom": "耳道流脓",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3863,
+   "alias": "肛门痒",
+   "symptom": "耳道流脓",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3864,
+   "alias": "屁眼痒",
+   "symptom": "耳道流脓",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3865,
+   "alias": "屁股后面痒",
+   "symptom": "耳道流脓",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3866,
+   "alias": "肛门周围痒",
+   "symptom": "耳道流脓",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3867,
+   "alias": "屁股沟痒",
+   "symptom": "耳道流脓",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3868,
+   "alias": "肛门老痒",
+   "symptom": "耳道流脓",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3869,
+   "alias": "屁股眼痒",
+   "symptom": "耳道流脓",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3870,
+   "alias": "肝不好",
+   "symptom": "月经前水肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3871,
+   "alias": "肝出问题了",
+   "symptom": "月经前水肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3872,
+   "alias": "肝有问题",
+   "symptom": "月经前水肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3873,
+   "alias": "肝功能不行",
+   "symptom": "月经前水肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3874,
+   "alias": "肝指标高",
+   "symptom": "月经前水肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3875,
+   "alias": "肝指标不正常",
+   "symptom": "月经前水肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3876,
+   "alias": "肝功异常",
+   "symptom": "月经前水肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3877,
+   "alias": "肝功不好",
+   "symptom": "月经前水肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3878,
+   "alias": "肝坏了",
+   "symptom": "经期缩短",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3879,
+   "alias": "肝不行了",
+   "symptom": "经期缩短",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3880,
+   "alias": "肝衰竭了",
+   "symptom": "经期缩短",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3881,
+   "alias": "肝功能不好",
+   "symptom": "经期缩短",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3882,
+   "alias": "肝不工作了",
+   "symptom": "经期缩短",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3883,
+   "alias": "肝没用了",
+   "symptom": "经期缩短",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3884,
+   "alias": "肝顶不住了",
+   "symptom": "经期缩短",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3885,
+   "alias": "手掌发红",
+   "symptom": "耻区肿块",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3886,
+   "alias": "手心通红",
+   "symptom": "耻区肿块",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3887,
+   "alias": "手掌像涂了胭脂",
+   "symptom": "耻区肿块",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3888,
+   "alias": "手掌红得不正常",
+   "symptom": "耻区肿块",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3889,
+   "alias": "手指头根部发红",
+   "symptom": "耻区肿块",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3890,
+   "alias": "手掌红斑",
+   "symptom": "耻区肿块",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3892,
+   "alias": "手掌红得吓人",
+   "symptom": "耻区肿块",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3893,
+   "alias": "右肋下鼓",
+   "symptom": "面部白斑",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3894,
+   "alias": "肝区不舒服",
+   "symptom": "面部白斑",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3895,
+   "alias": "肝区胀痛",
+   "symptom": "面部白斑",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3896,
+   "alias": "右上腹发胀",
+   "symptom": "面部白斑",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3897,
+   "alias": "肝区发胀",
+   "symptom": "面部白斑",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3898,
+   "alias": "右肋下顶得慌",
+   "symptom": "面部白斑",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3899,
+   "alias": "肝变大了",
+   "symptom": "口唇泛黑",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3900,
+   "alias": "肝肿起来了",
+   "symptom": "口唇泛黑",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3901,
+   "alias": "肝胀得慌",
+   "symptom": "口唇泛黑",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3902,
+   "alias": "肝发胀",
+   "symptom": "口唇泛黑",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3903,
+   "alias": "肝不舒服",
+   "symptom": "口唇泛黑",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3904,
+   "alias": "肝区鼓起来",
+   "symptom": "口唇泛黑",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3905,
+   "alias": "肚子胀胀的",
+   "symptom": "乳头脱皮",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3906,
+   "alias": "肚子鼓鼓的",
+   "symptom": "乳头脱皮",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3907,
+   "alias": "肚子硬邦邦",
+   "symptom": "乳头脱皮",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3908,
+   "alias": "肚子摸着有包",
+   "symptom": "乳头脱皮",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3909,
+   "alias": "肚子不舒服",
+   "symptom": "乳头脱皮",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3910,
+   "alias": "肚子发胀",
+   "symptom": "乳头脱皮",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3911,
+   "alias": "肚子变大了",
+   "symptom": "乳头脱皮",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3912,
+   "alias": "肚子老是胀",
+   "symptom": "乳头脱皮",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3913,
+   "alias": "大便发红",
+   "symptom": "良性反应性改变",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3914,
+   "alias": "肚子一阵阵疼",
+   "symptom": "外阴下坠感",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3915,
+   "alias": "肚子绞着疼",
+   "symptom": "外阴下坠感",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3916,
+   "alias": "肚子疼得打滚",
+   "symptom": "外阴下坠感",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3917,
+   "alias": "肚子疼得直冒汗",
+   "symptom": "外阴下坠感",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3918,
+   "alias": "肚子疼得不敢动",
+   "symptom": "外阴下坠感",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3919,
+   "alias": "肚子咕噜咕噜响",
+   "symptom": "外阴下坠感",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3920,
+   "alias": "肚子突然剧痛",
+   "symptom": "粘膜疹",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3921,
+   "alias": "肚子疼得受不了",
+   "symptom": "粘膜疹",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3922,
+   "alias": "肚子咕噜响不停",
+   "symptom": "粘膜疹",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3923,
+   "alias": "肚子疼还发烧",
+   "symptom": "粘膜疹",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3924,
+   "alias": "肚子咕咕叫",
+   "symptom": "外阴压痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3925,
+   "alias": "肚子咕噜咕噜",
+   "symptom": "外阴压痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3926,
+   "alias": "肚子叫个不停",
+   "symptom": "外阴压痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3927,
+   "alias": "肚子响",
+   "symptom": "外阴压痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3928,
+   "alias": "肚子咕咕响",
+   "symptom": "外阴压痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3929,
+   "alias": "肚子打鼓",
+   "symptom": "外阴压痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3930,
+   "alias": "肚子咕噜叫",
+   "symptom": "外阴压痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3931,
+   "alias": "肚子哗啦响",
+   "symptom": "外阴压痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3932,
+   "alias": "肚子不蠕动",
+   "symptom": "阴茎龟头橡皮肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3933,
+   "alias": "肚子不动了",
+   "symptom": "阴茎龟头橡皮肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3934,
+   "alias": "肠子不走了",
+   "symptom": "阴茎龟头橡皮肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3935,
+   "alias": "肚子没动静",
+   "symptom": "阴茎龟头橡皮肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3936,
+   "alias": "肚子不排便",
+   "symptom": "阴茎龟头橡皮肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3937,
+   "alias": "肚子胀得慌",
+   "symptom": "阴茎龟头橡皮肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3938,
+   "alias": "肚子咕噜不响",
+   "symptom": "阴茎龟头橡皮肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3939,
+   "alias": "肩膀转不动",
+   "symptom": "肝肾阳虚",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3940,
+   "alias": "肩膀使不上劲",
+   "symptom": "肝肾阳虚",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3941,
+   "alias": "肩膀僵硬",
+   "symptom": "肝肾阳虚",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3942,
+   "alias": "肩膀发紧",
+   "symptom": "肝肾阳虚",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3943,
+   "alias": "肩膀活动不开",
+   "symptom": "肝肾阳虚",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3944,
+   "alias": "抬胳膊疼",
+   "symptom": "肝肾阳虚",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3945,
+   "alias": "肩膀不灵活",
+   "symptom": "肝肾阳虚",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3946,
+   "alias": "气短上不来气",
+   "symptom": "立卧心率差数",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3947,
+   "alias": "憋气难受",
+   "symptom": "立卧心率差数",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3948,
+   "alias": "呼吸不畅",
+   "symptom": "立卧心率差数",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3949,
+   "alias": "肺里长疤了",
+   "symptom": "尾骨压痛及异常活动",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3950,
+   "alias": "肺变硬了",
+   "symptom": "尾骨压痛及异常活动",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3951,
+   "alias": "肺功能差了",
+   "symptom": "尾骨压痛及异常活动",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3952,
+   "alias": "走几步就喘",
+   "symptom": "尾骨压痛及异常活动",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3953,
+   "alias": "肺里发炎了",
+   "symptom": "胃区包块",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3954,
+   "alias": "肺部发炎",
+   "symptom": "胃区包块",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3955,
+   "alias": "肺上感染了",
+   "symptom": "胃区包块",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3956,
+   "alias": "肺里有炎症",
+   "symptom": "胃区包块",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3957,
+   "alias": "肺部有炎症",
+   "symptom": "胃区包块",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3958,
+   "alias": "肺里有感染",
+   "symptom": "胃区包块",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3959,
+   "alias": "肺上发炎了",
+   "symptom": "胃区包块",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3960,
+   "alias": "肺里有火",
+   "symptom": "胃区包块",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3961,
+   "alias": "肾不行了",
+   "symptom": "胃痉挛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3962,
+   "alias": "肾坏了",
+   "symptom": "胃痉挛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3963,
+   "alias": "尿不出来了",
+   "symptom": "胃痉挛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3964,
+   "alias": "浑身肿胀",
+   "symptom": "胃痉挛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3965,
+   "alias": "没尿了",
+   "symptom": "胃痉挛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3966,
+   "alias": "尿少尿不出",
+   "symptom": "胃痉挛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3967,
+   "alias": "尿毒症",
+   "symptom": "胃痉挛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3968,
+   "alias": "肾衰竭了",
+   "symptom": "胃痉挛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3969,
+   "alias": "肾不好",
+   "symptom": "禚炬",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3970,
+   "alias": "肾出问题了",
+   "symptom": "禚炬",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3971,
+   "alias": "肾功能不行了",
+   "symptom": "禚炬",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3972,
+   "alias": "肾有点毛病",
+   "symptom": "禚炬",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3973,
+   "alias": "肾不太行",
+   "symptom": "禚炬",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3974,
+   "alias": "肾有问题",
+   "symptom": "禚炬",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3975,
+   "alias": "尿特别少",
+   "symptom": "并指（趾）畸形",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3976,
+   "alias": "浑身没劲儿",
+   "symptom": "并指（趾）畸形",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3977,
+   "alias": "身上发胖",
+   "symptom": "并指（趾）畸形",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3978,
+   "alias": "尿蛋白高",
+   "symptom": "并指（趾）畸形",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3979,
+   "alias": "眼睛浮肿",
+   "symptom": "并指（趾）畸形",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3980,
+   "alias": "胃里胀胀的",
+   "symptom": "微血管心绞痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3981,
+   "alias": "胸口闷胀",
+   "symptom": "微血管心绞痛",
+   "verdict": "OK"
+  },
+  {
+   "id": 3982,
+   "alias": "胃胀得慌",
+   "symptom": "微血管心绞痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3983,
+   "alias": "肚子胀气",
+   "symptom": "微血管心绞痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3984,
+   "alias": "胸口发胀",
+   "symptom": "微血管心绞痛",
+   "verdict": "OK"
+  },
+  {
+   "id": 3985,
+   "alias": "胀得慌",
+   "symptom": "腭异常",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3986,
+   "alias": "胀得疼",
+   "symptom": "腭异常",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3987,
+   "alias": "胀痛胀痛的",
+   "symptom": "腭异常",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3988,
+   "alias": "胀得不舒服",
+   "symptom": "腭异常",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3989,
+   "alias": "拉柏油样便",
+   "symptom": "性早熟",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3990,
+   "alias": "肚子出血",
+   "symptom": "性早熟",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3991,
+   "alias": "恶心反胃",
+   "symptom": "耳源性破伤风",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3992,
+   "alias": "胃里难受",
+   "symptom": "耳源性破伤风",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3993,
+   "alias": "胀气打嗝",
+   "symptom": "耳源性破伤风",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3994,
+   "alias": "便溏稀便",
+   "symptom": "耳源性破伤风",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3995,
+   "alias": "脊椎疼",
+   "symptom": "呼吸窘迫综合症",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3996,
+   "alias": "肩膀下面疼",
+   "symptom": "呼吸窘迫综合症",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3997,
+   "alias": "后背发紧",
+   "symptom": "呼吸窘迫综合症",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3998,
+   "alias": "背心疼",
+   "symptom": "呼吸窘迫综合症",
+   "verdict": "BAD"
+  },
+  {
+   "id": 3999,
+   "alias": "后背不舒服",
+   "symptom": "呼吸窘迫综合症",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4000,
+   "alias": "背沉",
+   "symptom": "呼吸窘迫综合症",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4001,
+   "alias": "胸口发紧",
+   "symptom": "颈动脉搏动减弱或消失",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4002,
+   "alias": "胸口胀胀的",
+   "symptom": "颈动脉搏动减弱或消失",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4003,
+   "alias": "躺下喘不过气",
+   "symptom": "颈动脉搏动减弱或消失",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4004,
+   "alias": "胸口像压了块石头",
+   "symptom": "颈动脉搏动减弱或消失",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4005,
+   "alias": "胸中间疼",
+   "symptom": "指甲有红色或黑色斑点",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4006,
+   "alias": "胸口闷疼",
+   "symptom": "指甲有红色或黑色斑点",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4007,
+   "alias": "胸口像压着",
+   "symptom": "指甲有红色或黑色斑点",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4008,
+   "alias": "心口像堵着",
+   "symptom": "指甲有红色或黑色斑点",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4009,
+   "alias": "胸骨那儿疼",
+   "symptom": "指甲有红色或黑色斑点",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4010,
+   "alias": "肩膀一高一低",
+   "symptom": "阴茎损伤",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4011,
+   "alias": "后背一边鼓一边平",
+   "symptom": "阴茎损伤",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4012,
+   "alias": "脊梁骨歪了",
+   "symptom": "阴茎损伤",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4013,
+   "alias": "腰歪了",
+   "symptom": "阴茎损伤",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4014,
+   "alias": "肩膀不平",
+   "symptom": "阴茎损伤",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4015,
+   "alias": "背看起来歪歪扭扭",
+   "symptom": "阴茎损伤",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4016,
+   "alias": "腰背疼得动不了",
+   "symptom": "慌张步态",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4017,
+   "alias": "腿发麻没力气",
+   "symptom": "慌张步态",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4018,
+   "alias": "走路不稳容易摔",
+   "symptom": "慌张步态",
+   "verdict": "OK"
+  },
+  {
+   "id": 4019,
+   "alias": "大小便控制不住",
+   "symptom": "慌张步态",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4020,
+   "alias": "下肢像灌了铅",
+   "symptom": "慌张步态",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4021,
+   "alias": "脚底踩棉花感",
+   "symptom": "慌张步态",
+   "verdict": "OK"
+  },
+  {
+   "id": 4022,
+   "alias": "翻身都特别费劲",
+   "symptom": "慌张步态",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4023,
+   "alias": "站久了直不起腰",
+   "symptom": "慌张步态",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4024,
+   "alias": "脖子发僵",
+   "symptom": "闭眼站立不能",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4025,
+   "alias": "腿没劲儿",
+   "symptom": "闭眼站立不能",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4026,
+   "alias": "脚底像踩棉花",
+   "symptom": "闭眼站立不能",
+   "verdict": "OK"
+  },
+  {
+   "id": 4027,
+   "alias": "大小便费劲",
+   "symptom": "闭眼站立不能",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4028,
+   "alias": "脑袋里积水",
+   "symptom": "子宫下垂",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4029,
+   "alias": "头里面水多",
+   "symptom": "子宫下垂",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4032,
+   "alias": "脑袋变大了",
+   "symptom": "子宫下垂",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4033,
+   "alias": "头沉沉的",
+   "symptom": "子宫下垂",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4034,
+   "alias": "走路不稳当",
+   "symptom": "子宫下垂",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4035,
+   "alias": "一阵阵发晕",
+   "symptom": "精神过敏",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4036,
+   "alias": "脖子硬",
+   "symptom": "考试焦虑",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4037,
+   "alias": "低头疼",
+   "symptom": "考试焦虑",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4038,
+   "alias": "后脖梗子发紧",
+   "symptom": "考试焦虑",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4039,
+   "alias": "头不敢往后仰",
+   "symptom": "考试焦虑",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4040,
+   "alias": "脖子转不动",
+   "symptom": "考试焦虑",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4041,
+   "alias": "后脑勺发僵",
+   "symptom": "考试焦虑",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4042,
+   "alias": "脖子像铁板",
+   "symptom": "考试焦虑",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4043,
+   "alias": "脑袋发炎",
+   "symptom": "一过性全面性遗忘",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4044,
+   "alias": "头特别疼",
+   "symptom": "一过性全面性遗忘",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4045,
+   "alias": "脖子硬邦邦",
+   "symptom": "一过性全面性遗忘",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4046,
+   "alias": "怕光怕声音",
+   "symptom": "一过性全面性遗忘",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4047,
+   "alias": "恶心还呕吐",
+   "symptom": "一过性全面性遗忘",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4048,
+   "alias": "意识不清楚",
+   "symptom": "一过性全面性遗忘",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4049,
+   "alias": "浑身直抽搐",
+   "symptom": "一过性全面性遗忘",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4050,
+   "alias": "尿浑浊",
+   "symptom": "自发性流产",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4052,
+   "alias": "尿像米汤",
+   "symptom": "自发性流产",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4053,
+   "alias": "尿有絮状物",
+   "symptom": "自发性流产",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4054,
+   "alias": "尿像洗肉水",
+   "symptom": "自发性流产",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4055,
+   "alias": "尿里有脓",
+   "symptom": "自发性流产",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4057,
+   "alias": "尿像脓水",
+   "symptom": "自发性流产",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4058,
+   "alias": "黄脓鼻涕",
+   "symptom": "完全流产",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4059,
+   "alias": "黄鼻涕",
+   "symptom": "完全流产",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4060,
+   "alias": "脓鼻涕",
+   "symptom": "完全流产",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4061,
+   "alias": "黄稠鼻涕",
+   "symptom": "完全流产",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4062,
+   "alias": "鼻涕发黄",
+   "symptom": "完全流产",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4063,
+   "alias": "鼻涕黏稠",
+   "symptom": "完全流产",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4064,
+   "alias": "鼻涕带脓",
+   "symptom": "完全流产",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4065,
+   "alias": "鼻涕发臭",
+   "symptom": "完全流产",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4066,
+   "alias": "起脓包",
+   "symptom": "违拗症",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4067,
+   "alias": "冒白头",
+   "symptom": "违拗症",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4068,
+   "alias": "化脓了",
+   "symptom": "违拗症",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4069,
+   "alias": "挤出脓",
+   "symptom": "违拗症",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4070,
+   "alias": "脓疙瘩",
+   "symptom": "违拗症",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4071,
+   "alias": "白点点",
+   "symptom": "违拗症",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4072,
+   "alias": "鼓脓包",
+   "symptom": "违拗症",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4073,
+   "alias": "浓痰",
+   "symptom": "控制能力丧失",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4074,
+   "alias": "带脓的痰",
+   "symptom": "控制能力丧失",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4075,
+   "alias": "痰很稠",
+   "symptom": "控制能力丧失",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4076,
+   "alias": "痰像脓一样",
+   "symptom": "控制能力丧失",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4077,
+   "alias": "痰发黄发绿",
+   "symptom": "控制能力丧失",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4078,
+   "alias": "痰黏糊糊",
+   "symptom": "控制能力丧失",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4079,
+   "alias": "长脓包",
+   "symptom": "乳房巨大",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4080,
+   "alias": "化脓肿块",
+   "symptom": "乳房巨大",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4081,
+   "alias": "里面流脓",
+   "symptom": "乳房巨大",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4082,
+   "alias": "红肿流脓",
+   "symptom": "乳房巨大",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4083,
+   "alias": "又红又肿",
+   "symptom": "乳房巨大",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4084,
+   "alias": "硬疙瘩流脓",
+   "symptom": "乳房巨大",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4085,
+   "alias": "肿得发亮",
+   "symptom": "乳房巨大",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4086,
+   "alias": "胸口化脓",
+   "symptom": "酒精依赖",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4087,
+   "alias": "胸腔流脓",
+   "symptom": "酒精依赖",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4088,
+   "alias": "胸口长脓包",
+   "symptom": "酒精依赖",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4089,
+   "alias": "胸里有脓",
+   "symptom": "酒精依赖",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4090,
+   "alias": "胸口烂了",
+   "symptom": "酒精依赖",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4091,
+   "alias": "胸里面化脓",
+   "symptom": "酒精依赖",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4092,
+   "alias": "胸口肿胀流脓",
+   "symptom": "酒精依赖",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4093,
+   "alias": "胸痛还流脓",
+   "symptom": "酒精依赖",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4094,
+   "alias": "尿少色黄",
+   "symptom": "异位妊娠",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4095,
+   "alias": "皮肤发干",
+   "symptom": "异位妊娠",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4096,
+   "alias": "左肋下鼓包",
+   "symptom": "冲动型人格障碍",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4097,
+   "alias": "左边肚子发胀",
+   "symptom": "冲动型人格障碍",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4098,
+   "alias": "左肋骨下面顶得慌",
+   "symptom": "冲动型人格障碍",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4099,
+   "alias": "左边不舒服",
+   "symptom": "冲动型人格障碍",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4100,
+   "alias": "左肋下有硬块",
+   "symptom": "冲动型人格障碍",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4101,
+   "alias": "左肋下胀痛",
+   "symptom": "冲动型人格障碍",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4102,
+   "alias": "左边发闷",
+   "symptom": "冲动型人格障碍",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4103,
+   "alias": "腰不舒服",
+   "symptom": "侵蚀性水疱",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4104,
+   "alias": "腰老是酸",
+   "symptom": "侵蚀性水疱",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4105,
+   "alias": "腰发酸",
+   "symptom": "侵蚀性水疱",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4106,
+   "alias": "腰没劲儿",
+   "symptom": "侵蚀性水疱",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4107,
+   "alias": "腰发软",
+   "symptom": "侵蚀性水疱",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4108,
+   "alias": "腰不得劲",
+   "symptom": "侵蚀性水疱",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4109,
+   "alias": "腰酸得慌",
+   "symptom": "侵蚀性水疱",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4110,
+   "alias": "腰直不起来",
+   "symptom": "侵蚀性水疱",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4111,
+   "alias": "腿老是弹起来",
+   "symptom": "外阴鳞状上皮疣状增生",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4112,
+   "alias": "一碰就抽筋",
+   "symptom": "外阴鳞状上皮疣状增生",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4113,
+   "alias": "脚会自己踢出去",
+   "symptom": "外阴鳞状上皮疣状增生",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4114,
+   "alias": "胳膊直打哆嗦",
+   "symptom": "外阴鳞状上皮疣状增生",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4115,
+   "alias": "手指不听使唤",
+   "symptom": "外阴鳞状上皮疣状增生",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4116,
+   "alias": "膝盖老是乱跳",
+   "symptom": "外阴鳞状上皮疣状增生",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4117,
+   "alias": "肌肉老是乱动",
+   "symptom": "外阴鳞状上皮疣状增生",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4118,
+   "alias": "腿没反应",
+   "symptom": "静脉栓塞",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4119,
+   "alias": "胳膊没知觉",
+   "symptom": "静脉栓塞",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4120,
+   "alias": "敲不跳",
+   "symptom": "静脉栓塞",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4122,
+   "alias": "肌肉没感觉",
+   "symptom": "静脉栓塞",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4123,
+   "alias": "按着不动弹",
+   "symptom": "静脉栓塞",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4124,
+   "alias": "碰了没反应",
+   "symptom": "静脉栓塞",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4126,
+   "alias": "肚子积水",
+   "symptom": "肝大",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4127,
+   "alias": "肚子变硬",
+   "symptom": "肝大",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4128,
+   "alias": "肚子发紧",
+   "symptom": "肝大",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4129,
+   "alias": "肚子像怀孕",
+   "symptom": "肝大",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4130,
+   "alias": "肚子肿胀",
+   "symptom": "肝大",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4131,
+   "alias": "肚子发硬",
+   "symptom": "腭部有黑色焦痂",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4132,
+   "alias": "肚子绷紧",
+   "symptom": "腭部有黑色焦痂",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4133,
+   "alias": "肚子僵硬",
+   "symptom": "腭部有黑色焦痂",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4134,
+   "alias": "肚子像块板",
+   "symptom": "腭部有黑色焦痂",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4135,
+   "alias": "肚子绷得慌",
+   "symptom": "腭部有黑色焦痂",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4136,
+   "alias": "大腿根肿了",
+   "symptom": "额叶癫痫的眶额区发作",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4137,
+   "alias": "腹股沟长疙瘩",
+   "symptom": "额叶癫痫的眶额区发作",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4138,
+   "alias": "大腿根摸到硬块",
+   "symptom": "额叶癫痫的眶额区发作",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4139,
+   "alias": "大腿根鼓包",
+   "symptom": "额叶癫痫的眶额区发作",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4140,
+   "alias": "大腿根有小球",
+   "symptom": "额叶癫痫的眶额区发作",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4142,
+   "alias": "大腿根起包",
+   "symptom": "额叶癫痫的眶额区发作",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4143,
+   "alias": "大腿根有点肿",
+   "symptom": "额叶癫痫的眶额区发作",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4144,
+   "alias": "肚子一碰就疼",
+   "symptom": "恐风",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4145,
+   "alias": "肚子不敢按",
+   "symptom": "恐风",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4146,
+   "alias": "肚子板得像木头",
+   "symptom": "恐风",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4147,
+   "alias": "肚子发紧发硬",
+   "symptom": "恐风",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4148,
+   "alias": "肚子像块铁板",
+   "symptom": "恐风",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4149,
+   "alias": "肚子摸着发烫",
+   "symptom": "恐风",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4150,
+   "alias": "肚子僵硬不敢动",
+   "symptom": "恐风",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4151,
+   "alias": "肚子硬邦邦的",
+   "symptom": "眼眶缩小",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4152,
+   "alias": "一碰肚子就疼",
+   "symptom": "眼眶缩小",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4153,
+   "alias": "肚子发烫发烫",
+   "symptom": "眼眶缩小",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4154,
+   "alias": "肚子像刀割一样",
+   "symptom": "眼眶缩小",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4155,
+   "alias": "肚子不敢动弹",
+   "symptom": "眼眶缩小",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4156,
+   "alias": "肚子隐隐作痛",
+   "symptom": "疤痕体质",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4157,
+   "alias": "肚子发凉",
+   "symptom": "疤痕体质",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4158,
+   "alias": "肚子老打嗝",
+   "symptom": "疤痕体质",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4159,
+   "alias": "肚子不消化",
+   "symptom": "疤痕体质",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4160,
+   "alias": "肚子一按就疼",
+   "symptom": "尿黑酸",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4161,
+   "alias": "肚子不敢碰",
+   "symptom": "尿黑酸",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4162,
+   "alias": "肚子按着疼",
+   "symptom": "尿黑酸",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4163,
+   "alias": "肚子压着疼",
+   "symptom": "尿黑酸",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4164,
+   "alias": "肚子碰一下就疼",
+   "symptom": "尿黑酸",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4165,
+   "alias": "肚子轻轻一按就疼",
+   "symptom": "尿黑酸",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4166,
+   "alias": "肚子按着不舒服",
+   "symptom": "尿黑酸",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4167,
+   "alias": "肚子上长包",
+   "symptom": "中枢性耳聋",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4168,
+   "alias": "肚子里有硬块",
+   "symptom": "中枢性耳聋",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4169,
+   "alias": "肚子鼓个包",
+   "symptom": "中枢性耳聋",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4170,
+   "alias": "肚子有个疙瘩",
+   "symptom": "中枢性耳聋",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4171,
+   "alias": "肚子摸着硬硬的",
+   "symptom": "中枢性耳聋",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4172,
+   "alias": "肚皮底下有东西",
+   "symptom": "中枢性耳聋",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4173,
+   "alias": "肚子凸出来一块",
+   "symptom": "中枢性耳聋",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4174,
+   "alias": "膝盖不舒服",
+   "symptom": "无嗅脑",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4175,
+   "alias": "膝盖酸痛",
+   "symptom": "无嗅脑",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4176,
+   "alias": "膝盖发软",
+   "symptom": "无嗅脑",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4177,
+   "alias": "膝盖不得劲",
+   "symptom": "无嗅脑",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4178,
+   "alias": "膝盖老疼",
+   "symptom": "无嗅脑",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4179,
+   "alias": "膝盖一动就疼",
+   "symptom": "无嗅脑",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4180,
+   "alias": "膝盖里面疼",
+   "symptom": "无嗅脑",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4181,
+   "alias": "舌头疼",
+   "symptom": "胎儿生长发育迟缓",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4182,
+   "alias": "舌头肿了",
+   "symptom": "胎儿生长发育迟缓",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4185,
+   "alias": "舌头烧得慌",
+   "symptom": "胎儿生长发育迟缓",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4186,
+   "alias": "舌头麻麻的",
+   "symptom": "胎儿生长发育迟缓",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4187,
+   "alias": "舌头有黄苔",
+   "symptom": "颅底畸形",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4188,
+   "alias": "舌头上发黄",
+   "symptom": "颅底畸形",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4189,
+   "alias": "舌头黄腻腻",
+   "symptom": "颅底畸形",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4190,
+   "alias": "舌头黄乎乎",
+   "symptom": "颅底畸形",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4191,
+   "alias": "舌头黄黄一层",
+   "symptom": "颅底畸形",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4192,
+   "alias": "舌头黄黄厚厚",
+   "symptom": "颅底畸形",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4193,
+   "alias": "舌头黄黄黏黏",
+   "symptom": "颅底畸形",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4194,
+   "alias": "皮肤有斑点",
+   "symptom": "腰背部窦道",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4195,
+   "alias": "长了褐色斑",
+   "symptom": "腰背部窦道",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4196,
+   "alias": "皮肤颜色不均",
+   "symptom": "腰背部窦道",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4197,
+   "alias": "脸上有黑斑",
+   "symptom": "腰背部窦道",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4198,
+   "alias": "皮肤上有色斑",
+   "symptom": "腰背部窦道",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4199,
+   "alias": "长斑了",
+   "symptom": "腰背部窦道",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4200,
+   "alias": "肤色不均匀",
+   "symptom": "腰背部窦道",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4207,
+   "alias": "颜色不均",
+   "symptom": "血清免疫球蛋白可升高",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4208,
+   "alias": "舌头黄黄的",
+   "symptom": "下肢肌肉瘫痪",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4209,
+   "alias": "舌苔又黄又厚",
+   "symptom": "下肢肌肉瘫痪",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4210,
+   "alias": "舌头黏糊糊的",
+   "symptom": "下肢肌肉瘫痪",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4211,
+   "alias": "舌苔发黄还滑溜",
+   "symptom": "下肢肌肉瘫痪",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4212,
+   "alias": "舌头厚厚一层黄",
+   "symptom": "下肢肌肉瘫痪",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4213,
+   "alias": "舌苔黄还腻腻的",
+   "symptom": "下肢肌肉瘫痪",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4214,
+   "alias": "舌头黄还堵得慌",
+   "symptom": "下肢肌肉瘫痪",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4215,
+   "alias": "舌苔黄黄的不干净",
+   "symptom": "下肢肌肉瘫痪",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4216,
+   "alias": "身体没劲",
+   "symptom": "脑白质萎缩",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4217,
+   "alias": "头发干枯",
+   "symptom": "脑白质萎缩",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4218,
+   "alias": "指甲变脆",
+   "symptom": "脑白质萎缩",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4219,
+   "alias": "眼睛红肿疼",
+   "symptom": "巨指(趾)",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4220,
+   "alias": "眼睛又红又疼",
+   "symptom": "巨指(趾)",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4221,
+   "alias": "眼睛发炎了",
+   "symptom": "巨指(趾)",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4222,
+   "alias": "眼睛里发炎",
+   "symptom": "巨指(趾)",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4223,
+   "alias": "眼睛红得吓人",
+   "symptom": "巨指(趾)",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4224,
+   "alias": "眼睛胀痛难受",
+   "symptom": "巨指(趾)",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4225,
+   "alias": "出冷汗了",
+   "symptom": "产褥感染",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4226,
+   "alias": "尿里有泡沫",
+   "symptom": "唾液粘稠",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4227,
+   "alias": "尿泡沫多",
+   "symptom": "唾液粘稠",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4228,
+   "alias": "尿起泡",
+   "symptom": "唾液粘稠",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4229,
+   "alias": "尿像啤酒",
+   "symptom": "唾液粘稠",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4230,
+   "alias": "尿沫不散",
+   "symptom": "唾液粘稠",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4231,
+   "alias": "皮肤红肿热痛",
+   "symptom": "骨骺提前闭合",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4232,
+   "alias": "腿肿得发烫",
+   "symptom": "骨骺提前闭合",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4233,
+   "alias": "伤口周围发红",
+   "symptom": "骨骺提前闭合",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4234,
+   "alias": "皮肤又红又硬",
+   "symptom": "骨骺提前闭合",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4235,
+   "alias": "胳膊红肿发烫",
+   "symptom": "骨骺提前闭合",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4236,
+   "alias": "伤口越长越大",
+   "symptom": "骨骺提前闭合",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4237,
+   "alias": "皮肤发烫还跳痛",
+   "symptom": "骨骺提前闭合",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4238,
+   "alias": "红蜘蛛",
+   "symptom": "露出骨头的骨折",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4239,
+   "alias": "小红点",
+   "symptom": "露出骨头的骨折",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4240,
+   "alias": "血丝痣",
+   "symptom": "露出骨头的骨折",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4241,
+   "alias": "蜘蛛样红点",
+   "symptom": "露出骨头的骨折",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4242,
+   "alias": "红点带血丝",
+   "symptom": "露出骨头的骨折",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4244,
+   "alias": "红点周围有细线",
+   "symptom": "露出骨头的骨折",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4245,
+   "alias": "血压高了",
+   "symptom": "阑尾周围脓肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4246,
+   "alias": "头昏脑涨",
+   "symptom": "阑尾周围脓肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4247,
+   "alias": "脑袋发胀",
+   "symptom": "阑尾周围脓肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4248,
+   "alias": "脸红脖子粗",
+   "symptom": "阑尾周围脓肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4249,
+   "alias": "太阳穴跳",
+   "symptom": "阑尾周围脓肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4250,
+   "alias": "身上有瘀斑",
+   "symptom": "真皮侵袭性生长",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4251,
+   "alias": "一碰就青紫",
+   "symptom": "真皮侵袭性生长",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4252,
+   "alias": "流鼻血不止",
+   "symptom": "真皮侵袭性生长",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4254,
+   "alias": "月经量特别多",
+   "symptom": "真皮侵袭性生长",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4255,
+   "alias": "血沉高",
+   "symptom": "肝淀粉样变性",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4256,
+   "alias": "血沉快",
+   "symptom": "肝淀粉样变性",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4257,
+   "alias": "血沉上去了",
+   "symptom": "肝淀粉样变性",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4258,
+   "alias": "血沉升了",
+   "symptom": "肝淀粉样变性",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4259,
+   "alias": "血沉超标",
+   "symptom": "肝淀粉样变性",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4260,
+   "alias": "血沉不正常",
+   "symptom": "肝淀粉样变性",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4261,
+   "alias": "血沉偏高",
+   "symptom": "肝淀粉样变性",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4262,
+   "alias": "血沉涨了",
+   "symptom": "肝淀粉样变性",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4263,
+   "alias": "脖子有呼呼声",
+   "symptom": "面部半球形蓝黑色结节",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4264,
+   "alias": "血管里哗哗响",
+   "symptom": "面部半球形蓝黑色结节",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4265,
+   "alias": "脑袋里有杂音",
+   "symptom": "面部半球形蓝黑色结节",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4266,
+   "alias": "脖子响声大",
+   "symptom": "面部半球形蓝黑色结节",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4267,
+   "alias": "耳朵边有风声",
+   "symptom": "面部半球形蓝黑色结节",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4268,
+   "alias": "脑袋里呼呼响",
+   "symptom": "面部半球形蓝黑色结节",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4269,
+   "alias": "血管跳动有声音",
+   "symptom": "面部半球形蓝黑色结节",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4270,
+   "alias": "血管长歪了",
+   "symptom": "听阈上升",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4271,
+   "alias": "血管鼓包了",
+   "symptom": "听阈上升",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4272,
+   "alias": "血管凸出来了",
+   "symptom": "听阈上升",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4273,
+   "alias": "血管像蚯蚓",
+   "symptom": "听阈上升",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4274,
+   "alias": "血管乱七八糟",
+   "symptom": "听阈上升",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4275,
+   "alias": "血管打结了",
+   "symptom": "听阈上升",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4276,
+   "alias": "血管弯弯曲曲",
+   "symptom": "听阈上升",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4277,
+   "alias": "血管不正常",
+   "symptom": "听阈上升",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4278,
+   "alias": "肿包",
+   "symptom": "精液量多",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4279,
+   "alias": "青紫块",
+   "symptom": "精液量多",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4280,
+   "alias": "皮下出血",
+   "symptom": "精液量多",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4281,
+   "alias": "血包",
+   "symptom": "精液量多",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4282,
+   "alias": "黑青",
+   "symptom": "精液量多",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4283,
+   "alias": "面无表情",
+   "symptom": "耐热力降低",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4284,
+   "alias": "一脸呆滞",
+   "symptom": "耐热力降低",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4285,
+   "alias": "眼神发直",
+   "symptom": "耐热力降低",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4286,
+   "alias": "木头一样",
+   "symptom": "耐热力降低",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4287,
+   "alias": "傻乎乎的",
+   "symptom": "耐热力降低",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4288,
+   "alias": "愣愣的",
+   "symptom": "耐热力降低",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4289,
+   "alias": "没精打采",
+   "symptom": "耐热力降低",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4290,
+   "alias": "皮肤粗糙",
+   "symptom": "小儿咳嗽",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4291,
+   "alias": "手脚干裂",
+   "symptom": "小儿咳嗽",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4292,
+   "alias": "起硬皮",
+   "symptom": "小儿咳嗽",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4293,
+   "alias": "脱皮屑",
+   "symptom": "小儿咳嗽",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4294,
+   "alias": "皮肤发硬",
+   "symptom": "小儿咳嗽",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4295,
+   "alias": "角质层厚",
+   "symptom": "小儿咳嗽",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4296,
+   "alias": "长厚茧子",
+   "symptom": "小儿咳嗽",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4297,
+   "alias": "皮肤像砂纸",
+   "symptom": "小儿咳嗽",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4298,
+   "alias": "老是犯困",
+   "symptom": "蚊虫刺咬炎症",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4299,
+   "alias": "身体发虚",
+   "symptom": "蚊虫刺咬炎症",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4300,
+   "alias": "走路发软",
+   "symptom": "蚊虫刺咬炎症",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4301,
+   "alias": "气都喘不匀",
+   "symptom": "蚊虫刺咬炎症",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4302,
+   "alias": "总觉得别人要害我",
+   "symptom": "血管痉挛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4303,
+   "alias": "老觉得有人跟踪我",
+   "symptom": "血管痉挛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4304,
+   "alias": "怀疑别人在害我",
+   "symptom": "血管痉挛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4305,
+   "alias": "总感觉被监视",
+   "symptom": "血管痉挛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4306,
+   "alias": "老觉得有人算计我",
+   "symptom": "血管痉挛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4307,
+   "alias": "总觉得被人陷害",
+   "symptom": "血管痉挛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4308,
+   "alias": "老担心被人下黑手",
+   "symptom": "血管痉挛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4309,
+   "alias": "总感觉有人要害我",
+   "symptom": "血管痉挛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4310,
+   "alias": "视线变窄",
+   "symptom": "无名指半月甲呈粉红色",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4311,
+   "alias": "看东西雾蒙蒙的",
+   "symptom": "下唇肿胀外翻",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4312,
+   "alias": "眼前发朦",
+   "symptom": "下唇肿胀外翻",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4313,
+   "alias": "视线模糊不清",
+   "symptom": "下唇肿胀外翻",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4314,
+   "alias": "看啥都毛毛的",
+   "symptom": "下唇肿胀外翻",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4315,
+   "alias": "看东西不清楚",
+   "symptom": "下唇肿胀外翻",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4316,
+   "alias": "眼前朦朦胧胧",
+   "symptom": "下唇肿胀外翻",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4318,
+   "alias": "看不清东西",
+   "symptom": "呼正江",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4319,
+   "alias": "眼睛模糊",
+   "symptom": "呼正江",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4320,
+   "alias": "视线模糊",
+   "symptom": "呼正江",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4321,
+   "alias": "眼睛花",
+   "symptom": "呼正江",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4322,
+   "alias": "看不清楚",
+   "symptom": "呼正江",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4323,
+   "alias": "东西变歪了",
+   "symptom": "脚脱皮",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4324,
+   "alias": "看东西扭曲",
+   "symptom": "脚脱皮",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4325,
+   "alias": "直线变弯了",
+   "symptom": "脚脱皮",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4326,
+   "alias": "字都变形了",
+   "symptom": "脚脱皮",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4327,
+   "alias": "房子像波浪",
+   "symptom": "脚脱皮",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4328,
+   "alias": "眼睛看花啦",
+   "symptom": "脚脱皮",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4329,
+   "alias": "东西变扁了",
+   "symptom": "脚脱皮",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4330,
+   "alias": "图像不正常",
+   "symptom": "脚脱皮",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4331,
+   "alias": "眼睛越来越看不见",
+   "symptom": "脾虚",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4332,
+   "alias": "视力越来越差",
+   "symptom": "脾虚",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4333,
+   "alias": "看东西越来越模糊",
+   "symptom": "脾虚",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4334,
+   "alias": "眼睛发黑看不清",
+   "symptom": "脾虚",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4335,
+   "alias": "视野越来越小",
+   "symptom": "脾虚",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4336,
+   "alias": "眼睛没以前亮了",
+   "symptom": "脾虚",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4337,
+   "alias": "看东西像蒙一层雾",
+   "symptom": "脾虚",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4338,
+   "alias": "眼睛慢慢失明",
+   "symptom": "脾虚",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4339,
+   "alias": "眼睛出血",
+   "symptom": "乳酸蓄积过多",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4340,
+   "alias": "眼底出血",
+   "symptom": "乳酸蓄积过多",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4341,
+   "alias": "眼里有血",
+   "symptom": "乳酸蓄积过多",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4342,
+   "alias": "视力模糊",
+   "symptom": "乳酸蓄积过多",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4343,
+   "alias": "看东西变暗",
+   "symptom": "乳酸蓄积过多",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4344,
+   "alias": "眼前有黑影",
+   "symptom": "乳酸蓄积过多",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4346,
+   "alias": "看东西变形",
+   "symptom": "泪腺不发达",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4347,
+   "alias": "眼前有雾",
+   "symptom": "泪腺不发达",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4349,
+   "alias": "眼睛肿胀",
+   "symptom": "泪腺不发达",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4350,
+   "alias": "看东西变小",
+   "symptom": "泪腺不发达",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4352,
+   "alias": "眼前像有帘子",
+   "symptom": "泪道阻塞",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4353,
+   "alias": "看东西有闪光",
+   "symptom": "泪道阻塞",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4354,
+   "alias": "视力突然下降",
+   "symptom": "泪道阻塞",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4355,
+   "alias": "眼前有漂浮物",
+   "symptom": "泪道阻塞",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4356,
+   "alias": "身子往后弯",
+   "symptom": "手脱皮",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4357,
+   "alias": "腰背硬得像弓",
+   "symptom": "手脱皮",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4358,
+   "alias": "脖子往后仰",
+   "symptom": "手脱皮",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4359,
+   "alias": "整个人反着弓",
+   "symptom": "手脱皮",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4360,
+   "alias": "后背绷得直直的",
+   "symptom": "手脱皮",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4361,
+   "alias": "头脚往后翘",
+   "symptom": "手脱皮",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4362,
+   "alias": "身体弯成弓形",
+   "symptom": "手脱皮",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4363,
+   "alias": "眼睛发白",
+   "symptom": "角质化",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4364,
+   "alias": "眼睛变浑",
+   "symptom": "角质化",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4365,
+   "alias": "眼睛像蒙了层雾",
+   "symptom": "角质化",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4366,
+   "alias": "眼睛不透亮",
+   "symptom": "角质化",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4367,
+   "alias": "眼睛发灰",
+   "symptom": "角质化",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4368,
+   "alias": "看东西发毛",
+   "symptom": "角质化",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4369,
+   "alias": "眼睛像糊了",
+   "symptom": "角质化",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4370,
+   "alias": "眼睛红肿流脓",
+   "symptom": "新生儿贫血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4371,
+   "alias": "眼睛怕光流泪",
+   "symptom": "新生儿贫血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4372,
+   "alias": "眼睛看东西模糊",
+   "symptom": "新生儿贫血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4373,
+   "alias": "眼睛溃烂了",
+   "symptom": "新生儿贫血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4374,
+   "alias": "眼睛怕光",
+   "symptom": "蜘蛛指",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4375,
+   "alias": "眼睛流泪",
+   "symptom": "蜘蛛指",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4376,
+   "alias": "眼睛磨得慌",
+   "symptom": "蜘蛛指",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4377,
+   "alias": "眼睛睁不开",
+   "symptom": "蜘蛛指",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4378,
+   "alias": "眼睛有异物感",
+   "symptom": "蜘蛛指",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4379,
+   "alias": "眼睛肿了",
+   "symptom": "蜘蛛指",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4380,
+   "alias": "记性不好",
+   "symptom": "产后极度虚弱",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4381,
+   "alias": "老是想不起事",
+   "symptom": "产后极度虚弱",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4382,
+   "alias": "刚说过就忘了",
+   "symptom": "产后极度虚弱",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4383,
+   "alias": "东西放哪就忘",
+   "symptom": "产后极度虚弱",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4384,
+   "alias": "记不住新东西",
+   "symptom": "产后极度虚弱",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4385,
+   "alias": "记东西费劲",
+   "symptom": "产后极度虚弱",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4386,
+   "alias": "乱说话",
+   "symptom": "足趾痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4387,
+   "alias": "脑子糊涂",
+   "symptom": "足趾痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4388,
+   "alias": "认不清人",
+   "symptom": "足趾痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4390,
+   "alias": "高烧不退",
+   "symptom": "胚胎停止发育",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4391,
+   "alias": "特别兴奋",
+   "symptom": "外伤性低位截瘫",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4392,
+   "alias": "情绪高涨",
+   "symptom": "外伤性低位截瘫",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4393,
+   "alias": "话多不停",
+   "symptom": "外伤性低位截瘫",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4394,
+   "alias": "精力过剩",
+   "symptom": "外伤性低位截瘫",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4395,
+   "alias": "容易发火",
+   "symptom": "外伤性低位截瘫",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4396,
+   "alias": "睡不着觉",
+   "symptom": "外伤性低位截瘫",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4397,
+   "alias": "做事冲动",
+   "symptom": "外伤性低位截瘫",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4398,
+   "alias": "肉肿了",
+   "symptom": "口涩",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4399,
+   "alias": "皮下肿了",
+   "symptom": "口涩",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4400,
+   "alias": "局部肿了",
+   "symptom": "口涩",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4401,
+   "alias": "一按就肿",
+   "symptom": "口涩",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4402,
+   "alias": "手脚发僵",
+   "symptom": "椎间盘脱出",
+   "verdict": "OK"
+  },
+  {
+   "id": 4403,
+   "alias": "抬腿费劲",
+   "symptom": "椎间盘脱出",
+   "verdict": "OK"
+  },
+  {
+   "id": 4404,
+   "alias": "胳膊抬不起来",
+   "symptom": "椎间盘脱出",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4405,
+   "alias": "站不直",
+   "symptom": "椎间盘脱出",
+   "verdict": "OK"
+  },
+  {
+   "id": 4406,
+   "alias": "迈不开步",
+   "symptom": "椎间盘脱出",
+   "verdict": "OK"
+  },
+  {
+   "id": 4407,
+   "alias": "尿床",
+   "symptom": "下鼻甲或中鼻甲肥大",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4408,
+   "alias": "晚上尿裤子",
+   "symptom": "下鼻甲或中鼻甲肥大",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4409,
+   "alias": "睡觉尿裤子",
+   "symptom": "下鼻甲或中鼻甲肥大",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4410,
+   "alias": "睡着了尿尿",
+   "symptom": "下鼻甲或中鼻甲肥大",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4411,
+   "alias": "小孩尿床",
+   "symptom": "下鼻甲或中鼻甲肥大",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4412,
+   "alias": "半夜尿床",
+   "symptom": "下鼻甲或中鼻甲肥大",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4413,
+   "alias": "梦里尿尿",
+   "symptom": "下鼻甲或中鼻甲肥大",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4414,
+   "alias": "控制不住尿尿",
+   "symptom": "下鼻甲或中鼻甲肥大",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4415,
+   "alias": "钙斑",
+   "symptom": "戒断性痫性发作",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4416,
+   "alias": "钙点",
+   "symptom": "戒断性痫性发作",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4417,
+   "alias": "钙化点",
+   "symptom": "戒断性痫性发作",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4418,
+   "alias": "钙化块",
+   "symptom": "戒断性痫性发作",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4419,
+   "alias": "钙化结节",
+   "symptom": "戒断性痫性发作",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4420,
+   "alias": "隐隐作痛",
+   "symptom": "铺路石样变性",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4421,
+   "alias": "闷闷的疼",
+   "symptom": "铺路石样变性",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4422,
+   "alias": "胀胀的疼",
+   "symptom": "铺路石样变性",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4423,
+   "alias": "酸酸的疼",
+   "symptom": "铺路石样变性",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4424,
+   "alias": "沉沉的疼",
+   "symptom": "铺路石样变性",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4425,
+   "alias": "钝钝的疼",
+   "symptom": "铺路石样变性",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4426,
+   "alias": "不舒服的疼",
+   "symptom": "铺路石样变性",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4427,
+   "alias": "吐血便血",
+   "symptom": "肋间肩胛带疼痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4428,
+   "alias": "肝硬化肚子大",
+   "symptom": "肋间肩胛带疼痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4429,
+   "alias": "脾脏肿大",
+   "symptom": "肋间肩胛带疼痛",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4430,
+   "alias": "大姨妈停了",
+   "symptom": "隐性产后出血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4431,
+   "alias": "例假没了",
+   "symptom": "隐性产后出血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4432,
+   "alias": "月经断了",
+   "symptom": "隐性产后出血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4433,
+   "alias": "好久没来月经",
+   "symptom": "隐性产后出血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4434,
+   "alias": "月经不来了",
+   "symptom": "隐性产后出血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4435,
+   "alias": "月经停止",
+   "symptom": "隐性产后出血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4436,
+   "alias": "走一段路腿就发酸",
+   "symptom": "鼻子糜烂",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4437,
+   "alias": "走不多远腿就抽筋",
+   "symptom": "鼻子糜烂",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4438,
+   "alias": "走几步就腿没劲",
+   "symptom": "鼻子糜烂",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4439,
+   "alias": "走着走着腿就麻",
+   "symptom": "鼻子糜烂",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4440,
+   "alias": "走不远就得歇会儿",
+   "symptom": "鼻子糜烂",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4441,
+   "alias": "一走路小腿就胀痛",
+   "symptom": "鼻子糜烂",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4442,
+   "alias": "走几步就腿发软",
+   "symptom": "鼻子糜烂",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4443,
+   "alias": "下面出血不正常",
+   "symptom": "手指小关节痛肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4444,
+   "alias": "月经乱了",
+   "symptom": "手指小关节痛肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4445,
+   "alias": "白带带血",
+   "symptom": "手指小关节痛肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4446,
+   "alias": "月经后又出血",
+   "symptom": "手指小关节痛肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4447,
+   "alias": "出血时间不对",
+   "symptom": "手指小关节痛肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4448,
+   "alias": "出血没规律",
+   "symptom": "手指小关节痛肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4449,
+   "alias": "时不时就出血",
+   "symptom": "手指小关节痛肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4450,
+   "alias": "白带变多",
+   "symptom": "乳糜泻",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4451,
+   "alias": "白带多了",
+   "symptom": "乳糜泻",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4452,
+   "alias": "下面湿湿的",
+   "symptom": "乳糜泻",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4453,
+   "alias": "白带变稀",
+   "symptom": "乳糜泻",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4454,
+   "alias": "下面不干净",
+   "symptom": "乳糜泻",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4455,
+   "alias": "白带像水一样",
+   "symptom": "乳糜泻",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4456,
+   "alias": "下面老是湿",
+   "symptom": "乳糜泻",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4457,
+   "alias": "手直抖",
+   "symptom": "肝郁脾虚",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4458,
+   "alias": "手晃悠",
+   "symptom": "肝郁脾虚",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4459,
+   "alias": "手颤颤",
+   "symptom": "肝郁脾虚",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4460,
+   "alias": "手打颤",
+   "symptom": "肝郁脾虚",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4461,
+   "alias": "手不听使唤",
+   "symptom": "肝郁脾虚",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4462,
+   "alias": "腿上青筋凸起",
+   "symptom": "一氧化碳中毒",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4463,
+   "alias": "小腿血管鼓出来",
+   "symptom": "一氧化碳中毒",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4464,
+   "alias": "腿上蚯蚓状血管",
+   "symptom": "一氧化碳中毒",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4465,
+   "alias": "腿上血管像爬虫",
+   "symptom": "一氧化碳中毒",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4466,
+   "alias": "小腿发胀不舒服",
+   "symptom": "一氧化碳中毒",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4467,
+   "alias": "腿上血管明显",
+   "symptom": "一氧化碳中毒",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4468,
+   "alias": "走路小腿酸胀",
+   "symptom": "一氧化碳中毒",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4469,
+   "alias": "腿上血管曲曲弯弯",
+   "symptom": "一氧化碳中毒",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4470,
+   "alias": "腿肿胀疼",
+   "symptom": "青春前期闭经",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4471,
+   "alias": "小腿发硬",
+   "symptom": "青春前期闭经",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4472,
+   "alias": "腿抽筋疼",
+   "symptom": "青春前期闭经",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4473,
+   "alias": "腿发烫红",
+   "symptom": "青春前期闭经",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4474,
+   "alias": "走路腿疼",
+   "symptom": "青春前期闭经",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4475,
+   "alias": "腿麻胀痛",
+   "symptom": "青春前期闭经",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4476,
+   "alias": "腿凉发紫",
+   "symptom": "青春前期闭经",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4477,
+   "alias": "脚肿不消",
+   "symptom": "青春前期闭经",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4478,
+   "alias": "脸白",
+   "symptom": "血小板聚集增强",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4479,
+   "alias": "脸色不好",
+   "symptom": "血小板聚集增强",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4481,
+   "alias": "脸发白",
+   "symptom": "血小板聚集增强",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4482,
+   "alias": "脸煞白",
+   "symptom": "血小板聚集增强",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4483,
+   "alias": "脸灰白",
+   "symptom": "血小板聚集增强",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4484,
+   "alias": "脸歪了",
+   "symptom": "急性肾衰竭",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4485,
+   "alias": "脸不对称",
+   "symptom": "急性肾衰竭",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4486,
+   "alias": "脸长得怪",
+   "symptom": "急性肾衰竭",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4487,
+   "alias": "脸变形了",
+   "symptom": "急性肾衰竭",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4488,
+   "alias": "脸不正",
+   "symptom": "急性肾衰竭",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4489,
+   "alias": "脸歪斜",
+   "symptom": "急性肾衰竭",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4490,
+   "alias": "脸长歪了",
+   "symptom": "急性肾衰竭",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4491,
+   "alias": "脸不匀称",
+   "symptom": "急性肾衰竭",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4492,
+   "alias": "脑子出血",
+   "symptom": "心肌冬眠现象",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4493,
+   "alias": "脑袋里出血",
+   "symptom": "心肌冬眠现象",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4494,
+   "alias": "脑出血",
+   "symptom": "心肌冬眠现象",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4495,
+   "alias": "头里面出血",
+   "symptom": "心肌冬眠现象",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4496,
+   "alias": "脑子破了",
+   "symptom": "心肌冬眠现象",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4497,
+   "alias": "脑袋破了",
+   "symptom": "心肌冬眠现象",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4498,
+   "alias": "头破了",
+   "symptom": "心肌冬眠现象",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4499,
+   "alias": "脑子坏了",
+   "symptom": "心肌冬眠现象",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4500,
+   "alias": "脑袋像要炸开",
+   "symptom": "情绪性多汗症",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4501,
+   "alias": "头痛得受不了",
+   "symptom": "情绪性多汗症",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4502,
+   "alias": "看东西模糊",
+   "symptom": "情绪性多汗症",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4503,
+   "alias": "脑子嗡嗡响",
+   "symptom": "情绪性多汗症",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4504,
+   "alias": "太阳穴突突跳",
+   "symptom": "心源性水肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4505,
+   "alias": "脖子不能动",
+   "symptom": "锥虫性“下疳”",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4506,
+   "alias": "脖子伸不直",
+   "symptom": "锥虫性“下疳”",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4507,
+   "alias": "脖子像木头",
+   "symptom": "锥虫性“下疳”",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4508,
+   "alias": "脖子卡住了",
+   "symptom": "锥虫性“下疳”",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4510,
+   "alias": "下巴下面鼓包",
+   "symptom": "子宫附件肿块",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4515,
+   "alias": "脖子上青筋暴起",
+   "symptom": "肝阴虚",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4516,
+   "alias": "脖子血管鼓起来",
+   "symptom": "肝阴虚",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4517,
+   "alias": "脖子上血管很明显",
+   "symptom": "肝阴虚",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4518,
+   "alias": "脖子上血管凸出来",
+   "symptom": "肝阴虚",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4519,
+   "alias": "脖子上青筋明显",
+   "symptom": "肝阴虚",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4520,
+   "alias": "脖子上血管跳动",
+   "symptom": "肝阴虚",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4521,
+   "alias": "脖子上血管胀胀的",
+   "symptom": "肝阴虚",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4522,
+   "alias": "脖子上血管粗粗的",
+   "symptom": "肝阴虚",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4523,
+   "alias": "发抖",
+   "symptom": "耳垂长痘",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4524,
+   "alias": "哆嗦",
+   "symptom": "耳垂长痘",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4525,
+   "alias": "身子抖",
+   "symptom": "耳垂长痘",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4526,
+   "alias": "腿抖",
+   "symptom": "耳垂长痘",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4527,
+   "alias": "冷得抖",
+   "symptom": "耳垂长痘",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4528,
+   "alias": "控制不住抖",
+   "symptom": "耳垂长痘",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4529,
+   "alias": "见饭就烦",
+   "symptom": "失盐",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4530,
+   "alias": "吃不下东西",
+   "symptom": "受凉头疼",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4531,
+   "alias": "看见饭就烦",
+   "symptom": "受凉头疼",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4532,
+   "alias": "不想吃东西",
+   "symptom": "受凉头疼",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4533,
+   "alias": "吃啥都没味",
+   "symptom": "受凉头疼",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4534,
+   "alias": "一吃就恶心",
+   "symptom": "受凉头疼",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4535,
+   "alias": "吃啥都不香",
+   "symptom": "瘀斑性环",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4536,
+   "alias": "吃饭没劲",
+   "symptom": "瘀斑性环",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4537,
+   "alias": "骨头酸痛",
+   "symptom": "酒后便血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4538,
+   "alias": "骨头里疼",
+   "symptom": "酒后便血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4539,
+   "alias": "骨头里面疼",
+   "symptom": "酒后便血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4540,
+   "alias": "骨头胀痛",
+   "symptom": "酒后便血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4541,
+   "alias": "骨头发酸",
+   "symptom": "酒后便血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4542,
+   "alias": "骨头隐隐作痛",
+   "symptom": "酒后便血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4543,
+   "alias": "骨头刺痛",
+   "symptom": "酒后便血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4544,
+   "alias": "骨头变硬",
+   "symptom": "口有溴味及咸味",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4545,
+   "alias": "骨头长实了",
+   "symptom": "口有溴味及咸味",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4546,
+   "alias": "骨头太硬",
+   "symptom": "口有溴味及咸味",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4547,
+   "alias": "骨头不长软",
+   "symptom": "口有溴味及咸味",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4548,
+   "alias": "骨头僵硬",
+   "symptom": "口有溴味及咸味",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4549,
+   "alias": "骨头没弹性",
+   "symptom": "口有溴味及咸味",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4550,
+   "alias": "骨头像石头",
+   "symptom": "口有溴味及咸味",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4551,
+   "alias": "骨头硬邦邦",
+   "symptom": "口有溴味及咸味",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4552,
+   "alias": "走路不敢使劲",
+   "symptom": "有排卵性功血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4553,
+   "alias": "关节周围疼",
+   "symptom": "有排卵性功血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4554,
+   "alias": "脚腕子疼",
+   "symptom": "有排卵性功血",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4555,
+   "alias": "骨头变脆了",
+   "symptom": "产前征兆",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4556,
+   "alias": "骨头松了",
+   "symptom": "产前征兆",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4557,
+   "alias": "容易骨折",
+   "symptom": "产前征兆",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4558,
+   "alias": "个子变矮了",
+   "symptom": "产前征兆",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4559,
+   "alias": "驼背了",
+   "symptom": "产前征兆",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4560,
+   "alias": "腿抽筋",
+   "symptom": "产前征兆",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4561,
+   "alias": "骨头被吃掉了",
+   "symptom": "足趾皮肤发黑",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4562,
+   "alias": "骨头烂掉了",
+   "symptom": "足趾皮肤发黑",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4563,
+   "alias": "骨头坏了",
+   "symptom": "足趾皮肤发黑",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4564,
+   "alias": "骨头空了",
+   "symptom": "足趾皮肤发黑",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4565,
+   "alias": "骨头被腐蚀了",
+   "symptom": "足趾皮肤发黑",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4566,
+   "alias": "骨头被侵蚀了",
+   "symptom": "足趾皮肤发黑",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4567,
+   "alias": "头皮屑",
+   "symptom": "孕妇小腿浮肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4568,
+   "alias": "掉皮屑",
+   "symptom": "孕妇小腿浮肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4569,
+   "alias": "身上起皮",
+   "symptom": "孕妇小腿浮肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4570,
+   "alias": "皮肤脱皮",
+   "symptom": "孕妇小腿浮肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4571,
+   "alias": "干皮屑",
+   "symptom": "孕妇小腿浮肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4572,
+   "alias": "皮屑多",
+   "symptom": "孕妇小腿浮肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4573,
+   "alias": "脱白皮",
+   "symptom": "孕妇小腿浮肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4574,
+   "alias": "起白屑",
+   "symptom": "孕妇小腿浮肿",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4575,
+   "alias": "拉黏糊便",
+   "symptom": "小梁网色素沉着",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4576,
+   "alias": "大便带黏液",
+   "symptom": "小梁网色素沉着",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4577,
+   "alias": "便便滑溜溜",
+   "symptom": "小梁网色素沉着",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4578,
+   "alias": "拉胶状便",
+   "symptom": "小梁网色素沉着",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4579,
+   "alias": "大便像鼻涕",
+   "symptom": "小梁网色素沉着",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4580,
+   "alias": "便便有黏丝",
+   "symptom": "小梁网色素沉着",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4581,
+   "alias": "拉黏稠便",
+   "symptom": "小梁网色素沉着",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4582,
+   "alias": "大便黏糊糊",
+   "symptom": "小梁网色素沉着",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4583,
+   "alias": "嘴巴烂了",
+   "symptom": "妊娠毒血症",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4584,
+   "alias": "嘴唇起皮",
+   "symptom": "妊娠毒血症",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4585,
+   "alias": "舌头破了",
+   "symptom": "妊娠毒血症",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4586,
+   "alias": "鼻子里面干",
+   "symptom": "妊娠毒血症",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4587,
+   "alias": "鼻子一扇一扇的",
+   "symptom": "食管黏膜呈管型剥脱",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4588,
+   "alias": "鼻子老在动",
+   "symptom": "食管黏膜呈管型剥脱",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4589,
+   "alias": "鼻子直抖",
+   "symptom": "食管黏膜呈管型剥脱",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4590,
+   "alias": "鼻子直扇",
+   "symptom": "食管黏膜呈管型剥脱",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4591,
+   "alias": "鼻子抽动",
+   "symptom": "食管黏膜呈管型剥脱",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4592,
+   "alias": "鼻子不停扇",
+   "symptom": "食管黏膜呈管型剥脱",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4593,
+   "alias": "鼻子呼扇呼扇",
+   "symptom": "食管黏膜呈管型剥脱",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4594,
+   "alias": "鼻子跟着喘气动",
+   "symptom": "食管黏膜呈管型剥脱",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4595,
+   "alias": "鼻子流血",
+   "symptom": "虚火上炎",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4596,
+   "alias": "鼻孔出血",
+   "symptom": "虚火上炎",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4597,
+   "alias": "鼻子哗哗流血",
+   "symptom": "虚火上炎",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4598,
+   "alias": "鼻血止不住",
+   "symptom": "虚火上炎",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4599,
+   "alias": "鼻子老流血",
+   "symptom": "虚火上炎",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4600,
+   "alias": "咬苹果出血",
+   "symptom": "闭症",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4601,
+   "alias": "吃东西出血",
+   "symptom": "闭症",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4602,
+   "alias": "刷牙流血",
+   "symptom": "闭症",
+   "verdict": "BAD"
+  },
+  {
+   "id": 4629,
+   "alias": "按着疼",
+   "symptom": "腹部压痛",
+   "verdict": "OK"
+  },
+  {
+   "id": 4631,
+   "alias": "一按就疼",
+   "symptom": "腹部压痛",
+   "verdict": "OK"
+  }
+ ]
+}

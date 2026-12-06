@@ -37,6 +37,7 @@ class KnowledgeRetrievalServiceTest {
     private RetrievalStrategy strategy;
     private com.mediquery.module.illness.mapper.IllnessMedicineRelMapper relMapper;
     private GraphRetrievalService graphRetrievalService;
+    private com.mediquery.module.knowledge.mapper.DiseaseDepartmentMapper departmentMapper;
     private KnowledgeRetrievalService service;
 
     @BeforeEach
@@ -51,7 +52,11 @@ class KnowledgeRetrievalServiceTest {
         graphRetrievalService = mock(GraphRetrievalService.class);
         when(graphRetrievalService.retrieve(anyString()))
                 .thenReturn(GraphRetrievalService.Result.empty());
-        service = new KnowledgeRetrievalService(strategy, relMapper, graphRetrievalService);
+        // 科室同理：默认查不到，需要验证的用例自己打桩
+        departmentMapper = mock(com.mediquery.module.knowledge.mapper.DiseaseDepartmentMapper.class);
+        when(departmentMapper.selectByIllnessIds(anyList())).thenReturn(List.of());
+        service = new KnowledgeRetrievalService(strategy, relMapper, graphRetrievalService,
+                departmentMapper);
     }
 
     private static Illness illness(int id, String name, String cause, String symptom) {
@@ -72,6 +77,61 @@ class KnowledgeRetrievalServiceTest {
         m.setEffect(effect);
         m.setStatus(1);
         return m;
+    }
+
+    private static com.mediquery.module.knowledge.entity.DiseaseDepartment department(
+            int illnessId, String name, int priority) {
+        var d = new com.mediquery.module.knowledge.entity.DiseaseDepartment();
+        d.setIllnessId(illnessId);
+        d.setDepartment(name);
+        d.setPriority(priority);
+        return d;
+    }
+
+    @Test
+    @DisplayName("兜底路径也要带出科室：只给 sources 不给科室，前端「可以先挂」后面是空的")
+    void fallbackPathAlsoCarriesDepartments() {
+        // 复现「痔疮出血了」：症状词表里没有「出血」，图谱零命中，
+        // 于是退回关键词检索，靠病名「痔疮」命中。
+        when(strategy.recallIllnesses(anyList(), anyInt())).thenReturn(List.of(
+                illness(40, "痔疮", "肛垫下移", "便血、肛门肿物脱出")));
+        when(departmentMapper.selectByIllnessIds(anyList())).thenReturn(List.of(
+                department(40, "外科", 1),
+                department(40, "肛肠科", 2)));
+
+        var retrieved = service.retrieveWithSources("痔疮出血了");
+
+        assertThat(retrieved.sources()).containsExactly("痔疮");
+        assertThat(retrieved.departments())
+                .as("只取首选科室；备选科室留给「也可考虑」那一行，不该顶到首行")
+                .containsExactly("外科");
+    }
+
+    @Test
+    @DisplayName("兜底路径查不到科室时返回空列表，不抛也不返回 null")
+    void fallbackPathWithoutDepartmentsIsEmpty() {
+        when(strategy.recallIllnesses(anyList(), anyInt())).thenReturn(List.of(
+                illness(40, "痔疮", "肛垫下移", "便血、肛门肿物脱出")));
+        // setUp 里已默认 selectByIllnessIds 返回空
+
+        var retrieved = service.retrieveWithSources("痔疮出血了");
+
+        assertThat(retrieved.sources()).containsExactly("痔疮");
+        assertThat(retrieved.departments()).isEmpty();
+    }
+
+    @Test
+    @DisplayName("兜底路径的科室查询失败只是少一行提示，不能让整轮问诊挂掉")
+    void departmentLookupFailureIsSwallowed() {
+        when(strategy.recallIllnesses(anyList(), anyInt())).thenReturn(List.of(
+                illness(40, "痔疮", "肛垫下移", "便血、肛门肿物脱出")));
+        when(departmentMapper.selectByIllnessIds(anyList()))
+                .thenThrow(new RuntimeException("数据库抖了一下"));
+
+        var retrieved = service.retrieveWithSources("痔疮出血了");
+
+        assertThat(retrieved.sources()).containsExactly("痔疮");
+        assertThat(retrieved.departments()).isEmpty();
     }
 
     @Test
