@@ -1,9 +1,94 @@
+/* ==========================================================================
+   医问通 · 设计基线
+   --------------------------------------------------------------------------
+   主题叫「处方笺」：纸色的底、墨绿的墨、金线做分隔。
+   问诊这个场景里，用户多半是心里发慌来的——界面应该像一张干净的问诊单，
+   安静、清楚、有边界感，而不是一堆发光的玻璃卡片。
+
+   规则：
+   1. 颜色只从这里取，页面里不写死十六进制；
+   2. 标题一律用衬线（宋体族），正文用黑体族——两种字体分工，不混用；
+   3. 分隔靠 1px 细线，不靠阴影堆叠；
+   4. 动效只有一处排过序的入场，其余只做微反馈。
+   ========================================================================== */
+
 :root {
-  --primary: #409eff;
-  --primary-dark: #337ecc;
-  --bg: #f5f7fa;
-  --text: #303133;
-  --text-secondary: #909399;
+  /* 墨（文字） */
+  --ink: #1b2a24;
+  --ink-2: #3d4f47;
+  --ink-3: #6d7c74;
+  --muted: #96998f;
+
+  /* 纸（背景） */
+  --paper: #f4f1e8;
+  --paper-2: #faf7f0;
+  --card: #fffdf8;
+  --card-2: #fbf8f1;
+
+  /* 线 */
+  --line: #e5dfd0;
+  --line-2: #d3cab6;
+  --line-3: #bcb19a;
+
+  /* 主色：墨绿 */
+  --brand: #1f4338;
+  --brand-2: #2c5a4b;
+  --brand-3: #427a68;
+  --brand-wash: #e8efe9;
+
+  /* 点缀：旧金 */
+  --gold: #a4813c;
+  --gold-2: #c2a469;
+  --gold-wash: #f3ecd9;
+
+  /* 语义色（低饱和，纸上的印章感） */
+  --danger: #9b3b2e;
+  --danger-wash: #f6e7e2;
+  --warn: #a8762a;
+  --warn-wash: #f8eeda;
+  --ok: #3f6b4f;
+  --ok-wash: #e9f0e6;
+
+  /* 字体 */
+  --font-serif: 'Source Han Serif SC', 'Source Han Serif SC Heavy', 'STSong', 'STSONG', 'Songti SC', 'SimSun', serif;
+  --font-sans: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif;
+
+  /* 尺度 */
+  --radius: 4px;
+  --radius-lg: 8px;
+  --shadow-1: 0 1px 2px rgba(27, 42, 36, 0.05);
+  --shadow-2: 0 10px 40px -18px rgba(27, 42, 36, 0.28);
+
+  /* Element Plus 变量接管 */
+  --el-color-primary: #1f4338;
+  --el-color-primary-light-3: #3f6659;
+  --el-color-primary-light-5: #6b8b7f;
+  --el-color-primary-light-7: #a9bdb4;
+  --el-color-primary-light-8: #cbd8d1;
+  --el-color-primary-light-9: #e8efe9;
+  --el-color-primary-dark-2: #16332a;
+  --el-color-success: #3f6b4f;
+  --el-color-success-light-9: #e9f0e6;
+  --el-color-warning: #a8762a;
+  --el-color-warning-light-9: #f8eeda;
+  --el-color-danger: #9b3b2e;
+  --el-color-danger-light-9: #f6e7e2;
+  --el-color-error: #9b3b2e;
+  --el-text-color-primary: #1b2a24;
+  --el-text-color-regular: #3d4f47;
+  --el-text-color-secondary: #6d7c74;
+  --el-text-color-placeholder: #a9ada3;
+  --el-border-color: #e5dfd0;
+  --el-border-color-light: #eae4d7;
+  --el-border-color-lighter: #f0ebdf;
+  --el-fill-color-blank: #fffdf8;
+  --el-fill-color-light: #f7f3ea;
+  --el-bg-color: #fffdf8;
+  --el-bg-color-page: #f4f1e8;
+  --el-border-radius-base: 4px;
+  --el-border-radius-small: 3px;
+  --el-box-shadow-light: 0 6px 24px -14px rgba(27, 42, 36, 0.3);
+  --el-font-family: var(--font-sans);
 }
 
 * {
@@ -12,27 +97,177 @@
   box-sizing: border-box;
 }
 
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
 body {
-  font-family: 'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;
-  color: var(--text);
-  background: var(--bg);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--ink);
+  background-color: var(--paper);
+  /* 底纹两层：一层是真纸纹（很低的不透明度），一层是淡对角条纹。
+     纸纹给质感，条纹给方向；都不做噪点，噪点在低分屏上会发脏。 */
+  background-image:
+    repeating-linear-gradient(
+      135deg,
+      rgba(31, 67, 56, 0.014) 0 1px,
+      transparent 1px 7px
+    ),
+    url('/img/paper-tile.jpg');
+  background-size: auto, 512px 512px;
+  background-repeat: repeat, repeat;
+  background-attachment: scroll, fixed;
+  background-blend-mode: normal, multiply;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 0.01em;
 }
 
 a {
   text-decoration: none;
-  color: var(--primary);
+  color: var(--brand);
+  transition: color 0.18s ease;
 }
 
+a:hover {
+  color: var(--brand-3);
+}
+
+/* ---------- 通用版心 ---------- */
+
 .page-container {
-  min-height: calc(100vh - 140px);
-  padding: 20px;
-  max-width: 1200px;
+  min-height: calc(100vh - 220px);
+  padding: 44px 24px 72px;
+  max-width: 1120px;
   margin: 0 auto;
 }
 
-.fade-enter-active, .fade-leave-active {
-  transition: opacity 0.3s;
+/* ---------- 通用元件 ---------- */
+
+/* 小标签：英文写在上面，中文写在下面时用；这里只做极小的楷体式说明 */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--ink-3);
 }
-.fade-enter-from, .fade-leave-to {
+
+/* 金线：分隔用的短横，宽度由内容决定 */
+.rule-gold {
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-2));
+}
+
+/* ---------- Element Plus 细调 ---------- */
+
+.el-button {
+  font-family: var(--font-sans);
+  letter-spacing: 0.04em;
+  border-radius: var(--radius);
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.el-button--primary {
+  --el-button-bg-color: var(--brand);
+  --el-button-border-color: var(--brand);
+  --el-button-hover-bg-color: var(--brand-2);
+  --el-button-hover-border-color: var(--brand-2);
+  --el-button-active-bg-color: #14352c;
+  --el-button-active-border-color: #14352c;
+}
+
+.el-button--large {
+  height: 46px;
+  padding: 0 26px;
+  font-size: 15px;
+}
+
+.el-input__wrapper {
+  border-radius: var(--radius);
+  box-shadow: 0 0 0 1px var(--line-2) inset;
+}
+
+.el-input__wrapper.is-focus {
+  box-shadow: 0 0 0 1px var(--brand) inset;
+}
+
+.el-card {
+  border-radius: var(--radius-lg);
+  border-color: var(--line);
+  background: var(--card);
+}
+
+.el-tag {
+  border-radius: 2px;
+  font-weight: 400;
+}
+
+.el-tag--default,
+.el-tag.el-tag--info {
+  --el-tag-bg-color: var(--card-2);
+  --el-tag-border-color: var(--line-2);
+  --el-tag-text-color: var(--ink-2);
+}
+
+.el-breadcrumb__inner {
+  font-size: 13px;
+  color: var(--ink-3) !important;
+}
+
+.el-breadcrumb__inner.is-link:hover {
+  color: var(--brand) !important;
+}
+
+/* ---------- 路由过渡 ---------- */
+
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.26s ease, transform 0.26s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
   opacity: 0;
+  transform: translateY(6px);
+}
+
+/* ---------- 编排过的入场 ---------- */
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.rise {
+  animation: rise 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- 窄屏 ---------- */
+
+@media (max-width: 720px) {
+  .page-container {
+    padding: 28px 16px 56px;
+  }
 }

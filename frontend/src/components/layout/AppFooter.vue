@@ -35,56 +35,98 @@ const year = new Date().getFullYear()
 
 <style scoped>
 .app-footer {
-  background: #fff;
-  border-top: 1px solid #f0f2f5;
+  background: var(--paper-2);
+  border-top: 1px solid var(--line);
   margin-top: 0;
 }
+
 .footer-inner {
   max-width: 1120px;
   margin: 0 auto;
-  padding: 34px 24px 26px;
+  padding: 40px 24px 30px;
   display: flex;
   justify-content: space-between;
-  gap: 48px;
+  gap: 56px;
   flex-wrap: wrap;
 }
-.footer-brand { min-width: 180px; }
-.brand-line { display: flex; align-items: center; gap: 8px; }
+
+.footer-brand {
+  min-width: 180px;
+}
+.brand-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
 .brand-mark {
   width: 24px;
   height: 24px;
-  border-radius: 7px;
-  background: linear-gradient(135deg, #409eff, #2f7fd8);
-  color: #fff;
+  border-radius: 2px;
+  background: var(--brand);
+  color: var(--paper-2);
   display: flex;
   align-items: center;
   justify-content: center;
+  box-shadow: 2px 2px 0 -1px var(--gold-2);
 }
-.brand-name { font-weight: 700; font-size: 15px; color: #303133; }
-.brand-desc { font-size: 13px; color: #909399; margin-top: 10px; }
+.brand-name {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--ink);
+}
+.brand-desc {
+  font-size: 13px;
+  color: var(--ink-3);
+  margin-top: 12px;
+  letter-spacing: 0.02em;
+}
 
-.footer-note { max-width: 520px; }
+/* 免责声明：像处方笺底部的签章栏——左侧一条金线，文字压小、行距拉开 */
+.footer-note {
+  max-width: 520px;
+  border-left: 1px solid var(--gold-2);
+  padding-left: 20px;
+}
 .footer-note .strong {
+  font-family: var(--font-serif);
   font-size: 13px;
   font-weight: 600;
-  color: #606266;
+  color: var(--ink-2);
+  letter-spacing: 0.08em;
   margin-bottom: 8px;
 }
 .footer-note p {
   font-size: 12px;
-  line-height: 1.9;
-  color: #a8abb2;
+  line-height: 2;
+  color: var(--muted);
 }
+
 .footer-bottom {
-  border-top: 1px solid #f7f8fa;
-  padding: 14px 24px;
+  border-top: 1px solid var(--line);
+  padding: 16px 24px;
   text-align: center;
   font-size: 12px;
-  color: #c0c4cc;
+  letter-spacing: 0.06em;
+  color: var(--muted);
 }
-.footer-bottom .dot { margin: 0 6px; }
+.footer-bottom .dot {
+  margin: 0 8px;
+  color: var(--line-3);
+}
 
 @media (max-width: 640px) {
-  .footer-inner { flex-direction: column; gap: 24px; padding: 26px 16px 20px; }
+  .footer-inner {
+    flex-direction: column;
+    gap: 28px;
+    padding: 30px 16px 22px;
+  }
+  .footer-note {
+    border-left: 0;
+    padding-left: 0;
+    border-top: 1px solid var(--gold-2);
+    padding-top: 16px;
+  }
 }
 </style>

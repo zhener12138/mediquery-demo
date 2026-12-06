@@ -73,19 +73,22 @@ function handleCommand(cmd: string) {
 </script>
 
 <style scoped>
+/* 版头：一条 1px 墨线，滚下去才浮现一层极淡的纸影 */
 .app-header {
-  background: rgba(255, 255, 255, .92);
-  backdrop-filter: saturate(180%) blur(12px);
   position: sticky;
   top: 0;
   z-index: 100;
-  border-bottom: 1px solid transparent;
-  transition: box-shadow .2s, border-color .2s;
+  background: rgba(250, 247, 240, 0.88);
+  backdrop-filter: saturate(140%) blur(10px);
+  border-bottom: 1px solid var(--line);
+  transition: box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
 }
 .app-header.scrolled {
-  box-shadow: 0 2px 14px rgba(0, 0, 0, .06);
-  border-bottom-color: #f0f2f5;
+  background: rgba(255, 253, 248, 0.96);
+  border-bottom-color: var(--line-2);
+  box-shadow: 0 8px 26px -22px rgba(27, 42, 36, 0.55);
 }
+
 .header-inner {
   max-width: 1120px;
   margin: 0 auto;
@@ -93,60 +96,117 @@ function handleCommand(cmd: string) {
   align-items: center;
   justify-content: space-between;
   padding: 0 24px;
-  height: 62px;
+  height: 68px;
   gap: 24px;
 }
+
 .logo {
   display: flex;
   align-items: center;
-  gap: 9px;
-  color: var(--text);
-  font-weight: 700;
-  font-size: 17px;
+  gap: 11px;
+  color: var(--ink);
   white-space: nowrap;
 }
 .logo-mark {
   width: 30px;
   height: 30px;
-  border-radius: 9px;
-  background: linear-gradient(135deg, #409eff, #2f7fd8);
-  color: #fff;
+  border-radius: 2px;
+  background: var(--brand);
+  color: var(--paper-2);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 3px 10px rgba(64, 158, 255, .35);
+  /* 一枚方印：右下角留一点金 */
+  box-shadow: 2px 2px 0 -1px var(--gold-2);
 }
+.logo-text {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+.logo:hover .logo-mark {
+  background: var(--brand-2);
+}
+
 .header-nav {
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 26px;
   white-space: nowrap;
 }
+
 .nav-link {
-  color: #606266;
+  position: relative;
+  color: var(--ink-2);
   font-size: 14px;
-  transition: color .15s;
+  letter-spacing: 0.06em;
+  padding: 6px 0;
+  transition: color 0.18s ease;
 }
-.nav-link:hover,
+/* 悬停/当前页：一条从中间长出来的墨线，不用背景块 */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transform: translateX(-50%);
+  transition: width 0.24s ease;
+}
+.nav-link:hover {
+  color: var(--brand);
+}
+.nav-link:hover::after,
+.nav-link.router-link-active::after,
+.nav-link.router-link-exact-active::after {
+  width: 100%;
+}
 .nav-link.router-link-active,
 .nav-link.router-link-exact-active {
-  color: var(--primary);
+  color: var(--brand);
 }
+
 .nav-user {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
   cursor: pointer;
   font-size: 14px;
-  color: #303133;
+  color: var(--ink-2);
   outline: none;
+  padding: 4px 6px;
+  border-radius: var(--radius);
+  transition: background 0.18s ease;
 }
-.nav-name { max-width: 110px; overflow: hidden; text-overflow: ellipsis; }
-.caret { color: #909399; }
+.nav-user:hover {
+  background: var(--brand-wash);
+}
+.nav-name {
+  max-width: 110px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.caret {
+  color: var(--ink-3);
+}
 
 @media (max-width: 640px) {
-  .header-inner { padding: 0 14px; gap: 12px; }
-  .header-nav { gap: 14px; }
-  .nav-name { display: none; }
+  .header-inner {
+    padding: 0 16px;
+    gap: 14px;
+    height: 60px;
+  }
+  .header-nav {
+    gap: 16px;
+  }
+  .nav-name {
+    display: none;
+  }
+  .logo-text {
+    font-size: 17px;
+  }
 }
 </style>

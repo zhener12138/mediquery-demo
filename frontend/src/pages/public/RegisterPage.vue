@@ -90,7 +90,107 @@ async function handleRegister() {
 </script>
 
 <style scoped>
-.auth-card { max-width: 420px; margin: 60px auto; background: #fff; padding: 40px; border-radius: 8px; box-shadow: 0 2px 12px rgba(0,0,0,.06); }
-.auth-card h2 { text-align: center; margin-bottom: 32px; }
-.auth-footer { text-align: center; font-size: 14px; color: var(--text-secondary); }
+/* 登录/注册：页面上只放一张「表」，其余留白 */
+.page-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 72px;
+  padding-bottom: 96px;
+  overflow: hidden;
+  /* 背景铺一层极淡的径向光，让卡片像是被一束光托着 */
+  background-image: radial-gradient(60% 50% at 50% 0%, rgba(31, 67, 56, 0.05) 0%, rgba(31, 67, 56, 0) 100%);
+}
+/* 右上角一片几乎看不见的墨。注意：遮罩必须挂在这一层伪元素上，
+   挂在容器上会把卡片一起蒙掉。 */
+.page-container::before {
+  content: '';
+  position: absolute;
+  top: -90px;
+  right: -140px;
+  width: 680px;
+  height: 680px;
+  background-image: url('/img/ink-branch.jpg');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  opacity: 0.5;
+  -webkit-mask-image: radial-gradient(closest-side, #000 0%, rgba(0, 0, 0, 0.35) 52%, rgba(0, 0, 0, 0) 82%);
+  mask-image: radial-gradient(closest-side, #000 0%, rgba(0, 0, 0, 0.35) 52%, rgba(0, 0, 0, 0) 82%);
+  pointer-events: none;
+}
+.page-container > * {
+  position: relative;
+}
+
+.auth-card {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  background: var(--card);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius);
+  padding: 44px 40px 34px;
+  box-shadow: var(--shadow-2);
+}
+/* 顶部一条主色线，像信笺的抬头 */
+.auth-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--brand), var(--brand-3) 60%, var(--gold-2));
+}
+
+.auth-card h2 {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-align: center;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+/* 标题下的一小截金线 */
+.auth-card h2::after {
+  content: '';
+  display: block;
+  width: 28px;
+  height: 1px;
+  margin: 14px auto 0;
+  background: var(--gold);
+}
+
+.auth-card .el-form {
+  margin-top: 30px;
+}
+
+.auth-footer {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.auth-footer a {
+  color: var(--brand);
+  border-bottom: 1px solid var(--gold-2);
+  padding-bottom: 1px;
+}
+.auth-footer a:hover {
+  color: var(--brand-3);
+}
+
+@media (max-width: 480px) {
+  .page-container {
+    padding-top: 40px;
+    padding-bottom: 60px;
+  }
+  .auth-card {
+    padding: 34px 24px 26px;
+  }
+}
 </style>

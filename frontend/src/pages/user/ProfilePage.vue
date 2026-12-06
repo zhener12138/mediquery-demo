@@ -241,27 +241,119 @@ onMounted(loadProfile)
 </script>
 
 <style scoped>
+/* 个人资料：一张档案卡 + 一张登记表 */
 .page-container {
   max-width: 1100px;
   margin: 0 auto;
-  padding: 20px;
+  padding: 40px 24px 72px;
 }
+
+/* 面包屑压小、压灰，它是导航不是内容 */
+.page-container :deep(.el-breadcrumb) {
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+  margin-bottom: 26px;
+}
+.page-container :deep(.el-breadcrumb__inner),
+.page-container :deep(.el-breadcrumb__separator) {
+  color: var(--muted);
+}
+.page-container :deep(.el-breadcrumb__inner.is-link:hover) {
+  color: var(--brand);
+}
+
+h2 {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--ink);
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+h2::after {
+  content: '';
+  display: block;
+  width: 32px;
+  height: 1px;
+  margin-top: -1px;
+  background: var(--gold);
+}
+
+/* 卡片：细线描边 + 2px 圆角，不用大阴影 */
+.page-container :deep(.el-card) {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: none;
+}
+
 .avatar-card {
   text-align: center;
+  padding: 8px 0 4px;
+}
+.avatar-card :deep(.el-avatar) {
+  border: 1px solid var(--line-2);
+  box-shadow: 3px 3px 0 -1px var(--gold-2);
 }
 .avatar-card .username {
-  margin: 12px 0 8px;
-  font-size: 16px;
+  margin: 14px 0 10px;
+  font-family: var(--font-serif);
+  font-size: 17px;
   font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--ink);
 }
 .avatar-upload {
-  margin-top: 20px;
-  padding-top: 16px;
-  border-top: 1px solid #ebeef5;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
 }
 .avatar-upload .hint {
-  margin-top: 8px;
+  margin-top: 10px;
   font-size: 12px;
-  color: #909399;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+/* 页签：像本子的分隔索引，下划线用旧金 */
+.page-container :deep(.el-tabs__nav-wrap::after) {
+  height: 1px;
+  background: var(--line);
+}
+.page-container :deep(.el-tabs__item) {
+  font-size: 13.5px;
+  letter-spacing: 0.08em;
+  color: var(--ink-3);
+}
+.page-container :deep(.el-tabs__item.is-active) {
+  color: var(--brand);
+  font-weight: 600;
+}
+.page-container :deep(.el-tabs__active-bar) {
+  height: 1px;
+  background: var(--brand);
+}
+.page-container :deep(.el-form-item__label) {
+  font-size: 13px;
+  color: var(--ink-3);
+  letter-spacing: 0.04em;
+}
+
+/* 提示条：纸上的批注，不用 Element 默认的淡黄块 */
+.page-container :deep(.el-alert) {
+  margin-top: 8px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(150, 110, 40, 0.22);
+  background: var(--warn-wash);
+}
+.page-container :deep(.el-alert__title) {
+  font-size: 13px;
+  color: #8a6420;
+}
+.page-container :deep(.el-alert__description) {
+  font-size: 12px;
+  line-height: 1.8;
+  color: #7a5b1c;
 }
 </style>
